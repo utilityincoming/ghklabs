@@ -28,6 +28,10 @@
       "destination": "/site/trace.js"
     },
     {
+      "source": "/favicon.ico",
+      "destination": "/site/favicon.ico"
+    },
+    {
       "source": "/favicon.svg",
       "destination": "/site/favicon.svg"
     },
