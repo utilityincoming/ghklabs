@@ -32,14 +32,18 @@
 <a href="/science">Science</a>
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
-<section class="split"><figure class="portrait"><img src="/media/01-product-hero.webp" srcset="/media/01-product-hero-768.webp 768w, /media/01-product-hero.webp 1536w" sizes="(max-width: 720px) 92vw, 46vw" alt="Clear dropper bottle filled with pale-blue serum" width="1536" height="1024" fetchpriority="high"><figcaption>Product rendering with a sample lot code.</figcaption></figure><div>
+<section class="split serum-intro"><figure class="portrait"><img src="/media/01-product-hero.webp" srcset="/media/01-product-hero-768.webp 768w, /media/01-product-hero.webp 1536w" sizes="(max-width: 720px) 92vw, 46vw" alt="Clear dropper bottle filled with pale-blue serum" width="1536" height="1024" fetchpriority="high"><figcaption>Product rendering with a sample lot code.</figcaption></figure><div>
 <p class="kicker">Finished cosmetic</p><h1>Copper Tripeptide-1 serum</h1><p class="lede">It is meant to soften the look of texture and leave skin feeling moisturized.</p>
-<p class="price" data-price="P1" aria-live="polite">Price pending</p><p>Target net contents · 30 mL, pending label confirmation.</p><form class="order" data-sku="P1">
-
-<div class="purchase"><div class="preview-only"><label>Email address <input type="email" name="email" autocomplete="email" required></label></div>
-<button type="submit" disabled><span class="preview-only">Notify me</span><span class="live-only">Add to bag</span></button>
-<p role="status"></p></div>
-<noscript>Enable JavaScript to use this form.</noscript></form><p>Sold by GHK Labs. Fulfilled and shipped by our fulfillment partner.</p></div></section>
+<form class="order" action="/api/notify" method="post">
+  <input type="hidden" name="source" value="pdp-serum">
+  <input type="hidden" name="sku" value="P1">
+  <p class="price" data-price="P1"><span aria-live="polite">Price pending</span></p>
+  <div class="capture-row">
+    <label class="preview-only">Email address<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+    <button type="submit"><span class="preview-only">Notify me</span><span class="live-only">Add to bag</span></button>
+  </div>
+  <p role="status"></p>
+</form><p>Target net contents · 30 mL, pending label confirmation.</p><p>Sold by GHK Labs. Fulfilled and shipped by our fulfillment partner.</p></div></section>
 <section class="split"><div><p class="kicker">INCI</p><h2>On the label</h2><p>Copper Tripeptide-1 is the label name for GHK-Cu, a copper complex of three amino acids. Full INCI on the package, in descending order.</p></div><img src="/media/03-application-detail.webp" alt="Pale-blue serum drop suspended from a glass pipette" width="1536" height="1024" loading="lazy"></section>
 <section class="narrow"><h2>At a glance</h2>
 <table><tbody>

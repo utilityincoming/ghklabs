@@ -22,7 +22,6 @@
   <meta name="twitter:title" content="Your bag · GHK Labs">
   <meta name="twitter:description" content="Review your products and their notices before checkout.">
   <meta name="twitter:image" content="https://ghklabs.com/media/share-serum.jpg">
-  <meta name="robots" content="noindex">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "GHK Labs", "url": "https://ghklabs.com/", "logo": "https://ghklabs.com/favicon.svg"}</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -33,7 +32,17 @@
 <a href="/science">Science</a>
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart" aria-current="page">Bag</a></header>
   <main id="main" tabindex="-1">
-<p class="kicker">GHK Labs</p><h1>Your bag</h1><div id="cart"><p>Your bag is empty.</p><a class="button" href="/shop">Explore the shop</a></div>
+<p class="kicker">GHK Labs</p><h1>Your bag</h1><div id="cart"><p>Your bag is empty.</p><p>Checkout opens with the first lot.</p>
+<form class="order" action="/api/notify" method="post">
+  <input type="hidden" name="source" value="cart">
+  <input type="hidden" name="sku" value="P1">
+
+  <div class="capture-row">
+    <label class="preview-only">Email address<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+    <button type="submit"><span class="preview-only">Notify me</span><span class="live-only">Add to bag</span></button>
+  </div>
+  <p role="status"></p>
+</form></div>
   </main>
   <footer data-site-footer><div><a class="brand" href="/" aria-label="GHK Labs home">GHK<span>Labs</span></a><p>Copper Tripeptide-1 for the look and feel of skin</p></div><nav aria-label="Footer"><a href="/shop">Shop</a><a href="/legal/shipping">Shipping</a>
 <a href="/legal/returns">Returns</a>

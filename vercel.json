@@ -1,6 +1,21 @@
 {
   "rewrites": [
     {
+      "source": "/thank-you",
+      "has": [
+        {
+          "type": "query",
+          "key": "error",
+          "value": "1"
+        }
+      ],
+      "destination": "/site/notify-error"
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/site/thank-you"
+    },
+    {
       "source": "/",
       "destination": "/site"
     },
