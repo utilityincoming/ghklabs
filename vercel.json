@@ -1,17 +1,68 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/site/index.html" },
-    { "source": "/styles.css", "destination": "/site/styles.css" },
-    { "source": "/trace.js", "destination": "/site/trace.js" },
-    { "source": "/favicon.svg", "destination": "/site/favicon.svg" },
-    { "source": "/media/(.*)", "destination": "/site/media/$1" },
-    { "source": "/science", "destination": "/site/science.html" },
-    { "source": "/quality", "destination": "/site/quality.html" },
-    { "source": "/raw", "destination": "/site/raw.html" },
-    { "source": "/v1/(.*)", "destination": "/api" },
-    { "source": "/healthz", "destination": "/api" }
+    {
+      "source": "/",
+      "destination": "/site/index.html"
+    },
+    {
+      "source": "/styles.css",
+      "destination": "/site/styles.css"
+    },
+    {
+      "source": "/trace.js",
+      "destination": "/site/trace.js"
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/site/favicon.svg"
+    },
+    {
+      "source": "/media/(.*)",
+      "destination": "/site/media/$1"
+    },
+    {
+      "source": "/science",
+      "destination": "/site/science.html"
+    },
+    {
+      "source": "/quality",
+      "destination": "/site/quality.html"
+    },
+    {
+      "source": "/v1/(.*)",
+      "destination": "/api"
+    },
+    {
+      "source": "/healthz",
+      "destination": "/api"
+    },
+    {
+      "source": "/raw",
+      "destination": "/site/shop/powder"
+    },
+    {
+      "source": "/:page(shop|cart|404|styleguide)",
+      "destination": "/site/:page"
+    },
+    {
+      "source": "/shop/:product(serum|powder)",
+      "destination": "/site/shop/:product"
+    },
+    {
+      "source": "/legal/:policy",
+      "destination": "/site/legal/:policy"
+    },
+    {
+      "source": "/:asset(config.js|layout.js|store.js|pricing.js|pricebook.json|sitemap.xml|robots.txt)",
+      "destination": "/site/:asset"
+    }
   ],
   "crons": [
-    { "path": "/api", "schedule": "0 8 * * *" }
-  ]
+    {
+      "path": "/api",
+      "schedule": "0 8 * * *"
+    }
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false
 }

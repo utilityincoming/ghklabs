@@ -93,3 +93,7 @@ form { margin-block: var(--s2); }
 @media(prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+.live-only,[data-mode=live] .preview-only { display: none; }
+[data-mode=live] .live-only { display: inline; }
+.swatches { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.swatches span::before { content: ""; display: block; width: 48px; height: 48px; background: var(--swatch); border: 1px solid var(--line); }
