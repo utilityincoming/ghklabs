@@ -1,10 +1,29 @@
-import { validateBook } from "./pricing.js";
+import { bindNotify, track } from "/site/notify.js";
+import { evaluatePrice, validateBook } from "./pricing.js";
 
 const live = window.storefront.mode === "live";
 const key = "ghklabs.bag.v1";
 const money = (value, digits = 0) => value.toLocaleString("en-US", {
   style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits
 });
+
+const path = document.body.dataset.route;
+const params = new URLSearchParams(location.search);
+const debug = params.has("debug") && (
+  ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
+  location.hostname.endsWith(".vercel.app")
+);
+
+document.querySelector("[data-hero-cta]")?.addEventListener("click", () => {
+  track("hero_cta_click", { source: "home" });
+});
+if (path.startsWith("/shop/")) track("pdp_view", { path });
+
+for (const form of document.querySelectorAll(".order")) {
+  if (path === "/shop/serum" && params.get("source") === "home") form.elements.source.value = "home";
+  if (!live) bindNotify(form);
+  else form.querySelector("button").disabled = true;
+}
 
 async function start() {
   const response = await fetch("/pricebook.json");
@@ -27,58 +46,68 @@ async function start() {
     };
     return navigator.locks ? navigator.locks.request(key, update) : update();
   }
-  function prices() {
-    for (const node of document.querySelectorAll("[data-price]")) {
-      const item = products.get(node.dataset.price);
-      const parts = [money(item.targetPrice)];
-      if (item.grams) parts.push(money(item.targetPrice / item.grams, 2) + "/g");
-      if (item.status === "suggested") parts.push("launch price");
-      node.textContent = parts.join(" · ");
+  function price(node) {
+    const item = products.get(node.dataset.price);
+    const amount = node.querySelector('[aria-live="polite"]');
+    amount.textContent = money(item.targetPrice);
+    for (const sibling of [...node.children]) {
+      if (sibling !== amount) sibling.remove();
     }
+    function detail(text, className) {
+      const span = document.createElement("span");
+      span.className = className;
+      span.textContent = text;
+      node.append(span);
+    }
+    if (item.grams > 1) detail(money(item.targetPrice / item.grams, 2) + "/g", "unit-price");
+    if (item.status === "suggested") detail("Launch price", "price-chip");
+    if (debug) detail("Planning GM " + (evaluatePrice(book, item).margin * 100).toFixed(2) + "%", "debug-margin");
   }
-  prices();
+  document.querySelectorAll("[data-price]").forEach(price);
   document.querySelector("#pack")?.addEventListener("change", event => {
-    document.querySelector("[data-price]").dataset.price = event.target.value;
-    document.querySelector(".order").dataset.sku = event.target.value;
-    prices();
+    const form = event.target.closest(".order");
+    const slot = form.querySelector("[data-price]");
+    slot.dataset.price = event.target.value;
+    price(slot);
+    track("pack_select", { sku: event.target.value });
   });
 
   for (const form of document.querySelectorAll(".order")) {
-    const email = form.elements.email;
-    email.disabled = live;
+    if (!live) continue;
+    form.elements.email.disabled = true;
     const ack = form.querySelector("[data-ack]");
     const button = form.querySelector("button");
-    const status = form.querySelector('[role="status"]');
     const sync = () => { button.disabled = Boolean(ack && !ack.checked); };
+    if (ack) {
+      ack.required = true;
+      ack.addEventListener("change", () => {
+        sync();
+        track("ack_toggle", { sku: form.elements.sku.value, accepted: ack.checked });
+      });
+    }
     sync();
-    ack?.addEventListener("change", sync);
     form.addEventListener("submit", async event => {
       event.preventDefault();
       if (button.disabled || (ack && !ack.checked)) return;
       button.disabled = true;
       try {
-        if (live) {
-          await changeBag(form.dataset.sku, qty => qty + 1);
-          location.assign("/cart");
-        } else if (window.storefront.notifyEndpoint) {
-          const result = await fetch(window.storefront.notifyEndpoint, {
-            method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: email.value.trim(), sku: form.dataset.sku })
-          });
-          if (!result.ok) throw Error("Submission failed");
-          status.textContent = "Your notification request was received.";
-          email.value = "";
-        } else {
-          status.textContent = "The notification list is not open yet. Your email has not been sent.";
-        }
+        await changeBag(form.elements.sku.value, qty => qty + 1);
+        location.assign("/cart");
       } catch {
-        status.textContent = "Your request could not be saved. Please try again.";
-      } finally { sync(); }
+        form.querySelector('[role="status"]').textContent = "Your bag could not be saved. Please try again.";
+        sync();
+      }
     });
   }
 
   const cart = document.querySelector("#cart");
+  const badge = document.createElement("span");
+  badge.className = "bag-count";
+  document.querySelector(".bag").append(badge);
   function renderCart() {
+    const count = live ? Object.values(readBag()).reduce((sum, qty) => sum + qty, 0) : 0;
+    badge.textContent = String(count);
+    badge.parentElement.setAttribute("aria-label", `Bag, ${count} items`);
     if (!cart || !live) return;
     const lines = Object.entries(readBag());
     if (!lines.length) {
@@ -109,7 +138,7 @@ async function start() {
       <label><input type="checkbox"> ${raw ? 'I am buying GHK-Cu as a cosmetic ingredient to formulate. It is not a finished product to swallow, inject, or apply as sold.' : 'I have read the cosmetic disclaimer.'}</label>
       <button disabled>Checkout</button><p role="status"></p>`;
     const checkout = summary.querySelector("button");
-    summary.querySelector("input").onchange = event => { checkout.disabled = !event.target.checked; };
+    summary.querySelector("input").onchange = event => { checkout.disabled = !event.target.checked; track("ack_toggle", { source: "cart", accepted: event.target.checked }); };
     checkout.onclick = () => { summary.querySelector('[role="status"]').textContent = "Checkout is not connected yet."; };
     cart.append(summary);
   }
@@ -117,7 +146,6 @@ async function start() {
   window.addEventListener("storage", event => { if (event.key === key || !event.key) renderCart(); });
   window.addEventListener("pageshow", renderCart);
 
-  const path = document.body.dataset.route;
   if (path.startsWith("/shop/")) {
     const serum = path.endsWith("/serum");
     const variants = book.products.filter(item => serum === !item.grams);
@@ -135,6 +163,7 @@ async function start() {
     document.head.append(data);
   }
 }
-start().catch(() => {
+start().catch(error => {
+  console.error("Storefront initialization failed", error);
   for (const node of document.querySelectorAll("[data-price]")) node.textContent = "Price unavailable";
 });

@@ -1,0 +1,45 @@
+export function track(name, data) {
+  window.va?.("event", { name, data });
+}
+
+const success = "Noted. One email when this lot ships, no list.";
+function failure() {
+  const address = window.storefront.supportEmail;
+  return address ? `That did not save. Try again, or write ${address}.` : "That did not save. Try again.";
+}
+
+export function bindNotify(form) {
+  const status = form.querySelector('[role="status"]');
+  const button = form.querySelector('button[type="submit"]');
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const { email, sku, source } = Object.fromEntries(new FormData(form));
+    const fields = { sku, source };
+    track("notify_submit", fields);
+    button.disabled = true;
+    try {
+      const { notifyEndpoint, supportEmail } = window.storefront;
+      if (!notifyEndpoint) {
+        const query = new URLSearchParams({ subject: "Lot notification", body: `Email: ${email}\nSKU: ${sku}\nSource: ${source}` });
+        location.href = `mailto:${supportEmail || ""}?${query.toString().replaceAll("+", "%20")}`;
+        status.textContent = "Send the draft in your email app to request a notification.";
+        return;
+      }
+      const response = await fetch(notifyEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, ...fields }),
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!response.ok || !(await response.json()).ok) throw Error("Capture failed");
+      status.textContent = success;
+      form.elements.email.value = "";
+      track("notify_success", fields);
+    } catch {
+      status.textContent = failure();
+    } finally {
+      button.disabled = false;
+    }
+  });
+}

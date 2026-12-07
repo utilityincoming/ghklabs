@@ -139,3 +139,22 @@ button[type=submit] { min-width: 9em; }
 .cards { align-items: stretch; }
 .card { display: flex; flex-direction: column; align-items: flex-start; }
 .card .price { margin-top: auto; }
+
+a, input, select, button { min-width: 44px; }
+input[type=checkbox] { width: 44px; height: 44px; }
+.hero h1 { max-width: none; font-size: clamp(2.75rem, 5.4vw, 5.5rem); }
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.price > [aria-live] { font-size: var(--lead); }
+.price-chip, .bag-count { padding-inline: var(--s1); border-radius: var(--r2); background: var(--wash); font: var(--small)/1.6 var(--mono); }
+.bag-count { margin-left: var(--s1); }
+.unit-price, .data-pending, .debug-margin, .price-chip { color: #47566a; }
+.debug-margin { flex-basis: 100%; font: var(--small)/1.5 var(--mono); }
+.capture-row { display: flex; gap: var(--s1); align-items: end; max-width: 32rem; }
+.capture-row label { min-width: 0; display: grid; gap: var(--s1); flex: 1; }
+.capture-row input { width: 100%; height: 48px; }
+.capture-row button { min-width: 0; padding-inline: var(--s2); }
+.order [role=status]:not(:empty), .order .notice, .order .acknowledgment { margin-top: var(--s2); }
+[data-mode=live] .acknowledgment { display: flex; }
+@media(max-width:720px) {
+  .serum-intro > div { grid-row: 1; }
+}

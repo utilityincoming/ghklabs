@@ -34,7 +34,10 @@ export function bundleAllowed(book, wholesale, landedPackCost) {
 }
 
 export function validateBook(book) {
-  for (const item of book.products) evaluatePrice(book, item);
+  for (const item of book.products) {
+    const { margin } = evaluatePrice(book, item);
+    if (margin === null || margin < item.floorGM) throw Error(item.sku + ": margin below floor or missing cost");
+  }
   const ladder = [
     ...book.products.filter(p => p.grams).map(p => p.targetPrice / p.grams),
     ...book.laterPowder.map(p => p.perGram)
