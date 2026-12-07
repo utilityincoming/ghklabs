@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/site/index.html"
+      "destination": "/site"
     },
     {
       "source": "/styles.css",
@@ -22,11 +22,11 @@
     },
     {
       "source": "/science",
-      "destination": "/site/science.html"
+      "destination": "/site/science"
     },
     {
       "source": "/quality",
-      "destination": "/site/quality.html"
+      "destination": "/site/quality"
     },
     {
       "source": "/v1/(.*)",
