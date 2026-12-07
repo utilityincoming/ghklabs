@@ -225,3 +225,19 @@ main > .feature { margin-top: var(--s5); padding: 0; border: 0; }
   aspect-ratio: 2 / 1;
   object-fit: cover;
 }
+
+.ingredient-name { white-space: nowrap; }
+@media (max-width: 720px) {
+  .cover, .purchase-intro { padding-block: var(--s2) var(--s3); row-gap: var(--s2); }
+  .cover .kicker, .purchase-intro .kicker, .feature .kicker { margin-bottom: var(--s1); }
+  .cover-deck .lede, .purchase-intro .lede { margin: 0 0 var(--s2); }
+  .purchase-intro h1 { margin-bottom: var(--s2); }
+  main > .cover + .feature, main > .purchase-intro + .feature { margin-top: 0; }
+  .order-panel .price { min-height: 44px; margin-bottom: var(--s1); }
+  .order-panel .notice { padding: var(--s2); }
+  .feature-copy { padding: var(--s3); }
+  .feature-copy > :last-child, .order-panel [role=status]:empty { margin-bottom: 0; }
+  [data-route="/shop/serum"] .feature img { aspect-ratio: 1.8; object-fit: cover; }
+  .feature ~ .detail-row { margin-top: var(--s4); padding-top: var(--s3); row-gap: var(--s1); }
+  .feature ~ .detail-row h2 { margin-bottom: var(--s1); }
+}
