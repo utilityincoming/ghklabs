@@ -34,8 +34,8 @@
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
 <section class="purchase-intro">
-  <div><p class="kicker">Formulator material</p><h1>GHK-Cu <em>powder.</em></h1>
-  <p class="lede">A cosmetic ingredient for formulation, in 1 g and 5 g packs. Choose a pack to see its price.</p></div>
+  <div><p class="kicker">Cosmetic ingredient</p><h1>GHK-Cu <em>powder.</em></h1>
+  <p class="lede">For formulators. Choose a 1 g or 5 g pack.</p></div>
   <div class="order-panel"><form class="order" action="/api/notify" method="post">
   <input type="hidden" name="source" value="pdp-powder">
   <label>Pack weight <select name="sku" id="pack"><option value="R1">1 g</option><option value="R2">5 g</option></select></label>
@@ -44,27 +44,33 @@
     <label class="preview-only">Email address<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
     <button type="submit"><span class="preview-only">Notify me</span><span class="live-only">Add to bag</span></button>
   </div>
-  <p class="preview-only notice">I am buying GHK-Cu as a cosmetic ingredient to formulate. It is not a finished product to swallow, inject, or apply as sold.</p>
+  <p class="preview-only notice">For formulation only. Do not swallow, inject, or apply as sold.</p>
   <label class="live-only acknowledgment"><input type="checkbox" data-ack> I am buying GHK-Cu as a cosmetic ingredient to formulate. It is not a finished product to swallow, inject, or apply as sold.</label>
   <p role="status"></p>
 </form></div>
 </section>
-<section class="feature"><figure><img src="/media/04-ghk-cu-illustration.webp" alt="Illustration of the copper peptide" width="1536" height="1024" loading="lazy"></figure><div class="feature-copy"><p class="kicker">Ingredient identity</p><h2>Three amino acids and copper.</h2><p>Glycyl-L-histidyl-L-lysine copper is the chemical name. On a cosmetic ingredient label, look for Copper Tripeptide-1.</p></div></section>
+<section class="feature">
+  <figure><img src="/media/04-ghk-cu-illustration.webp"
+      srcset="/media/04-ghk-cu-illustration-768.webp 768w, /media/04-ghk-cu-illustration.webp 1536w"
+      sizes="(max-width: 720px) 94vw, (max-width: 1536px) 53vw, 800px"
+      width="1536" height="1024" loading="lazy" alt="Structural illustration of the GHK-Cu copper complex"></figure>
+  <div class="feature-copy">
+    <h2>Ingredient identity</h2>
+    <dl class="spec-list">
+      <div><dt>Chemical name</dt><dd>Glycyl-L-histidyl-L-lysine copper</dd></div>
+      <div><dt>Cosmetic label name</dt><dd>Copper Tripeptide-1</dd></div>
+      <div><dt>CAS number</dt><dd>89030-95-5</dd></div>
+    </dl>
+  </div>
+</section>
 <section class="detail-row">
-  <h2>Specifications</h2>
-  <div><table><tbody>
-<tr><th scope="row">Identity</th><td>Glycyl-L-histidyl-L-lysine copper</td></tr>
-<tr><th scope="row">CAS</th><td>89030-95-5</td></tr>
-<tr><th scope="row">Net weight</th><td class="data-pending" data-pending>Pending certificate</td></tr>
-<tr><th scope="row">Lot</th><td class="data-pending" data-pending>Pending certificate</td></tr>
-<tr><th scope="row">Method</th><td class="data-pending" data-pending>Pending certificate</td></tr>
-<tr><th scope="row">Purity</th><td class="data-pending" data-pending>Pending certificate</td></tr></tbody></table></div>
-</section><section class="detail-row">
-  <h2>Storage and lot file</h2>
-  <div><p>Storage guidance comes from the manufacturer’s certificate for the lot. The first certificate is pending.</p><a href="/quality">Read the certificate guide</a></div>
-</section><section class="detail-row">
-  <h2>Formulator notice</h2>
-  <div><p>This powder is supplied for formulation. A finished serum is a separate product.</p><a href="/legal/raw-material-notice">Read the raw material notice</a></div>
+  <h2>Lot specifications</h2>
+  <div>
+    <p class="data-pending" data-pending="net-weight lot method purity">Pending certificate</p>
+    <p>The first lot file will give the net weight, lot code, test method, purity, and storage guidance.</p>
+    <a href="/quality">How to read a certificate</a><br>
+    <a href="/legal/raw-material-notice">Read the raw material notice</a>
+  </div>
 </section>
   </main>
   <footer data-site-footer><div><a class="brand" href="/" aria-label="GHK Labs home">GHK<span>Labs</span></a><p>Copper Tripeptide-1 for the look and feel of skin</p></div><nav aria-label="Footer"><a href="/shop">Shop</a><a href="/legal/shipping">Shipping</a>
