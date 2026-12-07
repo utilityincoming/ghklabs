@@ -153,7 +153,7 @@ async function start() {
     data.type = "application/ld+json";
     data.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "Product", name: variants[0].name,
-      image: document.querySelector("main img").src,
+      image: document.querySelector('meta[property="og:image"]').content,
       offers: variants.map(item => ({
         "@type": "Offer", sku: item.sku, name: item.size, price: item.targetPrice,
         url: "https://ghklabs.com" + path, priceCurrency: "USD",
