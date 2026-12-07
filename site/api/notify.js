@@ -4,9 +4,13 @@ export const config = { runtime: "edge" };
 const sources = new Set(["home", "pdp-serum", "pdp-powder", "cart"]);
 const skus = new Set(["P1", "R1", "R2"]);
 
+// Only these locally constructed diagnostics are safe to log. Fetch errors can
+// contain the contact URL, and Resend error messages can echo the submitted data.
+class ContactWriteError extends Error {}
+
 async function saveContact({ email, sku, source }) {
   const token = process.env.RESEND_API_KEY;
-  if (!token) throw Error("Missing Resend configuration");
+  if (!token) throw new ContactWriteError("missing_api_key");
 
   // Each SKU has its own property so one signup cannot overwrite another SKU.
   const properties = { [`ghk_notify_${sku.toLowerCase()}_source`]: source };
@@ -19,17 +23,25 @@ async function saveContact({ email, sku, source }) {
     body: JSON.stringify(body)
   });
 
+  let operation = "update";
   let response = await write("PATCH", byEmail, { properties });
   if (response.status === 404) {
+    operation = "create";
     response = await write("POST", contacts, { email, properties });
     // Another request may have created the contact between these two writes.
-    if ([409, 422].includes(response.status)) {
+    const validation = response.status === 422 ? await response.clone().json().catch(() => ({})) : {};
+    if (response.status === 409 || /already exists/i.test(validation?.message ?? "")) {
+      operation = "update_after_conflict";
       response = await write("PATCH", byEmail, { properties });
     }
   }
-  if (!response.ok) throw Error("Resend Contacts HTTP " + response.status);
-  const contact = await response.json();
-  if (!contact.id) throw Error("Missing contact receipt");
+  if (!response.ok) {
+    const body = await response.json().catch(() => null);
+    const propertyIssue = /propert/i.test(body?.message ?? "") ? " contact_property" : "";
+    throw new ContactWriteError(`${operation} HTTP ${response.status}${propertyIssue}`);
+  }
+  const contact = await response.json().catch(() => null);
+  if (!contact?.id) throw new ContactWriteError(operation + " missing_receipt");
 }
 
 export default async function notify(request) {
@@ -64,8 +76,10 @@ export default async function notify(request) {
     try {
       await saveContact(capture);
       status = 200;
-    } catch {
-      // Provider details and the submitted address stay out of logs and responses.
+    } catch (error) {
+      const reason = error instanceof ContactWriteError ? error.message
+        : error?.name === "TimeoutError" ? "timeout" : "request_failed";
+      console.error("notify.contact_write_failed", reason);
       status = 503;
     }
   }
