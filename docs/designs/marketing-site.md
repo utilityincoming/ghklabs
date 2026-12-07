@@ -43,3 +43,9 @@ Cu(II)GHK at pH 7.4 has a d–d maximum at 606 nm (Ufnalska et al., Inorg. Chem.
 ## Out of scope
 
 Accounts, a live dispatcher in the browser, and changing `/v1` behavior.
+
+## Storefront layout v2
+
+2026-12-06. The launch template uses static pages, with a single preview/live switch. The serum leads the homepage. The lot status and a specimen certificate follow it, and the powder has a separate formulator page. The shop uses one product-card anatomy. The powder selector updates price per gram and requires the formulator acknowledgment. The preview exposes suggested retail as “launch price.” Confirmed costs, released lots, approved policies and operational services remain launch gates.
+
+The palette is cream, ivory, slate and ink-blue with pale blue for status. Signal blue is reserved for fills and large text. Shared navigation, static fallbacks, local font assets and reserved media dimensions support the narrow layout. The public powder alias points to the product canonical. See the README for price review, email receiver setup and bag behavior.

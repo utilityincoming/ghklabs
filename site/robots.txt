@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ghklabs.com/sitemap.xml
