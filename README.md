@@ -36,7 +36,9 @@ The storefront is checked-in HTML, CSS and JavaScript under `site/`. Vercel serv
 
 Set `mode` in `site/config.js` to `preview` or `live`. Preview is the checked-in default. Live enables a browser-local bag and product-specific notices. Payment and order submission are outside this release. A static server used for local QA must resolve extensionless paths to their HTML files and serve `/raw` from `shop/powder.html`.
 
-Set `notifyEndpoint` to an approved HTTPS signup receiver. The form sends JSON containing `email` and `sku` and confirms receipt only after a successful HTTP response. With the endpoint blank, it explains that the list is closed and discards the address. Configure consent, retention, allowed origin and the approved privacy text with that receiver before enabling collection.
+The “Notify me” forms post to `/api/notify`. Set `RESEND_API_KEY` as a server-side Vercel environment variable with access to Contacts, then deploy. In the connected Resend team, define three **string** contact properties, without fallback values: `ghk_notify_p1_source`, `ghk_notify_r1_source`, and `ghk_notify_r2_source`. Each populated property records a request for that SKU and the most recent source for that SKU. The contact's email identifies the customer. Submitting for another pack preserves the first request.
+
+Both fetch and native HTML submissions wait for Resend's contact receipt. A failed write shows the retry message. The handler only creates or updates contact records and leaves existing unsubscribe preferences intact. Email delivery is a separate future integration.
 
 Update suggested or confirmed retail only in `site/pricebook.json`. The accepted pack ladder takes precedence over rounding a fresh model recommendation. `evaluatePrice` in `site/pricing.js` computes floor, target, rounding and the serum ceiling. Run it privately with verified costs, previous cost, previous check date and original retail when reviewing changes. Keep confidential wholesale out of public files. Record the new review date on sign-off. A null cost or review date means evidence is pending. Larger tiers and the conditional bundle are planning inputs only.
 
