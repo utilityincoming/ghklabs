@@ -30,7 +30,17 @@ _ = d.DeliverOnce(ctx, ids[0])
 
 The accepted API design is `docs/designs/webhook-api.md`.
 
-The product page is a static site in `site/` (`docs/designs/marketing-site.md`). It documents the same calls and does not change `/v1`. Serve it with any static file server from that directory. On Vercel, `/` rewrites to `site/index.html`, and `/v1/*` plus `/healthz` still rewrite to the Go handler. `GET /healthz` is the public health check on that deployment, because `/` is the page.
+The storefront is checked-in HTML, CSS and JavaScript under `site/`. Vercel serves extensionless shop and policy routes. The product pages share a price book and the same preview/live markup. The Go handler still owns `/v1/*` and `/healthz`. The daily cron calls `GET /api`.
+
+## Operating the storefront
+
+Set `mode` in `site/config.js` to `preview` or `live`. Preview is the checked-in default. Live enables a browser-local bag and product-specific notices. Payment and order submission are outside this release. A static server used for local QA must resolve extensionless paths to their HTML files and serve `/raw` from `shop/powder.html`.
+
+Set `notifyEndpoint` to an approved HTTPS signup receiver. The form sends JSON containing `email` and `sku` and confirms receipt only after a successful HTTP response. With the endpoint blank, it explains that the list is closed and discards the address. Configure consent, retention, allowed origin and the approved privacy text with that receiver before enabling collection.
+
+Update suggested or confirmed retail only in `site/pricebook.json`. The accepted pack ladder takes precedence over rounding a fresh model recommendation. `evaluatePrice` in `site/pricing.js` computes floor, target, rounding and the serum ceiling. Run it privately with verified costs, previous cost, previous check date and original retail when reviewing changes. Keep confidential wholesale out of public files. Record the new review date on sign-off. A null cost or review date means evidence is pending. Larger tiers and the conditional bundle are planning inputs only.
+
+Shared navigation lives in `site/layout.js`. When changing links, update the static header and footer in each HTML file too. The internal component reference is at `/styleguide`.
 
 Greenfield project set up for [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (EGM) design-driven development.
 

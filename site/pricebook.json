@@ -1,0 +1,40 @@
+{
+  "processingRate": 0.029,
+  "processingFixed": 0.30,
+  "platform": 1,
+  "roundingThreshold": 50,
+  "roundingStepAbove": 5,
+  "maxDiscount": 0.15,
+  "costRecheckThreshold": 0.10,
+  "bundle": { "price": 155, "minMargin": 0.60 },
+  "laterPowder": [
+    { "grams": 10, "perGram": 19.90, "channel": "deferred" },
+    { "grams": 100, "perGram": 7.90, "channel": "quote" },
+    { "grams": 1000, "perGram": 4.90, "channel": "quote" }
+  ],
+  "products": [
+    {
+      "sku": "P1", "status": "suggested", "name": "Copper Tripeptide-1 serum",
+      "size": "Target 30 mL", "costBasis": "finished_wholesale", "landedCost": null,
+      "floorPrice": 42, "targetPrice": 48, "ceilingPrice": 58,
+      "floorGM": 0.50, "targetGM": 0.52,
+      "competitorRefs": [], "checkedOn": null
+    },
+    {
+      "sku": "R1", "status": "suggested", "name": "GHK-Cu powder",
+      "size": "1 g", "grams": 1, "costBasis": "landed_raw_plus_repack",
+      "landedCost": null, "planningCost": 7.50,
+      "floorPrice": 24, "targetPrice": 34, "ceilingPrice": 45,
+      "floorGM": 0.65, "targetGM": 0.75,
+      "competitorRefs": ["RS Synthesis 1g $75", "Carolina 1g $24.80"], "checkedOn": null
+    },
+    {
+      "sku": "R2", "status": "suggested", "name": "GHK-Cu powder",
+      "size": "5 g", "grams": 5, "costBasis": "landed_raw_plus_repack",
+      "landedCost": null, "planningCost": 22.50,
+      "floorPrice": null, "targetPrice": 119, "ceilingPrice": null,
+      "floorGM": 0.65, "targetGM": 0.75,
+      "competitorRefs": [], "checkedOn": null
+    }
+  ]
+}
