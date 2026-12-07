@@ -80,3 +80,13 @@ test("invalid signups and missing configuration make no provider requests", asyn
   assert.equal((await submit(fields, true)).status, 503);
   assert.equal(calls.length, 0);
 });
+
+test("a create-time property rejection is logged safely and never retried as a duplicate", async (t) => {
+  const log = t.mock.method(console, "error", () => {});
+  provider([404], [422, { message: "Unknown contact property for " + fields.email }]);
+  const response = await submit(fields, true);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { ok: false });
+  assert.deepEqual(calls.map(([method]) => method), ["PATCH", "POST"]);
+  assert.deepEqual(log.mock.calls[0].arguments, ["notify.contact_write_failed", "create HTTP 422 contact_property"]);
+});
