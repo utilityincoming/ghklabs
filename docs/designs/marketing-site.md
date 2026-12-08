@@ -24,6 +24,8 @@ The page is original markup. It does not vendor a paid template.
 
 ## Color
 
+> Superseded by [brand-color.md](brand-color.md) (Copper Blue No. 02). Kept for the chemistry record.
+
 The page is light. The blue it attributes is the color of light that has passed through GHK-Cu.
 
 Cu(II)GHK at pH 7.4 has a d–d maximum at 606 nm (Ufnalska et al., Inorg. Chem. 2021). A broad Gaussian on that center, 70 nm wide, under D65 transmits sRGB `#6c9ef9`, hue about 226°. That hex is `--signal` and `--solution`. It is the fill for buttons, the delivered state, and the trace glow. Unbound aqua copper absorbs near 816 nm and looks cyan. That cyan is not this blue.
