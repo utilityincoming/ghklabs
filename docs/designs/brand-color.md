@@ -64,3 +64,7 @@ Laboratory Silver is a divider color only (1.5:1 on white). It never carries tex
 ## Restraint
 
 One blue does the work. No gradients, glows or neon. Photography stays as shot. Blue marks what you can act on and what identifies the brand; the rest is white, midnight and silver.
+
+## Icon and browser chrome
+
+The favicon set (`favicon.svg`, `favicon.ico`, `media/copper-blue-touch.png`) keeps the Powder Paper fold on a Midnight tile, with a Laboratory Silver facet, a Signature Blue facet and the copper mark. The three files are rendered from the SVG together; bump the `?v=` tag on the SVG link when it changes. Each page sets `theme-color` to Clinical White in light mode and Midnight in dark mode.
