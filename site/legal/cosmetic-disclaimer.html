@@ -10,6 +10,8 @@
   <link rel="apple-touch-icon" href="/media/copper-blue-touch.png" sizes="180x180">
   <meta name="theme-color" content="#FAFCFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071332" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="/media/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-2zI.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/media/fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zATiw.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/config.js"></script>
   <script defer src="/layout.js"></script>
@@ -36,9 +38,22 @@
 <a href="/science">Science</a>
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
-<article class="narrow"><p class="kicker">Store policy</p><h1>Cosmetic disclaimer</h1><p>This is a cosmetic, sold for the look and feel of skin: softer-looking texture and a moisturized feel. It is not a drug. It is not meant to treat, prevent, or change any disease or condition, and nothing on this site should be read that way.</p>
+<div class="policy grid">
+  <nav class="policy-nav" aria-label="Store policies">
+    <p class="kicker">Store policies</p>
+    <ol>
+      <li><a href="/legal/shipping">Shipping</a></li>
+      <li><a href="/legal/returns">Returns</a></li>
+      <li><a href="/legal/cosmetic-disclaimer" aria-current="page">Cosmetic disclaimer</a></li>
+      <li><a href="/legal/privacy">Privacy</a></li>
+      <li><a href="/legal/terms">Terms</a></li>
+      <li><a href="/legal/raw-material-notice">Raw material notice</a></li>
+    </ol>
+  </nav>
+<article class="policy-body"><p class="kicker">Store policy</p><h1>Cosmetic disclaimer</h1><p>This is a cosmetic, sold for the look and feel of skin: softer-looking texture and a moisturized feel. It is not a drug. It is not meant to treat, prevent, or change any disease or condition, and nothing on this site should be read that way.</p>
 <p>Studies of GHK-Cu as a molecule are linked on the science pages, labeled as studies. They describe what a paper measured, in cells, in animals, or in people. They are not a test of this serum and not a claim about what it does on your skin.</p>
 <p>Use on clean, intact skin. Patch-test first. If redness, burning, itching, or blistering shows up, rinse off and stop, and talk to a physician if it persists. Keep out of reach of children. The package label is the controlling document for ingredients, warnings, and the responsible person; this page does not replace it.</p></article>
+</div>
   </main>
   <footer data-site-footer><div><a class="brand" href="/" aria-label="GHK Labs home">GHK<span>Labs</span></a><p>Copper Tripeptide-1 for the look and feel of skin</p></div><nav aria-label="Footer"><a href="/shop">Shop</a><a href="/legal/shipping">Shipping</a>
 <a href="/legal/returns">Returns</a>

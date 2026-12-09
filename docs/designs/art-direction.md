@@ -13,6 +13,7 @@ Let the molecule inform the brand. The page is a clean laboratory notebook set i
 - **Type does the hierarchy.** Instrument Serif for display, Schibsted Grotesk for reading, IBM Plex Mono for labels and data. Display sizes are large and tight; reading measure stays near 64ch.
 - **Asymmetry.** A 12-column grid. Headlines sit on 5 columns, content on 6–7, with real gutters between. Each home section uses a different composition.
 - **Every image is classified.** Each figure carries a mono caption: *Product rendering*, *Scientific illustration*, *Schematic* or *Diagram*. A figure that is not a photograph of the finished product never implies that it is.
+- **Fonts load without a jump.** Instrument Serif and Schibsted Grotesk use `font-display: swap` over metric-matched fallbacks (`size-adjust` and ascent/descent overrides on Times- and Arial-metric system fonts, measured against the woff files). Both serif faces are preloaded on every page. IBM Plex Mono stays `optional`.
 - **Motion is a whisper.** A 700 ms rise on the home hero, 160 ms color transitions, underline wipes in the nav. All of it switches off under `prefers-reduced-motion`.
 
 ## Route characters
@@ -24,6 +25,8 @@ Let the molecule inform the brand. The page is a clean laboratory notebook set i
 | Powder | Technical data sheet | Line-art plate with crop marks; spec tables with explicit *Pending certificate* rows |
 | Science | Research article | Contents rail; evidence-class tags (laboratory, human, this bottle) |
 | Quality | Laboratory interface | Lot status bar; numbered certificate-anatomy diagram keyed to the checklist |
+| Policies | Reference | Store-policy rail; each bold run-in becomes a mono clause label over a hairline |
+| Thank-you, error, 404 | Status | One centered statement in display type, with a single way back |
 
 ## Imagery
 
