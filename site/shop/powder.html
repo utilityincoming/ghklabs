@@ -37,10 +37,21 @@
 <a href="/science">Science</a>
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
-<section class="purchase-intro">
-  <div><p class="kicker">Cosmetic ingredient</p><h1>GHK-Cu <em>powder.</em></h1>
-  <p class="lede">For formulators. Choose a 1 g or 5 g pack.</p></div>
-  <div class="order-panel"><form class="order" action="/api/notify" method="post">
+<section class="pdp datasheet grid">
+  <figure class="plate-figure">
+    <div class="plate"><img class="lineart" src="/media/04-ghk-cu-illustration-b02.webp"
+      srcset="/media/04-ghk-cu-illustration-b02-768.webp 768w, /media/04-ghk-cu-illustration-b02.webp 1536w"
+      sizes="(max-width: 860px) 100vw, 48vw" width="1536" height="1024" fetchpriority="high"
+      alt="Structural drawing of GHK-Cu: glycine, histidine and lysine, with copper held by three nitrogen atoms"></div>
+    <figcaption><span><b>Fig. 01</b> Scientific illustration</span><span>Glycyl-L-histidyl-L-lysine copper</span></figcaption>
+  </figure>
+  <div class="buy">
+    <p class="kicker">Cosmetic ingredient</p>
+    <h1>GHK-Cu <em>powder.</em></h1>
+    <p class="lede">For formulators. Choose a 1 g or 5 g pack.</p>
+    <div class="order-panel">
+      <p class="prelaunch preview-only">Prelaunch · notify me at first release</p>
+      <form class="order" action="/api/notify" method="post">
   <input type="hidden" name="source" value="pdp-powder">
   <label>Pack weight <select name="sku" id="pack"><option value="R1">1 g</option><option value="R2">5 g</option></select></label>
   <p class="price" data-price="R1"><span aria-live="polite">Price pending</span></p>
@@ -52,33 +63,35 @@
   <label class="live-only acknowledgment"><input type="checkbox" data-ack> I am buying GHK-Cu as a cosmetic ingredient to formulate. It is not a finished product to swallow, inject, or apply as sold.</label>
   <p role="status"></p>
 </form>
-    <aside class="merchant-details" aria-label="Merchant details">
-      <a href="/legal/terms"><img src="/media/merchant-receipt.svg" width="24" height="24" alt="">Sold by GHK Labs</a>
-      <span class="preview-only"><img src="/media/payment-card.svg" width="24" height="24" alt="">No payment at signup</span>
-    </aside>
+      <aside class="merchant-details" aria-label="Merchant details">
+        <a href="/legal/terms"><img src="/media/merchant-receipt.svg" width="24" height="24" alt="">Sold by GHK Labs</a>
+        <span class="preview-only"><img src="/media/payment-card.svg" width="24" height="24" alt="">No payment at signup</span>
+      </aside>
+    </div>
   </div>
 </section>
-<section class="feature">
-  <figure><img src="/media/04-ghk-cu-illustration.webp"
-      srcset="/media/04-ghk-cu-illustration-768.webp 768w, /media/04-ghk-cu-illustration.webp 1536w"
-      sizes="(max-width: 720px) 94vw, (max-width: 1536px) 53vw, 800px"
-      width="1536" height="1024" loading="lazy" alt="Structural illustration of the GHK-Cu copper complex"></figure>
-  <div class="feature-copy">
-    <h2>Ingredient identity</h2>
-    <dl class="spec-list">
-      <div><dt>Chemical name</dt><dd>Glycyl-L-histidyl-L-lysine copper</dd></div>
-      <div><dt>Cosmetic label name</dt><dd>Copper Tripeptide-1</dd></div>
-      <div><dt>CAS number</dt><dd>89030-95-5</dd></div>
-    </dl>
-  </div>
+<section class="detail-row">
+  <h2>Ingredient identity</h2>
+  <div><dl class="spec-list">
+    <div><dt>Chemical name</dt><dd>Glycyl-L-histidyl-L-lysine copper</dd></div>
+    <div><dt>Cosmetic label name</dt><dd>Copper Tripeptide-1</dd></div>
+    <div><dt>CAS number</dt><dd class="mono">89030-95-5</dd></div>
+    <div><dt>Pack weights</dt><dd>1 g · 5 g</dd></div>
+  </dl></div>
 </section>
 <section class="detail-row">
   <h2>Lot specifications</h2>
   <div>
     <p class="data-pending" data-pending="net-weight lot method purity">Pending certificate</p>
+    <dl class="spec-list">
+      <div><dt>Net weight</dt><dd><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Lot code</dt><dd><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Test method</dt><dd><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Purity</dt><dd><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Storage</dt><dd><span class="pending">Pending certificate</span></dd></div>
+    </dl>
     <p>The first lot file will give the net weight, lot code, test method, purity, and storage guidance.</p>
-    <a href="/quality">How to read a certificate</a><br>
-    <a href="/legal/raw-material-notice">Read the raw material notice</a>
+    <a href="/quality">How to read a certificate</a><a href="/legal/raw-material-notice">Read the raw material notice</a>
   </div>
 </section>
   </main>
