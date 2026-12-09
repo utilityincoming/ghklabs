@@ -9,29 +9,59 @@
   font-family: 'Instrument Serif';
   font-style: italic;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url(/media/fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zATiw.woff) format('woff');
 }
 @font-face {
   font-family: 'Instrument Serif';
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url(/media/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-2zI.woff) format('woff');
 }
 @font-face {
   font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
   src: url(/media/fonts/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.woff) format('woff');
 }
 @font-face {
   font-family: 'Schibsted Grotesk';
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
   src: url(/media/fonts/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMN_MYATw.woff) format('woff');
+}
+/*
+ * Metric-matched fallbacks. Instrument Serif and Schibsted Grotesk swap in
+ * when they arrive; these faces size Times- and Arial-metric system fonts so
+ * the swap does not move text. Measured in Chromium against the woff files;
+ * Times New Roman / Liberation Serif and Arial / Liberation Sans share metrics.
+ */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: normal;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('LiberationSerif');
+  size-adjust: 83.82%; ascent-override: 118.11%; descent-override: 36.98%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('LiberationSerif-Italic');
+  size-adjust: 87.70%; ascent-override: 112.88%; descent-override: 35.35%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans');
+  size-adjust: 104.02%; ascent-override: 94.21%; descent-override: 25%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk Fallback';
+  font-weight: 600;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold');
+  size-adjust: 100.18%; ascent-override: 97.82%; descent-override: 25.95%; line-gap-override: 0%;
 }
 /*
  * Color system: Copper Blue No. 02.
@@ -88,8 +118,8 @@
   --r2: 3px;
   --r3: 4px;
   --shadow: 0 8px 24px var(--shadow-color);
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Schibsted Grotesk", Arial, sans-serif;
+  --serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --sans: "Schibsted Grotesk", "Schibsted Grotesk Fallback", Arial, sans-serif;
   --mono: "IBM Plex Mono", monospace;
   --gutter: clamp(20px, 4.4vw, 80px);
   --max: 1520px;
@@ -300,6 +330,7 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 .gallery figure:first-child img { object-position: 50% 55%; }
 .buy { grid-column: 9 / -1; position: sticky; top: 104px; padding-top: var(--s2); }
 .buy h1 { font-size: clamp(2.6rem, 4.6vw, 5rem); margin-bottom: var(--s2); }
+.buy h1 em { display: block; }
 .buy .lede { margin-bottom: var(--s4); }
 .buy .specimen { margin-bottom: var(--s4); grid-template-columns: 1fr 1fr; }
 .order-panel { padding: var(--s3); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 0; }
@@ -461,4 +492,29 @@ main > .lot-line { margin: 0 0 var(--s4); display: grid; grid-template-columns: 
   .buy .specimen, .specimen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   figcaption { justify-content: flex-start; }
   .section { margin-top: var(--s8); }
+}
+
+/* ───────────────────────── Policy and status pages ───────────────────────── */
+/* Links inside running text stay inline; WCAG 2.5.8 exempts them from target size. */
+p a, li a:not(.button), dd a, td a { display: inline; min-height: 0; min-width: 0; }
+.policy-nav li a, .article > aside li a { display: flex; align-items: center; min-height: 44px; }
+.policy { align-items: start; padding-top: clamp(var(--s4), 5vw, var(--s8)); }
+.policy-nav { display: block; grid-column: 1 / span 3; position: sticky; top: 104px; }
+.policy-nav ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--text); font-size: var(--small); }
+.policy-nav li { border-bottom: 1px solid var(--line); }
+.policy-nav a { color: var(--text); text-decoration: none; width: 100%; }
+.policy-nav a:hover { color: var(--accent); }
+.policy-nav a[aria-current="page"] { color: var(--accent); }
+.policy-nav a[aria-current="page"]::before { content: "→ "; white-space: pre; }
+.policy-body { grid-column: 5 / span 7; }
+.policy-body h1 { font-size: clamp(2.8rem, 5.6vw, 5.6rem); letter-spacing: -.04em; margin-bottom: var(--s5); }
+.policy-body p { font-size: 1.06rem; line-height: 1.7; }
+.policy-body p:has(> strong:first-child) { padding-top: var(--s2); margin-bottom: var(--s3); border-top: 1px solid var(--line); }
+.policy-body p > strong:first-child { display: block; font: var(--small)/1.5 var(--mono); font-weight: 400; color: var(--accent); margin-bottom: var(--s1); }
+.status-page { max-width: 40rem; padding-block: clamp(var(--s6), 10vw, 180px); }
+.status-page h1 { font-size: clamp(3rem, 6.4vw, 6.4rem); letter-spacing: -.04em; }
+.status-page p:not(.kicker) { font-size: var(--lead); line-height: 1.45; }
+main > .policy:first-child, main > .status-page:first-child { margin-top: calc(-1 * clamp(var(--s5), 5vw, var(--s8))); }
+@media (max-width: 860px) {
+  .policy-nav { position: static; order: 2; margin-top: var(--s6); }
 }
