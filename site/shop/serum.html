@@ -37,10 +37,26 @@
 <a href="/science">Science</a>
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
-<section class="purchase-intro">
-  <div><p class="kicker">Finished cosmetic</p><h1>Copper <span class="ingredient-name">Tripeptide-1</span> <em>serum.</em></h1>
-  <p class="lede">For softer-looking texture and skin that feels moisturized.</p></div>
-  <div class="order-panel"><form class="order" action="/api/notify" method="post">
+<section class="pdp grid">
+  <div class="gallery" aria-label="Serum images">
+    <figure><div class="plate"><img src="/media/01-product-hero-b02.webp" srcset="/media/01-product-hero-b02-768.webp 768w, /media/01-product-hero-b02.webp 1536w" sizes="(max-width: 860px) 100vw, 56vw" width="1536" height="1024" fetchpriority="high" alt="A clear glass dropper bottle of cobalt-blue serum with a white cap and a plain sample label"></div>
+      <figcaption><span><b>Fig. 01</b> Product rendering</span><span>Illustrative · sample lot code</span></figcaption></figure>
+    <figure><div class="plate"><img src="/media/03-application-detail-b02.webp" srcset="/media/03-application-detail-b02-768.webp 768w, /media/03-application-detail-b02.webp 1536w" sizes="(max-width: 860px) 50vw, 28vw" width="1536" height="1024" loading="lazy" alt="A drop of blue serum forming at the tip of a glass pipette"></div>
+      <figcaption><b>Fig. 02</b> Rendering</figcaption></figure>
+    <figure><div class="plate"><img src="/media/06-serum-macro-b02.webp" srcset="/media/06-serum-macro-b02-768.webp 768w, /media/06-serum-macro-b02.webp 1536w" sizes="(max-width: 860px) 50vw, 28vw" width="1536" height="1024" loading="lazy" alt="Close view of blue serum in a glass bottle, the dropper tube through the liquid"></div>
+      <figcaption><b>Fig. 03</b> Rendering</figcaption></figure>
+  </div>
+  <div class="buy">
+    <p class="kicker">Finished cosmetic</p>
+    <h1>Copper <span class="ingredient-name">Tripeptide-1</span> <em>serum.</em></h1>
+    <p class="lede">For softer-looking texture and skin that feels moisturized.</p>
+    <dl class="specimen">
+      <div><dt>Peptide</dt><dd>GHK-Cu</dd></div>
+      <div><dt>Target fill</dt><dd>30 mL, pending label confirmation</dd></div>
+    </dl>
+    <div class="order-panel">
+      <p class="prelaunch preview-only">Prelaunch · notify me at first release</p>
+      <form class="order" action="/api/notify" method="post">
   <input type="hidden" name="source" value="pdp-serum">
   <input type="hidden" name="sku" value="P1">
   <p class="price" data-price="P1"><span aria-live="polite">Price pending</span></p>
@@ -50,34 +66,35 @@
   </div>
   <p role="status"></p>
 </form>
-    <p>Target fill: 30 mL, pending label confirmation.</p>
-    <p>Shipped by our fulfillment partner.</p>
-    <aside class="merchant-details" aria-label="Merchant details">
-      <a href="/legal/terms"><img src="/media/merchant-receipt.svg" width="24" height="24" alt="">Sold by GHK Labs</a>
-      <span class="preview-only"><img src="/media/payment-card.svg" width="24" height="24" alt="">No payment at signup</span>
-    </aside>
+      <p>Shipped by our fulfillment partner.</p>
+      <aside class="merchant-details" aria-label="Merchant details">
+        <a href="/legal/terms"><img src="/media/merchant-receipt.svg" width="24" height="24" alt="">Sold by GHK Labs</a>
+        <span class="preview-only"><img src="/media/payment-card.svg" width="24" height="24" alt="">No payment at signup</span>
+      </aside>
+    </div>
   </div>
 </section>
-<section class="feature">
-  <figure><img src="/media/03-application-detail.webp"
-      srcset="/media/03-application-detail-768.webp 768w, /media/03-application-detail.webp 1536w"
-      sizes="(max-width: 720px) 94vw, (max-width: 1536px) 53vw, 800px"
-      width="1536" height="1024" loading="lazy" alt="A drop of pale-blue serum at the tip of a pipette"></figure>
-  <div class="feature-copy">
-    <h2>How to use</h2>
-    <p>After cleansing, apply a few drops to unbroken skin, morning and evening. Follow with moisturizer if you wish.</p>
-    <p>Before first use, patch-test on the inner forearm. If you notice redness, burning, itching, or blistering, rinse off and stop. Talk to a physician if irritation occurs. Keep out of reach of children.</p>
+<section class="detail-row">
+  <h2>How to use</h2>
+  <div>
+    <ol class="steps">
+      <li>After cleansing, apply a few drops to unbroken skin, morning and evening.</li>
+      <li>Follow with moisturizer if you wish.</li>
+    </ol>
+    <p class="notice caution">Before first use, patch-test on the inner forearm. If you notice redness, burning, itching, or blistering, rinse off and stop. Talk to a physician if irritation occurs. Keep out of reach of children.</p>
   </div>
 </section>
 <section class="detail-row">
   <h2>Formula details</h2>
   <div><dl class="spec-list">
 <div><dt>Peptide</dt><dd>GHK-Cu, listed as Copper Tripeptide-1 on cosmetic labels.</dd></div>
-<div><dt>Concentration and full INCI</dt><dd>Pending label confirmation.</dd></div>
+<div><dt>Concentration and full INCI</dt><dd><span class="pending">Pending label confirmation.</span></dd></div>
+<div><dt>Target fill</dt><dd>30 mL, pending label confirmation.</dd></div>
 </dl></div>
-</section><section class="detail-row">
+</section>
+<section class="detail-row">
   <h2>Lot and certificate</h2>
-  <div><p>Each bottle carries a lot code. The manufacturer’s certificate will be posted when the first lot is released.</p><a href="/quality">How to check a lot</a><br><a href="/legal/cosmetic-disclaimer">Cosmetic disclaimer</a></div>
+  <div><p>Each bottle carries a lot code. The manufacturer’s certificate will be posted when the first lot is released.</p><a href="/quality">How to check a lot</a><a href="/legal/cosmetic-disclaimer">Cosmetic disclaimer</a></div>
 </section>
   </main>
   <footer data-site-footer><div><a class="brand" href="/" aria-label="GHK Labs home">GHK<span>Labs</span></a><p>Copper Tripeptide-1 for the look and feel of skin</p></div><nav aria-label="Footer"><a href="/shop">Shop</a><a href="/legal/shipping">Shipping</a>
