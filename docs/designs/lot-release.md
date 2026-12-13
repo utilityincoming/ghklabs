@@ -1,6 +1,6 @@
 # Lot release and the public lot register
 
-Status: proposed
+Status: accepted 2026-12-13 (merged in utilityincoming/ghklabs#48). Revision 1, proposed 2026-12-13: the notify email moves to switch 3, plus the field map and the release message copy.
 
 This design moves the site from "awaiting the first lot" to published lots without redesigning the site. It describes one checked-in lot register. Every lot and quality surface reads that register. The register keeps a hash for each manufacturer certificate. A release follows a fixed order, ending with a `lot.released` event. Not legal advice. [pre-publish-checklist.md](pre-publish-checklist.md) still gates every lot.
 
@@ -95,10 +95,34 @@ Rendering is client-side to keep the checked-in static architecture. Crawlers se
 | Switch | What changes | Who flips it |
 | --- | --- | --- |
 | 1. Lot published | A row in `lots.json` and the certificate in `site/coa/`. Lot surfaces go live. Notify capture continues. | Operator, after Gates A–D for the lot |
-| 2. Notify conversion | People who asked for that product hear about the release. | Operator, after switch 1 is live and verified |
-| 3. Checkout | `mode: "live"` in `site/config.js`, with a payment path. | Principal, after Gate E (entity, responsible person, processor) |
+| 2. Checkout | `mode: "live"` in `site/config.js`, with a payment path, and the product has a current released lot. | Principal, after Gate E (entity, responsible person, processor) |
+| 3. The one email | People who asked for that product get the single email they were promised. | Operator, after switch 2 is live for that product |
 
-Switch 1 does not need switch 3. A visitor can read and check a real certificate before anything is for sale, which is the trust the notify list was promised.
+Switch 1 does not need switch 2. A visitor can read and check a real certificate before anything is for sale.
+
+**Revision 1: the email waits for checkout.** Every signup was promised "One email when this lot ships, no list" (`site/notify.js`, `/thank-you`). An email sent at switch 1 would spend that one email on a product nobody can buy, so it waits until the product is purchasable. The serum and the powder switch separately: powder checkout waits on processor acceptance ([storefront.md](storefront.md) Q3), and the powder email waits with it.
+
+### Field map: pending to live
+
+Every brace on a lot surface, its register key, and its source document. A blank row stays pending, so a missing figure never blocks the others.
+
+| Fact | Register key | Source | Fills |
+| --- | --- | --- | --- |
+| Lot code | `lotCode` | The unit and the COA | Home register and specimen, `/quality`, serum lot section, powder spec table |
+| Released date | `releasedOn` | COA | Same as lot code |
+| Certificate file | `coa.path` (the file goes in `site/coa/`) | Supply partner, unedited | COA links on all four pages |
+| File hash | `coa.sha256`, `coa.recordedOn` | `node scripts/lot-check.mjs --hash` | Home register, `/quality` ledger and in-browser check |
+| Identity method (result if stated) | `figures.identity.method`, `.result` | COA | `/quality`, serum lot line, powder "Test method" |
+| Purity and its method | `figures.purity.value`, `.method` | COA | `/quality`, serum lot line, powder "Purity" |
+| Appearance | `figures.appearance` | COA, if reported | `/quality` |
+| Storage | `figures.storage` | COA, if reported | `/quality`, powder "Storage" |
+| Serum percent | `label.percent` | Finished-product label or formula sheet | Serum "Concentration and full INCI" |
+| Serum net contents | `label.netContents` | Label | Serum "Target fill" (both places) |
+| Serum pH | `label.pH` | Formula sheet | Register only. No surface renders it until a design places it. |
+| Powder net weight per pack | `packs.R1`, `packs.R2` | Pack labels | Powder "Net weight" |
+| Recall | `status`, `recall.on`, `recall.note` | Operator decision | First line on every surface for that lot |
+
+Outside the register, and still blocking launch rather than switch 1: full INCI (printed on the package; the page points to it), `{price}` (`site/pricebook.json`), and `{entity}`, `{address}` and `{support_email}` (Gate A and Gate E).
 
 ### Release order (operator)
 
@@ -112,7 +136,7 @@ The operator checklist lives in [lot-release-runbook.md](../lot-release-runbook.
 6. Open a pull request. A second person compares each figure with the PDF. Merge and deploy.
 7. On the live site, open `/quality`, press "Check this file", and confirm it matches.
 8. Publish `lot.released` (below).
-9. Convert the notify list for that product (switch 2).
+9. After checkout opens for that product (switch 2), send the one email (switch 3).
 
 ### `lot.released` and `lot.recalled`
 
@@ -137,9 +161,54 @@ Events still go through the accepted webhook API. This design adds a payload con
 - The event id is derived from product and lot, so a repeat publish of the same release is recognizable. Making publish idempotent on event id is a follow-up to [webhook-api.md](webhook-api.md).
 - Under the reseller model we ingest a partner's release and do not originate it ([fulfillment-model.md](fulfillment-model.md) §6). Here the event announces that the register changed. The payload carries no figures, so subscribers read them from `/lots.json`, the one source.
 
-### Notify conversion
+### The one email (switch 3)
 
-The notify list stores one property per SKU (`ghk_notify_{sku}_source`). At switch 2 the operator sends one message to contacts with the property for that product. The message names the lot, links `/quality`, and says whether checkout is open. Sending email is outside today's integration (README: "Email delivery is a separate future integration"), so in the MVP this is a manual broadcast from the Resend dashboard, segmented by that property. The message copy is an open question: it needs its own copy block in the claim class before it is sent.
+The notify list stores one property per SKU: `ghk_notify_p1_source`, `ghk_notify_r1_source`, `ghk_notify_r2_source`. Email delivery is outside today's integration (README), so in the MVP this is a manual Resend broadcast:
+
+- **Audience.** For the serum, contacts with `ghk_notify_p1_source`. For the powder, contacts with `ghk_notify_r1_source` or `ghk_notify_r2_source`, as one segment with one email even if both packs were requested. A contact who asked for both products gets one email per product. If both switch on the same day, send only the combined message.
+- **Once.** Export the segment when you send and keep it with the release record. Later lots do not email these contacts again, because the promise was "no list". A later announcement list needs a new, separate opt-in, with its own design.
+- **Unsubscribe.** Resend's broadcast unsubscribe link stays in the footer. Contacts who unsubscribed are excluded automatically.
+- **Figures.** Copy them from `/lots.json` as deployed, not retyped from the PDF, so the email and the page cannot differ. Leave out a line whose figure the register leaves out.
+- **Gate.** The footer needs `{entity}` and `{address}` (commercial email). Without them the email does not send: Gate E, not a copy question. Not legal advice; counsel confirms the footer.
+- **Claim class.** The same banned-word list and claim class as the product page the email links to. No subject-line adjectives about skin. No discount, urgency, or countdown.
+
+#### Serum (`cosmetic_appearance`)
+
+Subject: Copper Tripeptide-1 serum, lot {lot}, is ready to order
+
+> You asked for one email when this lot ships. This is it.
+>
+> Copper Tripeptide-1 serum, {netContents}, Copper Tripeptide-1 at {percent} on the label. The current lot is {lot}, released {releasedOn}. The manufacturer's certificate and the hash we recorded for it are on the quality page: https://ghklabs.com/quality#lot-serum-{lot}
+>
+> It is a cosmetic for the look of fine lines and skin that feels moisturized. Patch-test the inner forearm first.
+>
+> Shop the serum: https://ghklabs.com/shop/serum
+>
+> That was the one email. We will not add you to a list.
+>
+> GHK Labs · {entity} · {address}
+
+#### Powder (`identity_only`)
+
+Subject: GHK-Cu powder, lot {lot}, is ready to order
+
+> You asked for one email when this lot ships. This is it.
+>
+> GHK-Cu, a cosmetic ingredient for formulators, in 1 g and 5 g packs. Lot {lot}, released {releasedOn}. Purity {purity} by {method}, the figure on the manufacturer's certificate: https://ghklabs.com/quality#lot-powder-{lot}
+>
+> Not a finished cosmetic. Not sold to swallow or inject. You confirm the formulator notice before checkout.
+>
+> Read the powder spec: https://ghklabs.com/shop/powder
+>
+> That was the one email. We will not add you to a list.
+>
+> GHK Labs · {entity} · {address}
+
+#### Combined (both products on the same day)
+
+Subject: Copper Tripeptide-1 serum and GHK-Cu powder are ready to order
+
+> The serum paragraph, then the powder paragraph, each with its own lot line and link, then the closing two lines once.
 
 ## Out of scope
 
@@ -148,7 +217,7 @@ Shopify metafields, automatic ingestion from a partner feed, per-order lot bindi
 ## Open questions
 
 1. **First lot data.** Certificate PDFs, lot codes and label figures for the serum and the powder. Blocking for switch 1, not this design.
-2. **Notify email copy.** A copy block for the release message (switch 2). Default: not sent until it is written and reviewed.
+2. **Notify email copy.** Drafted in revision 1 (The one email). Default: not sent until the principal approves it and `{entity}` and `{address}` exist.
 3. **Pre-render.** Bake the register into HTML at deploy so crawlers see lot facts? Default: no until there is a build step for another reason.
 4. **Second reviewer.** Who compares the figures against the PDF in step 6? Default: the principal.
 

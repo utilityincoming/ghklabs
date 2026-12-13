@@ -95,10 +95,16 @@ curl -s -H "Authorization: Bearer $GHK_API_TOKEN" -H "Content-Type: application/
 - [ ] A 400 means the payload breaks the contract. Fix it and resend. Nothing was queued.
 - [ ] The event carries no figures. Subscribers read them from `/lots.json`.
 
-## 9. Tell the notify list
+## 9. Send the one email (after checkout opens)
 
-- [ ] Only after step 7 passes.
-- [ ] Blocked until the release message copy is written and reviewed ([lot-release.md](designs/lot-release.md), open question 2). Then send it from Resend to contacts with that product's `ghk_notify_*_source` property.
+Every signup was promised "One email when this lot ships, no list." Spend that email only when the product can be bought.
+
+- [ ] Step 7 passed, `mode` is `live`, and on the live product page **Add to bag** is enabled for this product.
+- [ ] `{entity}` and `{address}` exist for the footer. If not, stop: this is Gate E.
+- [ ] In Resend, build the segment: serum, `ghk_notify_p1_source` is set; powder, `ghk_notify_r1_source` **or** `ghk_notify_r2_source` is set.
+- [ ] Use the message for that product in [lot-release.md](designs/lot-release.md) (The one email). Fill each brace from `https://ghklabs.com/lots.json`, copying, not retyping. Leave out a line whose figure the register leaves out.
+- [ ] Send a test to yourself and check every link, including the `/quality#lot-…` anchor, which goes to the lot's entry.
+- [ ] Send once. Export the segment and keep it with the release record. Do not email these contacts about this product again.
 
 ## Replacing a certificate
 

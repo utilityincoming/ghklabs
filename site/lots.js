@@ -306,6 +306,9 @@ const slots = {
       );
     }));
     node.hidden = false;
+    // Entries render after load, so a /quality#lot-… link needs a manual jump.
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && list.contains(target)) target.scrollIntoView();
   },
   "pdp:serum"(node, lots) {
     const lot = currentLot(lots, "serum");
