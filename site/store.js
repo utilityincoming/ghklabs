@@ -1,5 +1,6 @@
 import { bindNotify, track } from "/site/notify.js";
 import { evaluatePrice, validateBook } from "./pricing.js";
+import { currentLot, mountLots, skuProduct } from "./lots.js";
 
 const live = window.storefront.mode === "live";
 const key = "ghklabs.bag.v1";
@@ -24,6 +25,11 @@ for (const form of document.querySelectorAll(".order")) {
   if (!live) bindNotify(form);
   else form.querySelector("button").disabled = true;
 }
+
+// Lot slots load independently of the price book. Until the register has a
+// released lot for a product, live mode keeps that product off the bag.
+const lotsReady = mountLots();
+const released = sku => lotsReady.then(lots => Boolean(currentLot(lots, skuProduct(sku))));
 
 async function start() {
   const response = await fetch("/pricebook.json");
@@ -77,7 +83,15 @@ async function start() {
     form.elements.email.disabled = true;
     const ack = form.querySelector("[data-ack]");
     const button = form.querySelector("button");
-    const sync = () => { button.disabled = Boolean(ack && !ack.checked); };
+    let hasLot = false;
+    const sync = () => { button.disabled = !hasLot || Boolean(ack && !ack.checked); };
+    const checkLot = async () => {
+      hasLot = await released(form.elements.sku.value);
+      form.querySelector('[role="status"]').textContent = hasLot ? "" : "Available when this lot’s certificate is released.";
+      sync();
+    };
+    form.elements.sku.addEventListener("change", checkLot);
+    checkLot();
     if (ack) {
       ack.required = true;
       ack.addEventListener("change", () => {
@@ -88,7 +102,7 @@ async function start() {
     sync();
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      if (button.disabled || (ack && !ack.checked)) return;
+      if (button.disabled || !hasLot || (ack && !ack.checked)) return;
       button.disabled = true;
       try {
         await changeBag(form.elements.sku.value, qty => qty + 1);
@@ -149,6 +163,7 @@ async function start() {
   if (path.startsWith("/shop/")) {
     const serum = path.endsWith("/serum");
     const variants = book.products.filter(item => serum === !item.grams);
+    const inStock = live && await released(variants[0].sku);
     const data = document.createElement("script");
     data.type = "application/ld+json";
     data.textContent = JSON.stringify({
@@ -157,7 +172,7 @@ async function start() {
       offers: variants.map(item => ({
         "@type": "Offer", sku: item.sku, name: item.size, price: item.targetPrice,
         url: "https://ghklabs.com" + path, priceCurrency: "USD",
-        availability: "https://schema.org/" + (live ? "InStock" : "PreOrder")
+        availability: "https://schema.org/" + (inStock ? "InStock" : "PreOrder")
       }))
     });
     document.head.append(data);

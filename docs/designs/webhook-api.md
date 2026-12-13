@@ -10,6 +10,7 @@ Status: accepted
 
 - `POST /v1/endpoints` creates or replaces a subscriber: `id`, `url`, `secret`, and optional `types`. An empty `types` list receives every event.
 - `POST /v1/events` stores one pending delivery per matching endpoint, attempts those deliveries before responding, and returns their ids plus the drain counts. The event `id` and `type` are required. `data` is JSON. Deliveries that fail this attempt stay pending for a later drain.
+- A `lot.*` event must follow the payload contract in [lot-release.md](lot-release.md). Only `lot.released` and `lot.recalled` exist. A malformed lot event is rejected with 400 and nothing is queued. Other event types are not inspected.
 - `POST /v1/drain` and `GET /v1/drain` attempt each delivery that is due. Success marks it delivered. Failure schedules the existing backoff. The attempt limit is still five, then the delivery is failed.
 - `GET /v1/deliveries/{id}` returns status and attempts. It does not return the endpoint secret.
 - `GET /healthz` and `GET /` are unauthenticated and return `{"status":"ok"}` from the Go handler. On Vercel, `/` is the product page, so the public health check there is `GET /healthz`.

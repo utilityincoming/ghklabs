@@ -518,3 +518,13 @@ main > .policy:first-child, main > .status-page:first-child { margin-top: calc(-
 @media (max-width: 860px) {
   .policy-nav { position: static; order: 2; margin-top: var(--s6); }
 }
+
+/* Lot register (docs/designs/lot-release.md). Hidden until the register has a lot. */
+.ledger-section > p { max-width: 68ch; }
+.lot-entry { padding-block: var(--s4); border-top: 1px solid var(--line); }
+.lot-entry h3 { margin: 0 0 var(--s2); font-weight: 400; }
+.lot-entry .hash code, .ledger code { overflow-wrap: anywhere; font: var(--small)/1.5 var(--mono); }
+.lot-entry details { margin-top: var(--s2); }
+.verify-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+.verify-status { font: var(--small)/1.5 var(--mono); }
+.verify-status[data-result="mismatch"], .verify-status[data-result="error"], .recall { color: var(--fail); }

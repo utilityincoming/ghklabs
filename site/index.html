@@ -57,7 +57,7 @@
   <div><dt>Label name</dt><dd>Copper Tripeptide-1</dd></div>
   <div><dt>Ingredient</dt><dd>GHK-Cu, a copper peptide</dd></div>
   <div><dt>Target fill</dt><dd>30 mL, pending label</dd></div>
-  <div><dt>First lot</dt><dd><span class="pending">Awaiting release</span></dd></div>
+  <div data-lot="specimen:serum"><dt>First lot</dt><dd><span class="pending">Awaiting release</span></dd></div>
 </dl>
 
 <section class="section identity" aria-labelledby="identity-title">
@@ -101,7 +101,7 @@
 <section class="section" aria-labelledby="lot-title">
   <p class="index"><span>03 — Lot transparency</span><span>Certificates</span></p>
   <div class="ledger-wrap">
-    <div>
+    <div data-lot="register-intro">
       <h2 id="lot-title">The first lot</h2>
       <p>We’re awaiting the first release. The code on each bottle identifies its batch and the manufacturer’s certificate.</p>
       <a href="/quality">How to read a certificate</a>
@@ -109,7 +109,7 @@
     <table class="ledger">
       <caption class="kicker">Lot register</caption>
       <thead><tr><th scope="col">Lot</th><th scope="col">Status</th><th scope="col">Certificate</th><th scope="col">File hash</th></tr></thead>
-      <tbody><tr><td data-label="Lot">First lot</td><td data-label="Status"><span class="pending">Awaiting release</span></td><td data-label="Certificate">Posted at release</td><td data-label="File hash">Recorded at release</td></tr></tbody>
+      <tbody data-lot="register"><tr><td data-label="Lot">First lot</td><td data-label="Status"><span class="pending">Awaiting release</span></td><td data-label="Certificate">Posted at release</td><td data-label="File hash">Recorded at release</td></tr></tbody>
     </table>
   </div>
 </section>

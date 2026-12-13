@@ -82,16 +82,16 @@
 </section>
 <section class="detail-row">
   <h2>Lot specifications</h2>
-  <div>
+  <div data-lot="spec:powder">
     <p class="data-pending" data-pending="net-weight lot method purity">Pending certificate</p>
     <dl class="spec-list">
-      <div><dt>Net weight</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Lot code</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Test method</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Purity</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Storage</dt><dd><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Net weight</dt><dd data-lot-field="netWeight"><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Lot code</dt><dd data-lot-field="lotCode"><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Test method</dt><dd data-lot-field="method"><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Purity</dt><dd data-lot-field="purity"><span class="pending">Pending certificate</span></dd></div>
+      <div><dt>Storage</dt><dd data-lot-field="storage"><span class="pending">Pending certificate</span></dd></div>
     </dl>
-    <p>The first lot file will give the net weight, lot code, test method, purity, and storage guidance.</p>
+    <p data-lot-note>The first lot file will give the net weight, lot code, test method, purity, and storage guidance.</p>
     <a href="/quality">How to read a certificate</a><a href="/legal/raw-material-notice">Read the raw material notice</a>
   </div>
 </section>
