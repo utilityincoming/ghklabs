@@ -136,6 +136,17 @@ A famous early paper (Maquart et al., 1988) reported more collagen synthesis in 
 
 If you want the serum, it is here for appearance and feel. If you want the powder, it is a cosmetic ingredient for formulators, sold separately, with its own notice.
 
+**Papers in the rooms** (citations checked against the PubMed records, 2026-12-13)
+
+| Room | Paper | What it measured |
+| --- | --- | --- |
+| Laboratory | Pickart and Thaler, *Nat New Biol* 1973;243:85–87 (PMID 4349963) | A serum tripeptide prolonged survival of normal liver cells in culture. |
+| Laboratory | Pickart et al., *Nature* 1980;288:715–717, doi:10.1038/288715a0 | The tripeptide forms a copper(II) complex and increases copper uptake into cultured hepatoma cells. |
+| Laboratory | Maquart et al., *FEBS Lett* 1988;238:343–346, doi:10.1016/0014-5793(88)80509-x | More collagen synthesis in cultured fibroblasts, maximal at 10⁻⁹ M. |
+| Human | Miller et al., *Arch Facial Plast Surg* 2006;8:252–259, doi:10.1001/archfaci.8.4.252 | Randomized aftercare with or without GHK-Cu after circumoral CO2 resurfacing; 13 completed. Blinded evaluators and software found no between-group difference in redness, wrinkles, or overall skin quality; the questionnaire favored GHK-Cu (P = .04). |
+
+The human room names the sample size, the comparison, and the blinding, as the Human class row promises.
+
 **Evidence classes, said in our voice**
 
 | Class | How we read it |
