@@ -169,6 +169,9 @@ async function start() {
     data.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "Product", name: variants[0].name,
       image: document.querySelector('meta[property="og:image"]').content,
+      // Same claim-checked text as the page's meta description.
+      description: document.querySelector('meta[name="description"]').content,
+      brand: { "@type": "Brand", name: "GHK Labs" },
       offers: variants.map(item => ({
         "@type": "Offer", sku: item.sku, name: item.size, price: item.targetPrice,
         url: "https://ghklabs.com" + path, priceCurrency: "USD",
