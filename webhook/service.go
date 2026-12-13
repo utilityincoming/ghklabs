@@ -64,6 +64,9 @@ func (s *Service) Publish(ctx context.Context, ev Event) ([]string, error) {
 	if ev.ID == "" || ev.Type == "" {
 		return nil, errors.New("webhook: event id and type are required")
 	}
+	if err := validateLotEvent(ev, s.clock.Now()); err != nil {
+		return nil, err
+	}
 	if ev.CreatedAt.IsZero() {
 		ev.CreatedAt = s.clock.Now().UTC()
 	}

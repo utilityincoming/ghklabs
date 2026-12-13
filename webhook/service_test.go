@@ -2,7 +2,6 @@ package webhook
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -44,7 +43,7 @@ func TestPublishAndDrain(t *testing.T) {
 	if err := svc.Register(ctx, Endpoint{ID: "lab", URL: srv.URL, Secret: "sek", Types: []string{"lot.released"}}); err != nil {
 		t.Fatal(err)
 	}
-	ids, err := svc.Publish(ctx, Event{ID: "evt_9", Type: "lot.released", Data: json.RawMessage(`{"lot":"A"}`)})
+	ids, err := svc.Publish(ctx, lotEvent(t, EventLotReleased, nil))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -71,7 +70,7 @@ func TestHTTPPublishDeliversImmediately(t *testing.T) {
 	defer srv.Close()
 	svc := testService(t, srv.Client())
 	h := Handler{Service: svc, Tokens: []string{"api"}}
-	body := fmt.Sprintf(`{"id":"lab","url":%q,"secret":"sek","types":["lot.released"]}`, srv.URL)
+	body := fmt.Sprintf(`{"id":"lab","url":%q,"secret":"sek","types":["invoice.paid"]}`, srv.URL)
 	req := httptest.NewRequest(http.MethodPost, "/v1/endpoints", strings.NewReader(body))
 	req.Header.Set("Authorization", "Bearer api")
 	rec := httptest.NewRecorder()
@@ -79,7 +78,7 @@ func TestHTTPPublishDeliversImmediately(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("register: %d %s", rec.Code, rec.Body.String())
 	}
-	req = httptest.NewRequest(http.MethodPost, "/v1/events", strings.NewReader(`{"id":"evt_1","type":"lot.released","data":{"lot":"A"}}`))
+	req = httptest.NewRequest(http.MethodPost, "/v1/events", strings.NewReader(`{"id":"evt_1","type":"invoice.paid","data":{"id":"in_1"}}`))
 	req.Header.Set("Authorization", "Bearer api")
 	rec = httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
