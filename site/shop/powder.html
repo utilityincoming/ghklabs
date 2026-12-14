@@ -39,6 +39,7 @@
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
 <section class="pdp datasheet grid">
+  <div class="powder-reference">
   <figure class="plate-figure">
     <div class="plate"><img class="lineart" src="/media/04-ghk-cu-illustration-b02.webp"
       srcset="/media/04-ghk-cu-illustration-b02-768.webp 768w, /media/04-ghk-cu-illustration-b02.webp 1536w"
@@ -46,15 +47,33 @@
       alt="Structural drawing of GHK-Cu: glycine, histidine and lysine, with copper held by three nitrogen atoms"></div>
     <figcaption><span><b>Fig. 01</b> Scientific illustration</span><span>Glycyl-L-histidyl-L-lysine copper</span></figcaption>
   </figure>
+  <section class="ingredient-facts">
+  <h2>Ingredient identity</h2>
+  <div><dl class="spec-list">
+    <div><dt>Chemical name</dt><dd>Glycyl-L-histidyl-L-lysine copper</dd></div>
+    <div><dt>Cosmetic label name</dt><dd>Copper Tripeptide-1</dd></div>
+    <div><dt>Supplied form</dt><dd>Check the manufacturer’s certificate for the specific lot.</dd></div>
+    <div><dt>Pack weights</dt><dd>1 g · 5 g</dd></div>
+  </dl></div>
+</section>
+  </div>
   <div class="buy">
     <p class="kicker">Cosmetic ingredient</p>
     <h1>GHK-Cu <em>powder.</em></h1>
-    <p class="lede">For formulators. Choose a 1 g or 5 g pack.</p>
+    <p class="lede">For cosmetic formulators. Select a pack to see its certificate status.</p>
     <div class="order-panel">
-      <p class="prelaunch preview-only">Prelaunch · notify me at first release</p>
+      <p class="prelaunch preview-only">Notify me when ordering opens</p>
       <form class="order" action="/api/notify" method="post">
   <input type="hidden" name="source" value="pdp-powder">
-  <label>Pack weight <select name="sku" id="pack"><option value="R1">1 g</option><option value="R2">5 g</option></select></label>
+  <fieldset class="pack-choice">
+    <legend>Pack weight</legend>
+    <label><input type="radio" name="sku" value="R1" checked> 1 g</label>
+    <label><input type="radio" name="sku" value="R2"> 5 g</label>
+  </fieldset>
+  <!-- register:packLinks -->
+<a class="pack-link" data-pack="R1" href="#spec-R1">1 g · Certificate pending ↓</a>
+<a class="pack-link" data-pack="R2" href="#spec-R2">5 g · Certificate pending ↓</a>
+<!-- end-register -->
   <p class="price" data-price="R1"><span aria-live="polite">Price pending</span></p>
   <div class="capture-row">
     <label class="preview-only">Email address<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
@@ -69,30 +88,36 @@
         <span class="preview-only"><img src="/media/payment-card.svg" width="24" height="24" alt="">No payment at signup</span>
       </aside>
     </div>
+    <a class="volume-link" href="#inquiry">Need more than 5 g? Ask about bulk powder ↓</a>
   </div>
 </section>
 <section class="detail-row">
-  <h2>Ingredient identity</h2>
-  <div><dl class="spec-list">
-    <div><dt>Chemical name</dt><dd>Glycyl-L-histidyl-L-lysine copper</dd></div>
-    <div><dt>Cosmetic label name</dt><dd>Copper Tripeptide-1</dd></div>
-    <div><dt>CAS number</dt><dd class="mono">89030-95-5</dd></div>
-    <div><dt>Pack weights</dt><dd>1 g · 5 g</dd></div>
-  </dl></div>
-</section>
-<section class="detail-row">
-  <h2>Lot specifications</h2>
   <div>
-    <p class="data-pending" data-pending="net-weight lot method purity">Pending certificate</p>
-    <dl class="spec-list">
-      <div><dt>Net weight</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Lot code</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Test method</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Purity</dt><dd><span class="pending">Pending certificate</span></dd></div>
-      <div><dt>Storage</dt><dd><span class="pending">Pending certificate</span></dd></div>
-    </dl>
-    <p>The first lot file will give the net weight, lot code, test method, purity, and storage guidance.</p>
-    <a href="/quality">How to read a certificate</a><a href="/legal/raw-material-notice">Read the raw material notice</a>
+    <h2>Lot specifications</h2>
+    <p>Pack weight tells you how much powder is in a pack. The manufacturer’s certificate identifies the material and reports the test results for that batch.</p>
+    <p>We list storage instructions only when the certificate includes them.</p>
+  </div>
+  <div>
+<!-- register:packs -->
+<section class="lot-record" id="spec-R1" tabindex="-1"><h3>1 g pack</h3>
+<p class="pending">Pending certificate</p></section>
+<section class="lot-record" id="spec-R2" tabindex="-1"><h3>5 g pack</h3>
+<p class="pending">Pending certificate</p></section>
+<!-- end-register -->
+    <a href="/quality">How to read a certificate</a> <a class="research-link" href="/science#molecule">See the ingredient structure</a>
+    <a href="/legal/raw-material-notice">Read the raw material notice</a>
+  </div>
+</section>
+<section class="detail-row inquiry" id="inquiry">
+  <div>
+    <p class="kicker">For purchasing teams</p>
+    <h2>Planning a larger order?</h2>
+  </div>
+  <div>
+    <p>Tell us which form you need, the total weight, your delivery country and any documentation requirements. We’ll check whether a quote is possible.</p>
+    <a class="button" href="mailto:gary@metarevllc.com?subject=GHK-Cu%20powder%20inquiry&amp;body=Requested%20form%3A%20%0D%0ATotal%20weight%3A%20%0D%0ADelivery%20country%3A%20%0D%0ADocuments%20needed%3A%20">Draft a bulk inquiry ↗</a>
+    <p class="mono">Opens your email app. You decide when to send.</p>
+    <p>Or email <a href="mailto:gary@metarevllc.com">gary@metarevllc.com</a> directly.</p>
   </div>
 </section>
   </main>
@@ -101,6 +126,6 @@
 <a href="/legal/cosmetic-disclaimer">Cosmetic disclaimer</a>
 <a href="/legal/privacy">Privacy</a>
 <a href="/legal/terms">Terms</a>
-<a href="/legal/raw-material-notice">Raw material notice</a></nav></footer>
+    <a href="/legal/raw-material-notice">Raw material notice</a></nav></footer>
 </body>
 </html>

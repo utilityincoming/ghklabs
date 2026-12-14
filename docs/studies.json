@@ -1,0 +1,32 @@
+[
+  {
+    "anchor": "color",
+    "setting": "solution",
+    "question": "Where does the blue come from?",
+    "source": "Ufnalska et al. · Inorganic Chemistry · 2021",
+    "doi": "10.1021/acs.inorgchem.1c02669",
+    "design": "The researchers tracked how a solution of copper bound to GHK absorbed light during a reaction with glutathione.",
+    "result": "The initial absorption band peaked near 606 nm, in the orange-red part of the spectrum. Taking away some of that light helps explain why the solution looks blue.",
+    "limit": "The spectrum describes a laboratory solution. Color alone can’t tell you how much of an ingredient a bottle contains."
+  },
+  {
+    "anchor": "laboratory",
+    "setting": "cells",
+    "question": "What did the cells make?",
+    "source": "Maquart et al. · FEBS Letters · 1988",
+    "doi": "10.1016/0014-5793(88)80509-X",
+    "design": "The team studied fibroblasts, a type of connective tissue cell, grown in culture and exposed to GHK-Cu.",
+    "result": "The researchers reported increased collagen synthesis in those cultures. They found that a change in the number of cells did not explain the result.",
+    "limit": "The experiment measured what cells made in a dish. It did not measure how skin looked or felt."
+  },
+  {
+    "anchor": "people",
+    "setting": "resurfacing",
+    "question": "Did participants and evaluators agree?",
+    "source": "Miller et al. · Archives of Facial Plastic Surgery · 2006",
+    "doi": "10.1001/archfaci.8.4.252",
+    "design": "After CO₂ laser resurfacing around the mouth, researchers randomly assigned participants to skin care routines with or without GHK-Cu. Thirteen people completed the study.",
+    "result": "At 12 weeks, participants using GHK-Cu reported greater improvement in skin quality on a questionnaire. Objective assessments found no significant difference between groups in wrinkles or overall skin quality. Blinded evaluators and computer analysis also found no significant difference in how quickly redness faded.",
+    "limit": "The questionnaire and the external assessments measured different things. This small study leaves everyday use on intact skin an open question."
+  }
+]

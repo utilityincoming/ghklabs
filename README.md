@@ -34,7 +34,7 @@ The storefront is checked-in HTML, CSS and JavaScript under `site/`. Vercel serv
 
 ## Operating the storefront
 
-Set `mode` in `site/config.js` to `preview` or `live`. Preview is the checked-in default. Live enables a browser-local bag and product-specific notices. Payment and order submission are outside this release. A static server used for local QA must resolve extensionless paths to their HTML files and serve `/raw` from `shop/powder.html`.
+Set `mode` in `site/config.js` to `preview` or `live`. Preview is the checked-in default. Live enables a browser-local bag only for SKUs with a current release and confirmed pricing. Run `node scripts/lots.mjs` before publishing. See [release operations](docs/designs/release-operations.md) for evidence intake, regeneration, recalls and checkout gates. Payment and order submission are outside this release. A static server used for local QA must resolve extensionless paths to their HTML files and serve `/raw` from `shop/powder.html`.
 
 The “Notify me” forms post to `/api/notify`. Set `RESEND_API_KEY` as a server-side Vercel environment variable with access to Contacts, then deploy. In the connected Resend team, define three **string** contact properties, without fallback values: `ghk_notify_p1_source`, `ghk_notify_r1_source`, and `ghk_notify_r2_source`. Each populated property records a request for that SKU and the most recent source for that SKU. The contact's email identifies the customer. Submitting for another pack preserves the first request.
 
@@ -75,3 +75,9 @@ Reload Cursor and confirm the plugin in Customize. Supported hosts (Antigravity,
 5. Open a pull request for human review, then implement from the design.
 
 Add each accepted design to `docs/designs/SITEMAP.md`.
+
+### Science references
+
+Edit `docs/studies.json`, then run `node scripts/evidence.mjs --write` and `node --test tests/*.test.mjs`. Keep the anchor stable. Each setting maps to an evidence class in `scripts/evidence.mjs`. Review the design, finding and limitation together against the original record. Keep product links internal and their approved labels in `tests/evidence.test.mjs`. Never copy study summaries into product pages or metadata.
+
+The initial three notes were checked against the [Ufnalska full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC8653159/) and the PubMed abstracts for [Maquart](https://pubmed.ncbi.nlm.nih.gov/3169264/) and [Miller](https://pubmed.ncbi.nlm.nih.gov/16847171/). CI checks structure and drift. Scientific interpretation and claim review remain editorial responsibilities.

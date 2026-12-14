@@ -47,3 +47,19 @@ The staged "Certificate of Analysis" still life and an unused stock bottle were 
 
 - Photograph the finished serum and the powder once the first lot is packed. Replace the renderings, and keep the captions honest.
 - A dedicated powder product image. The powder pages currently use the structure drawing on purpose, rather than a fabricated jar or pouch.
+
+## Iteration 03 — storefront preview
+
+The home page uses the cobalt field and orbital crop from Orbit. The orbit is decorative. The separate absorption figure retains its modeled-data caption. Collection groups the serum, liquid concept and powder on /shop. Vanity puts the serum signup beside the illustrated bottle on wide screens and first on small screens.
+
+The solution is an exploratory format, with no SKU, commercial terms, signup, analytics offer or concentration. Confirm a dedicated design and source documents before offering it. The supplier email is a retail comparison only. Keep the pricing simulator outside the deployed tree. Suggested prices are suppressed in the normal UI and product metadata. The existing public price book is still downloadable and must never contain private costs.
+
+Review the home-to-serum attribution and the 5 g link to /shop/powder?pack=R2 using a mock signup endpoint. Native forms require the visitor to confirm the pack in the selector if scripting is off. Check both color schemes, the concept disclosure, the empty register and the two signup states before publishing.
+
+## Iteration 05 — two buyer paths
+
+The orbit now gives equal prominence to the finished serum and the powder. Each has a distinct signup. The solution remains an explanatory note under the shop comparison until it has a documented identity and its own approved SKU. Use the existing wordmark, cobalt field, serif display type and original artwork. Do not imply an affiliation or reuse third-party assets.
+
+For powder, keep the weight, supplied form and certificate distinct. Weight identifies a pack. The manufacturer's certificate identifies the supplied material. The powder page withholds a generic CAS number pending review of the exact form. The release register requires the supplied form for powder and rejects conflicting current forms under a single product.
+
+The larger-volume link prepares an email draft to the current support address. It does not reserve inventory or subscribe the visitor. Confirm the inbox before publishing. Track `pack_record_click` by SKU and `bulk_draft_click` separately from `notify_success`. A draft click is intent only. Count actual inquiries from the inbox.
