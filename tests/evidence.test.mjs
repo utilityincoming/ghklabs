@@ -10,7 +10,7 @@ const page = read("site/science.html");
 
 test("science notes match the reviewed data and all papers have a setting", () => {
   assert.equal(render(page, records), page);
-  assert.equal(page.match(/https:\/\/doi.org\//g)?.length, records.length);
+  assert.equal(page.match(/https:\/\/(?:doi\.org|pubmed\.ncbi\.nlm\.nih\.gov)\//g)?.length, records.length);
   assert.match(page, /id="people" data-class="human" data-setting="resurfacing"/);
   assert.match(page, /id="laboratory" data-class="lab" data-setting="cells"/);
   assert.match(page, /id="color" data-class="lab" data-setting="solution"/);

@@ -10,6 +10,26 @@
     "limit": "The spectrum describes a laboratory solution. Color alone can’t tell you how much of an ingredient a bottle contains."
   },
   {
+    "anchor": "origin",
+    "setting": "cells",
+    "question": "Where did the peptide turn up?",
+    "source": "Pickart and Thaler · Nature New Biology · 1973",
+    "pmid": "4349963",
+    "design": "The researchers isolated a tripeptide from human serum and studied liver cells in culture.",
+    "result": "They reported that normal liver cells survived longer in culture with the peptide.",
+    "limit": "Here, serum means the liquid part of blood. The study did not test a skin care product."
+  },
+  {
+    "anchor": "uptake",
+    "setting": "cells",
+    "question": "Where does copper enter the story?",
+    "source": "Pickart et al. · Nature · 1980",
+    "doi": "10.1038/288715a0",
+    "design": "The researchers studied the tripeptide and copper in cultured hepatoma cells.",
+    "result": "They reported that the peptide formed a complex with copper(II) and increased copper uptake in these cells.",
+    "limit": "The study measured uptake by cultured cells. It did not measure delivery through skin."
+  },
+  {
     "anchor": "laboratory",
     "setting": "cells",
     "question": "What did the cells make?",

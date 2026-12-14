@@ -40,6 +40,10 @@
       "destination": "/site/media/$1"
     },
     {
+      "source": "/coa/:file",
+      "destination": "/site/coa/:file"
+    },
+    {
       "source": "/science",
       "destination": "/site/science"
     },
@@ -72,7 +76,7 @@
       "destination": "/site/legal/:policy"
     },
     {
-      "source": "/:asset(config.js|layout.js|store.js|pricing.js|pricebook.json|sitemap.xml|robots.txt)",
+      "source": "/:asset(config.js|layout.js|store.js|pricing.js|pricebook.json|lots.js|lots.json|sitemap.xml|robots.txt)",
       "destination": "/site/:asset"
     }
   ],

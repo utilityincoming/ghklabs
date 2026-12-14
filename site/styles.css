@@ -635,3 +635,6 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 .lot-record:target { outline: 2px solid var(--accent); outline-offset: 8px; }
 .inquiry .button { margin: var(--s1) 0 var(--s2); }
 .inquiry .mono { color: var(--text-muted); }
+.verify-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+.verify-status { font: var(--small)/1.5 var(--mono); }
+.verify-status[data-result="mismatch"], .verify-status[data-result="error"], .recall { color: var(--fail); }

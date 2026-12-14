@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { deepStrictEqual, ok } from "node:assert/strict";
+import { ok } from "node:assert/strict";
 
 const banned = /\b(?:heal(?:s|ed|ing)?|repair\w*|recover\w*|revers\w*|collagen|dna|genes?|genetic\w*|inflamm\w*|wound\w*|hair growth|clinical(?:ly)? (?:proof|proven)|proven|doctor.recommended|biohack\w*|research use only|injectable\w*|subcutaneous\w*|reconstitut\w*|dos(?:e\w*|ing)|protocols?)\b/i;
 
@@ -8,28 +8,10 @@ export function scan(text) {
   ok(!match, "Review product language: " + match?.[0]);
 }
 
-function fields(value, required, optional = []) {
-  ok(value && typeof value === "object" && !Array.isArray(value), "Expected record");
-  for (const key of required) ok(Object.hasOwn(value, key), "Missing " + key);
-  for (const key of Object.keys(value)) ok([...required, ...optional].includes(key), "Unexpected " + key);
-}
-
 function fact(value) {
   ok(typeof value === "string" && value.trim() && value === value.trim() &&
     !/[{}\p{Cc}\p{Cf}]|\b(?:pending|unknown|tbd|placeholder|sample)\b/iu.test(value), "Missing or unsafe fact");
   scan(value);
-}
-
-function date(value) {
-  fact(value);
-  ok(/^\d{4}-\d\d-\d\d$/.test(value) && new Date(value).toISOString().slice(0, 10) === value &&
-    value <= new Date().toISOString().slice(0, 10), "Invalid or future date");
-}
-
-function percent(value) {
-  fact(value);
-  const match = /^(?:[<>]=?|[≥≤])?\s*(\d+(?:\.\d+)?)\s*%$/.exec(value);
-  ok(match && Number(match[1]) <= 100, "Check percentage against source");
 }
 
 export function verifyPDF(bytes, digest) {
@@ -37,49 +19,46 @@ export function verifyPDF(bytes, digest) {
   ok(createHash("sha256").update(bytes).digest("hex") === digest, "Certificate hash mismatch");
 }
 
-export function register(events, readPDF, previous = []) {
-  ok(Array.isArray(events) && Array.isArray(previous), "Expected event list");
-  deepStrictEqual(events.slice(0, previous.length), previous, "Published history changed");
-  const documents = new Set();
-  const common = ["type", "product", "lot"];
-  for (const event of events) {
-    const { type, product, lot, releasedOn, documentSha256, label, packs } = event;
-    const serum = product === "serum";
-    ok(serum || product === "powder", "Unknown product");
+// Input has already passed validateRegister and the append-only file check.
+export function project(lots) {
+  const events = [];
+  for (const r of lots) {
+    const { product, lotCode: lot, releasedOn, figures, label, coa, packs } = r;
     fact(lot);
-    ok(/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(lot), "Unsupported lot format");
-    if (type === "recall") {
-      fields(event, [...common, "recalledOn"]);
-      date(event.recalledOn);
-      continue;
+    const release = { type: "release", product, lot, releasedOn, coa,
+      documentSha256: coa.sha256, identityMethod: figures.identity?.method,
+      identity: figures.identity?.result, appearance: figures.appearance,
+      purity: figures.purity?.value, purityMethod: figures.purity?.method,
+      storage: figures.storage, suppliedForm: figures.suppliedForm,
+      representative: r.representative, recall: r.recall };
+    if (product === "powder") {
+      ok(packs && Object.keys(packs).length, "Document pack coverage");
+      for (const [sku, weight] of Object.entries(packs)) {
+        ok(weight === (sku === "R1" ? "1 g" : "5 g"), "Pack mismatch");
+      }
+      release.packs = packs;
+    } else if (label) {
+      release.label = { ...label, size: label.netContents };
     }
-    ok(type === "release" && event.source === "supplier", "Invalid release");
-    fields(event, [...common, "source", "releasedOn", "identityMethod", "documentSha256",
-      ...(serum ? ["label"] : ["suppliedForm", "purity", "purityMethod", "packs"])], serum ? [] : ["storage"]);
-    date(releasedOn);
-    fact(event.identityMethod);
-    if (serum) {
-      fields(label, ["percent", "size", "inci"]);
-      percent(label.percent);
-      fact(label.size);
-      ok(/^\d+(?:\.\d+)? mL$/.test(label.size) && parseFloat(label.size) > 0, "Check serum net contents");
-      fact(label.inci);
-      ok(/\bCopper Tripeptide-1\b/i.test(label.inci), "Check label identity");
-    } else {
-      fact(event.suppliedForm);
-      fields(packs, [], ["R1", "R2"]);
-      ok(Object.keys(packs).length, "Missing packs");
-      for (const sku of Object.keys(packs)) ok(packs[sku] === (sku === "R1" ? "1 g" : "5 g"), "Pack mismatch");
-      percent(event.purity);
-      fact(event.purityMethod);
-      if ("storage" in event) fact(event.storage);
-    }
-    ok(typeof documentSha256 === "string" && /^[a-f0-9]{64}$/.test(documentSha256) &&
-      !documents.has(documentSha256), "Missing or reused certificate hash");
-    verifyPDF(readPDF(documentSha256), documentSha256);
-    documents.add(documentSha256);
+    events.push(release);
+    if (r.status === "recalled") events.push({ type: "recall", lot, product, recalledOn: r.recall.on });
   }
-  return { ...replay(events), documents };
+  return replay(events.sort((a, b) => (a.releasedOn ?? a.recalledOn).localeCompare(b.releasedOn ?? b.recalledOn)
+    || (a.type === b.type ? 0 : a.type === "release" ? -1 : 1)
+    || (a.coa?.recordedOn ?? "").localeCompare(b.coa?.recordedOn ?? "")));
+}
+
+// Missing documentation may appear in the public history, never in the bag.
+export function bindings(current) {
+  const result = {};
+  for (const [sku, r] of Object.entries(current)) {
+    if (!r.identityMethod) continue;
+    if (sku === "P1") {
+      if (!r.label?.size || !r.label.percent || !r.label.inci) continue;
+    } else if (!r.suppliedForm || !r.purity || !r.purityMethod) continue;
+    result[sku] = { hash: r.documentSha256, size: r.label?.size ?? r.packs[sku] };
+  }
+  return result;
 }
 
 // Project validated records into history and the latest binding per pack.

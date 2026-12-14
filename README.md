@@ -10,7 +10,7 @@ curl -s -H "Authorization: Bearer dev" -H "Content-Type: application/json" \
   -d '{"id":"lab","url":"https://example.com/hooks","secret":"sek","types":["lot.released"]}' \
   http://localhost:8080/v1/endpoints
 curl -s -H "Authorization: Bearer dev" -H "Content-Type: application/json" \
-  -d '{"id":"evt_1","type":"lot.released","data":{"lot":"A"}}' \
+  -d '{"id":"lot.released:powder:TEST-0001","type":"lot.released","data":{"lotCode":"TEST-0001","product":"powder","status":"released","releasedOn":"2026-12-01","coa":{"url":"https://ghklabs.com/coa/powder-TEST-0001.pdf","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}' \
   http://localhost:8080/v1/events
 ```
 
@@ -39,6 +39,8 @@ Set `mode` in `site/config.js` to `preview` or `live`. Preview is the checked-in
 The “Notify me” forms post to `/api/notify`. Set `RESEND_API_KEY` as a server-side Vercel environment variable with access to Contacts, then deploy. In the connected Resend team, define three **string** contact properties, without fallback values: `ghk_notify_p1_source`, `ghk_notify_r1_source`, and `ghk_notify_r2_source`. Each populated property records a request for that SKU and the most recent source for that SKU. The contact's email identifies the customer. Submitting for another pack preserves the first request.
 
 Both fetch and native HTML submissions wait for Resend's contact receipt. A failed write shows the retry message. The handler only creates or updates contact records and leaves existing unsubscribe preferences intact. Email delivery is a separate future integration.
+
+Lot facts live only in `site/lots.json`, with each manufacturer certificate unedited under `site/coa/`. The home, quality, serum and powder pages fill their lot slots from that register and stay pending while it is empty or invalid. In live mode a product without a released lot cannot be added to the bag. Run `node scripts/lot-check.mjs` before any release; the steps are in `docs/lot-release-runbook.md`. Run the storefront tests with `node --test tests/*.test.mjs`.
 
 Update suggested or confirmed retail only in `site/pricebook.json`. The accepted pack ladder takes precedence over rounding a fresh model recommendation. `evaluatePrice` in `site/pricing.js` computes floor, target, rounding and the serum ceiling. Run it privately with verified costs, previous cost, previous check date and original retail when reviewing changes. Keep confidential wholesale out of public files. Record the new review date on sign-off. A null cost or review date means evidence is pending. Larger tiers and the conditional bundle are planning inputs only.
 

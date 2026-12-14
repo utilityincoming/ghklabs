@@ -13,13 +13,15 @@ export function studies(records) {
   ok(Array.isArray(records) && records.length, "Missing references");
   const identifiers = new Set();
   return records.map(record => {
-    for (const field of ["anchor", "setting", "question", "source", "doi", "design", "result", "limit"]) {
+    for (const field of ["anchor", "setting", "question", "source", "design", "result", "limit"]) {
       const value = record[field];
       ok(typeof value === "string" && value.trim() && !/[{}]/.test(value), "Missing " + field);
     }
-    const { anchor, setting, doi } = record;
-    ok(/^[a-z]+(-[a-z]+)*$/.test(anchor) && /^10\.\d{4,9}\/[a-z0-9._()/-]+$/i.test(doi), "Invalid reference");
-    for (const id of [anchor, doi.toLowerCase()]) {
+    const { anchor, setting, doi, pmid } = record;
+    ok((doi === undefined) !== (pmid === undefined), "Choose one reference identifier");
+    const url = doi !== undefined ? `https://doi.org/${doi}` : `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+    ok(/^[a-z]+(-[a-z]+)*$/.test(anchor) && (doi === undefined ? typeof pmid === "string" && /^\d+$/.test(pmid) : typeof doi === "string" && /^10\.\d{4,9}\/[a-z0-9._()/-]+$/i.test(doi)), "Invalid reference");
+    for (const id of [anchor, url.toLowerCase()]) {
       ok(!identifiers.has(id), "Duplicate reference");
       identifiers.add(id);
     }
@@ -31,7 +33,7 @@ export function studies(records) {
       <p>${escape(record.design)}</p>
       <p>${escape(record.result)}</p>
       <p class="study-limit">${escape(record.limit)}</p>
-      <a class="source" href="https://doi.org/${doi}">${escape(record.source)} ↗</a>
+      <a class="source" href="${url}">${escape(record.source)} ↗</a>
     </section>`;
   }).join("\n");
 }

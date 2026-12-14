@@ -1,7 +1,12 @@
+import { verifyButton } from "./lots.js";
 import { bindNotify, track } from "/site/notify.js";
 import { evaluatePrice, validateBook } from "./pricing.js";
 import { eligible, quantities } from "/site/bag.js";
 import { currentLots } from "/site/current-lots.js";
+
+for (const link of document.querySelectorAll("[data-coa-hash]")) {
+  link.after(verifyButton(null, link.dataset.coaHash, link.href));
+}
 
 const live = window.storefront.mode === "live";
 const key = "ghklabs.bag.v2";
@@ -174,13 +179,15 @@ async function start() {
     const serum = path.endsWith("/serum");
     const variants = book.products.filter(item => serum === !item.grams);
     const confirmed = variants.filter(item => item.status === "confirmed");
-    if (!confirmed.length) return;
+
     const data = document.createElement("script");
     data.type = "application/ld+json";
     data.textContent = JSON.stringify({
       "@context": "https://schema.org", "@type": "Product", name: variants[0].name,
       image: document.querySelector('meta[property="og:image"]').content,
-      offers: confirmed.map(item => ({
+      description: document.querySelector('meta[name="description"]').content,
+      brand: { "@type": "Brand", name: "GHK Labs" },
+      offers: !confirmed.length ? undefined : confirmed.map(item => ({
         "@type": "Offer", sku: item.sku, name: currentLots[item.sku]?.size ?? item.size, price: item.targetPrice,
         url: "https://ghklabs.com" + path, priceCurrency: "USD",
         availability: "https://schema.org/OutOfStock"

@@ -19,7 +19,7 @@ jobs:
         run: |
           if [[ "$BASE" != 0000000000000000000000000000000000000000 ]]; then
             git rev-parse --verify "$BASE^{commit}"
-            if git cat-file -e "$BASE:releases/events.json" 2>/dev/null; then
+            if git cat-file -e "$BASE:site/lots.json" 2>/dev/null; then
               export LOT_BASE="$BASE"
             fi
           fi
