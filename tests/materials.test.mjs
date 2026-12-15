@@ -1,3 +1,5 @@
+import { materials, interestProperty } from "../site/material-catalog.js";
+import { documentSlot, signup } from "../scripts/render-materials.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
@@ -19,7 +21,7 @@ test("each catalog link drafts an inquiry for one material at the configured add
   assert.deepEqual(rows.map(row => row[1]), [...names.keys()]);
   for (const [, id, row] of rows) {
     const name = names.get(id);
-    assert.ok(row.includes('href="#' + id + '">' + name.split(" (")[0] + "</a>"));
+    assert.ok(row.includes('href="/materials/' + id + '">' + name.split(" (")[0] + " <span"));
     const draft = new URL(row.match(/href="(mailto:[^"]+)"/)[1].replaceAll("&amp;", "&"));
     assert.equal(draft.pathname, inbox);
     assert.equal(draft.searchParams.get("subject"), name + " | Formulator inquiry");
@@ -47,4 +49,45 @@ test("formulator footers stay identity-only with or without layout scripts", () 
     scan(footer);
   }
   assert.match(layout("/shop/serum").footer, /look and feel of skin/);
+});
+
+test("catalog detail routes and consent stay specific to one identity", () => {
+  const rewrite = JSON.parse(read("../vercel.json")).rewrites.find(r => r.source.startsWith("/materials/:id"));
+  assert.equal(rewrite.destination, "/site/materials/:id");
+  assert.deepEqual(materials.map(m => m.id), [...names.keys()]);
+  assert.equal(new Set(materials.map(m => interestProperty(m.id))).size, materials.length);
+  for (const m of materials) {
+    const route = "/materials/" + m.id;
+    const page = read(route.slice(1) + ".html");
+    scan(page);
+    assert.ok(rewrite.source.replace("/materials/:id(", "").slice(0, -1).split("|").includes(m.id));
+    assert.ok(read("sitemap.xml").includes("https://ghklabs.com" + route + "</loc>"));
+    assert.ok(page.includes(`<link rel="canonical" href="https://ghklabs.com${route}">`));
+    assert.ok(page.includes(`<h1>${m.name}</h1>`));
+    assert.match(page, /data-claim-class="identity_only"/);
+    assert.doesNotMatch(page, /name="sku"|class="order"|add to bag|look and feel of skin|\$\d/i);
+    const draft = signup({ ...m, capture: false }, "test@example.invalid");
+    assert.ok(decodeURIComponent(draft).includes("ordering opens for " + m.name + "."));
+    const form = signup({ ...m, capture: true });
+    assert.ok(form.includes(`name="material" value="${m.id}"`));
+    assert.ok(form.includes('action="/api/notify"'));
+    assert.doesNotMatch(form, /name="sku"/);
+  }
+});
+
+test("a certificate requires a reviewed exact match and is withdrawn on recall", () => {
+  const material = materials[0];
+  const hash = "fixture";
+  const record = { product: "powder", suppliedForm: material.name, documentSha256: hash,
+    packs: {}, coa: { path: "/coa/fixture.pdf" } };
+  const state = { history: [record], current: { R1: record } };
+  assert.doesNotMatch(documentSlot(material, state), /data-coa-hash/);
+  assert.throws(() => documentSlot(materials[1], state, hash), /form differs/);
+  assert.throws(() => documentSlot(material, state, "other"), /reviewed powder/);
+  assert.match(documentSlot(material, state, hash), /data-coa-hash/);
+  state.current = {};
+  assert.doesNotMatch(documentSlot(material, state, hash), /data-coa-hash/);
+  record.recalledOn = true;
+  assert.match(documentSlot(material, state, hash), /recalled/);
+  assert.doesNotMatch(documentSlot(material, state, hash), /data-coa-hash/);
 });

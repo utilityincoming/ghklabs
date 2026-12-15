@@ -1,3 +1,4 @@
+import { materials } from "../site/material-catalog.js";
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import notify from "../api/notify.js";
@@ -89,4 +90,30 @@ test("a create-time property rejection is logged safely and never retried as a d
   assert.deepEqual(await response.json(), { ok: false });
   assert.deepEqual(calls.map(([method]) => method), ["PATCH", "POST"]);
   assert.deepEqual(log.mock.calls[0].arguments, ["notify.contact_write_failed", "create HTTP 422 contact_property"]);
+});
+
+test("material alerts are opt-in per identity and never write pack properties", async t => {
+  const data = { email: fields.email, source: "material", material: materials[0].id };
+  for (const m of materials) {
+    const prior = m.capture;
+    t.after(() => { m.capture = prior; });
+    m.capture = false;
+    assert.equal((await submit({ ...data, material: m.id }, true)).status, 422);
+    m.capture = true;
+  }
+  for (const override of [{ sku: "R1" }, { material: "unknown" }, { source: "pdp-powder" }]) {
+    assert.equal((await submit({ ...data, ...override }, true)).status, 422);
+  }
+  assert.equal(calls.length, 0);
+  for (const m of materials) {
+    provider([200, receipt], [200, receipt]);
+    const request = { ...data, material: m.id };
+    assert.equal((await submit(request, true)).status, 200);
+    const native = await submit(request, false);
+    assert.equal(native.status, 303);
+    assert.equal(native.headers.get("location"), "https://ghklabs.com/thank-you");
+    for (const [, , body] of calls.slice(-2)) {
+      assert.deepEqual(body, { properties: { ["ghk_notify_" + m.id.replaceAll("-", "_") + "_source"]: "material" } });
+    }
+  }
 });

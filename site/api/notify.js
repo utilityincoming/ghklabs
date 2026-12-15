@@ -1,3 +1,4 @@
+import { materials, interestProperty } from "../material-catalog.js";
 // Vercel Edge handler. The transport contract is shared by native HTML and fetch.
 export const config = { runtime: "edge" };
 
@@ -8,12 +9,12 @@ const skus = new Set(["P1", "R1", "R2"]);
 // contain the contact URL, and Resend error messages can echo the submitted data.
 class ContactWriteError extends Error {}
 
-async function saveContact({ email, sku, source }) {
+async function saveContact({ email, property, source }) {
   const token = process.env.RESEND_API_KEY;
   if (!token) throw new ContactWriteError("missing_api_key");
 
-  // Each SKU has its own property so one signup cannot overwrite another SKU.
-  const properties = { [`ghk_notify_${sku.toLowerCase()}_source`]: source };
+  // Patch only the explicitly requested interest.
+  const properties = { [property]: source };
   const contacts = "https://api.resend.com/contacts";
   const byEmail = contacts + "/" + encodeURIComponent(email);
   const signal = AbortSignal.timeout(8000);
@@ -55,7 +56,9 @@ export default async function notify(request) {
   }
   let capture;
   try {
-    const data = json ? await request.json() : Object.fromEntries(await request.formData());
+    const form = json ? null : await request.formData();
+    if (form && new Set(form.keys()).size !== [...form.keys()].length) throw Error("Repeated fields");
+    const data = json ? await request.json() : Object.fromEntries(form);
     const email = typeof data.email === "string" ? data.email.trim() : "";
     const { sku } = data;
     let { source = sku === "P1" ? "pdp-serum" : "pdp-powder" } = data;
@@ -65,9 +68,15 @@ export default async function notify(request) {
       const from = new URL(referrer);
       if (from.origin === new URL(request.url).origin && from.pathname === "/shop/serum" && from.searchParams.get("source") === "home") source = "home";
     }
-    const valid = email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-      && skus.has(sku) && sources.has(source);
-    if (valid) capture = { email, sku, source };
+    const valid = email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (valid && Object.hasOwn(data, "material")) {
+      const match = materials.find(m => m.id === data.material && m.capture);
+      if (match && source === "material" && !Object.hasOwn(data, "sku")) {
+        capture = { email, property: interestProperty(match.id), source };
+      }
+    } else if (valid && skus.has(sku) && sources.has(source)) {
+      capture = { email, property: `ghk_notify_${sku.toLowerCase()}_source`, source };
+    }
   } catch {
     // Malformed JSON or form data follows the same validation failure path.
   }

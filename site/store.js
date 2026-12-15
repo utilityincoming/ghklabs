@@ -24,6 +24,7 @@ const debug = params.has("debug") && (
 document.querySelector("[data-hero-cta]")?.addEventListener("click", () => {
   track("hero_cta_click", { source: "home" });
 });
+for (const form of document.querySelectorAll("[data-material-alert]")) bindNotify(form);
 const packForm = document.querySelector(".pack-choice")?.form;
 const pack = packForm?.elements.sku;
 if (pack && ["R1", "R2"].includes(params.get("pack"))) {

@@ -3,7 +3,7 @@ const field = (name, value) => `<div><dt>${name}</dt><dd>${escape(value ?? "Not 
 const certificate = r => `<a href="${r.coa.path}" data-coa-hash="${r.documentSha256}" download>Manufacturer’s certificate (PDF)</a>`;
 const digest = r => `<code>SHA-256 ${r.documentSha256}</code>`;
 
-function specs(r, sku) {
+export function specs(r, sku) {
   const powder = r.product === "powder";
   return `<dl class="spec-list">
 ${field("Lot code", r.lot)}

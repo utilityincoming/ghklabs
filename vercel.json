@@ -68,6 +68,10 @@
       "destination": "/site/:page"
     },
     {
+      "source": "/materials/:id(ghk-cu-acetate|ghk-cu-hydrochloride|ghk2-cu|ahk-cu)",
+      "destination": "/site/materials/:id"
+    },
+    {
       "source": "/shop/:product(serum|powder)",
       "destination": "/site/shop/:product"
     },
