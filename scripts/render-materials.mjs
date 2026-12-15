@@ -55,6 +55,10 @@ export function materialPages(index, state) {
     const page = `${head}<article class="material-sheet" data-claim-class="identity_only">
   <p class="index"><a href="/materials#${id}">← All materials</a><span>0${i + 1} / 04 · Preview</span></p>
   <div class="material-body">
+    <figure>
+      <img src="/media/index-${id}.svg" width="400" height="400" alt="">
+      <figcaption>0${i + 1} · Index illustration</figcaption>
+    </figure>
     <div>
       <p class="kicker">Cosmetic ingredient</p>
       <h1>${name}</h1>
