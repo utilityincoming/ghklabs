@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>GHK Labs · Private pricing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f9ff;color:#101f40;font:15px/1.5 system-ui,sans-serif}
+main,header{max-width:1340px;margin:auto;padding:24px 4vw}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccd6e8}
+b,h1,h2{font:normal 30px Georgia,serif;letter-spacing:-.04em}h1{font-size:clamp(44px,6vw,80px);margin:0}em,summary{color:#143dc2}
+small,summary,th{font:13px/1.5 monospace}summary{cursor:pointer}p{max-width:85ch;margin:10px 0 20px}
+.top,.controls,.cards{display:flex;gap:16px;flex-wrap:wrap}.top{justify-content:space-between;align-items:center}
+label{display:grid;font-size:14px;gap:6px}input,select,button{font:inherit;color:inherit;padding:10px;background:white;border:1px solid #abbad5;border-radius:4px;max-width:100%}
+input{width:100%;min-width:0}select{font-size:17px}button{cursor:pointer}button:hover{background:#e4ecff}
+.controls label{flex:1 1 130px}section,details{margin:20px 0}summary{padding:10px 0}
+.cards{background:#1135bd;color:white;padding:24px}.cards div{flex:1 1 180px}.cards strong{display:block;font:36px Georgia,serif}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:12px 5px;border-bottom:1px solid #d0dbea}
+td:first-child,th:first-child,td:last-child,th:last-child{text-align:left}td input{width:90px;text-align:right;padding:8px 5px}
+td:last-child{max-width:145px;padding-left:12px;font-size:13px}td small{display:block;color:#566682}
+.bad{color:#a23818}.good{color:#126349}h2{margin:24px 0 8px}footer{margin:32px 0;color:#485879}
+@media(max-width:1150px){thead{display:none}tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:15px 0;background:white;padding:12px}
+td,td:last-child,td:first-child{text-align:left;max-width:none;padding:9px}td:before{content:attr(data-label);display:block;font:12px monospace;margin-bottom:6px;color:#566682}td input{width:100%}}
+@media(max-width:540px){tr{grid-template-columns:1fr 1fr}.cards strong{font-size:28px}.cards div{flex-basis:120px}input{font-size:16px}}
+</style>
+<header><b>GHK<i>Labs</i></b><small>Private · USD · Offline</small></header>
+<main hidden>
+<div class="top"><h1>Price <em>review.</em></h1><label>Model<select id="material"></select></label></div>
+<p>One pack per order. Each model keeps its own inputs in memory. Reload to clear all edits. Nothing is saved or sent.</p>
+<div class="controls" id="costs"></div>
+<details open><summary>Order assumptions</summary><div class="controls" id="rates"></div></details>
+<div class="cards" id="metrics" aria-live="polite"></div>
+<h2 id="title"></h2>
+<p id="basis"></p>
+<table aria-label="Order economics"><thead><tr></tr></thead><tbody></tbody></table>
+<footer>
+<p>Fulfillment and discount apply to every row. Run a separate scenario for each shipping rate or promotion. Compare with the same material, size and delivery basis after discounts. A positive gap means your net price is higher. Leave unknown costs blank. Enter zero only for confirmed exclusions.</p>
+<details><summary>How to read the results</summary>
+<p>Unit cost includes inbound expenses allocated over usable grams plus packaging and handling. For serum, enter finished wholesale and inbound costs per bottle. Include any other variable costs in handling or fulfillment, once only.</p>
+<p>Net is the discounted price before sales tax. Gross margin deducts unit cost, processing and platform allocation. Contribution also deducts seller-funded fulfillment. The model applies your selected floor to contribution. The cost cap is the most you can spend on the packed unit at that floor.</p>
+<p>Minimum list is the first cent that clears the selected floor at this discount. Rounding can affect nearby cents. Check the actual proposed price. Fees and costs round up, revenue rounds down. No result authorizes publication. Review prior costs, price limits and channel terms separately.</p>
+</details>
+<button id="reset">Reset selected model</button>
+</footer>
+</main>
+<p id="blocked">Open the generated file locally with JavaScript enabled.</p>
+<script>
+"use strict";
+if(location.protocol==="file:"){
+/*MODEL*/
+const settings = /*SETTINGS*/;
+const $ = s => document.querySelector(s);
+const cache = new Map();
+const money = n => n == null ? "—" : (n<0n?"−":"") + "$" + (n<0n?-n:n).toString().padStart(3,"0").replace(/(..)$/, ".$1");
+const pct = n => n == null ? "—" : (Number(n)/100).toFixed(2)+"%";
+const columns = ["Order","List $","Pack + labor $","Compare $","Net","Gap","Unit cost","Cost cap","Min. list","Gross","Contrib.","Review"];
+const picker = $("#material");
+for(const m of settings.choices) picker.add(new Option(m.name,m.id));
+for(const title of columns) $("thead tr").appendChild(document.createElement("th")).textContent=title;
+function field(parent,obj,key,label){
+  const input=document.createElement("input");
+  input.inputMode="decimal";
+  input.autocomplete="off";
+  input.value=obj[key]??"";
+  input.setAttribute("aria-label",label);
+  input.oninput=()=>{obj[key]=input.value;update()};
+  parent.append(input);
+}
+function controls(id,model,labels){
+  const area=$(id);
+  area.replaceChildren();
+  for(const [key,text] of Object.entries(labels)){
+    const label=area.appendChild(document.createElement("label"));
+    label.textContent=text;
+    field(label,model,key,text);
+  }
+}
+function render(){
+  const serum=picker.value==="serum";
+  if(!cache.has(picker.value)) cache.set(picker.value,{
+    serum,discount:0,fee:(settings.processingRate*100).toFixed(2),fixed:settings.processingFixed,
+    platform:settings.platform,maxDiscount:settings.maxDiscount*100,
+    floor:(serum?settings.serumFloor:settings.powderFloor)*100,
+    rows:(serum?[settings.serum]:settings.tiers).map(t=>({...t,list:t.price}))
+  });
+  const model=cache.get(picker.value);
+  controls("#costs",model,serum?{purchase:"Wholesale / bottle $",inbound:"Inbound / bottle $"}:
+    {purchase:"Batch purchase $",inbound:"Freight, duty + testing $",usable:"Usable grams"});
+  controls("#rates",model,{fee:"Processing %",fixed:"Fixed fee $",platform:"Platform $",extra:"Fulfillment $",discount:"Discount %",floor:"Contribution floor %"});
+  $("#title").textContent=serum?"Finished serum":"Pack and quote scenarios";
+  $("#basis").textContent=(serum?"Draft serum ladder.":"All four materials start with the same generic powder ladder for comparison.")+" Prices, fees and floors are planning assumptions. Discounts over "+model.maxDiscount+"% require review. The gross margin check uses the original pack or serum floor even when you lower the contribution floor.";
+  $("tbody").replaceChildren();
+  for(const row of model.rows){
+    const tr=$("tbody").insertRow();
+    const name=serum?"Bottle":row.grams+" g";
+    for(const label of columns)tr.insertCell().dataset.label=label;
+    tr.cells[0].textContent=name;
+    tr.cells[0].appendChild(document.createElement("small")).textContent=row.channel||"Serum";
+    ["list","pack","benchmark"].forEach((key,i)=>field(tr.cells[i+1],row,key,name+" "+columns[i+1]));
+  }
+  update();
+}
+function update(){
+  const m=cache.get(picker.value);
+  m.rows.forEach((row,i)=>{
+    const r=calculate({...m,...row});
+    const c=$("tbody").rows[i].cells;
+    [money(r.net),money(r.gap),money(r.cost),money(r.budget),money(r.minimumList),pct(r.grossBP),money(r.contribution)].forEach((v,j)=>c[j+4].textContent=v);
+    c[10].appendChild(document.createElement("small")).textContent=pct(r.marginBP);
+    if(r.perGram!=null)c[4].appendChild(document.createElement("small")).textContent=money(r.perGram)+"/g";
+    const low=row.low;
+    const high=row.high;
+    const outside=(low!=null && Number(row.list)<low)||(high!=null && Number(row.list)>high);
+    const grossBelow=row.reference!=null && r.grossBP!=null && r.grossBP<BigInt(Math.round(row.reference*10000));
+    const flags=[r.error||(r.meets?"Meets target":"Below target"),grossBelow?"Below gross floor":"",r.review?"Discount review":"",outside?"Outside list range":""];
+    c[11].textContent=flags.filter(Boolean).join(" · ");
+    c[11].className=r.error?"":r.meets&&!grossBelow&&!r.review&&!outside?"good":"bad";
+    if(!i){
+      $("#metrics").replaceChildren();
+      for(const [k,v] of [[m.serum?"Bottle net":"1 g net",money(r.net)],["Order fees",money(r.fees)],["Unit cost cap",money(r.budget)],["Contribution",money(r.contribution)]]){
+        const div=$("#metrics").appendChild(document.createElement("div"));
+        div.textContent=k;
+        div.appendChild(document.createElement("strong")).textContent=v;
+      }
+    }
+  });
+}
+picker.onchange=render;
+$("#reset").onclick=()=>{cache.delete(picker.value);render()};
+render();
+$("#blocked").remove();
+$("main").hidden=false;
+}
+</script>
+</html>
