@@ -48,6 +48,12 @@ func (s *SQLStore) Close() error { return s.db.Close() }
 
 func (s *SQLStore) migrate(ctx context.Context) error {
 	stmts := []string{
+		`CREATE TABLE IF NOT EXISTS lot_publications (
+  lot_key TEXT PRIMARY KEY,
+  payload TEXT NOT NULL DEFAULT '',
+  delivery_ids TEXT NOT NULL DEFAULT '[]',
+  recalled BOOLEAN NOT NULL DEFAULT FALSE
+)`,
 		`CREATE TABLE IF NOT EXISTS endpoints (
   id TEXT PRIMARY KEY,
   url TEXT NOT NULL,
@@ -140,6 +146,14 @@ func (s *SQLStore) Endpoint(ctx context.Context, id string) (Endpoint, bool, err
 
 // InsertDelivery stores a new pending delivery.
 func (s *SQLStore) InsertDelivery(ctx context.Context, dlv Delivery) error {
+	return s.insertDelivery(ctx, s.db, dlv)
+}
+
+type executor interface {
+	ExecContext(context.Context, string, ...any) (sql.Result, error)
+}
+
+func (s *SQLStore) insertDelivery(ctx context.Context, db executor, dlv Delivery) error {
 	ev, err := json.Marshal(dlv.Event)
 	if err != nil {
 		return err
@@ -151,7 +165,7 @@ func (s *SQLStore) InsertDelivery(ctx context.Context, dlv Delivery) error {
 	if attempts == nil {
 		attempts = []byte("[]")
 	}
-	_, err = s.db.ExecContext(ctx, s.q(`
+	_, err = db.ExecContext(ctx, s.q(`
 INSERT INTO deliveries (id, event_json, endpoint_id, status, next_at_ms, attempts_json)
 VALUES (?, ?, ?, ?, ?, ?)`),
 		dlv.ID, string(ev), dlv.EndpointID, string(dlv.Status), dlv.NextAt.UnixMilli(), string(attempts))
@@ -206,15 +220,23 @@ UPDATE deliveries SET next_at_ms = ? WHERE id = ? AND status = ? AND next_at_ms 
 	return n == 1, err
 }
 
-// SaveDelivery writes status, schedule, and attempts after an attempt.
-func (s *SQLStore) SaveDelivery(ctx context.Context, dlv Delivery) error {
+// SaveDelivery writes only while this worker still owns the pending lease.
+func (s *SQLStore) SaveDelivery(ctx context.Context, dlv Delivery, lease time.Time) error {
 	attempts, err := json.Marshal(dlv.Attempts)
 	if err != nil {
 		return err
 	}
-	_, err = s.db.ExecContext(ctx, s.q(`
-UPDATE deliveries SET status = ?, next_at_ms = ?, attempts_json = ? WHERE id = ?`),
-		string(dlv.Status), dlv.NextAt.UnixMilli(), string(attempts), dlv.ID)
+	res, err := s.db.ExecContext(ctx, s.q(`
+UPDATE deliveries SET status = ?, next_at_ms = ?, attempts_json = ? WHERE id = ? AND status = ? AND next_at_ms = ?`),
+		string(dlv.Status), dlv.NextAt.UnixMilli(), string(attempts), dlv.ID, StatusPending, lease.UnixMilli())
+	if err != nil {
+		return err
+	}
+	// Zero rows means a newer worker or a recall has taken precedence.
+	n, err := res.RowsAffected()
+	if err == nil && n == 0 {
+		return errLeaseLost
+	}
 	return err
 }
 

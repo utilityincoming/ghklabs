@@ -158,7 +158,7 @@ Events still go through the accepted webhook API. This design adds a payload con
 
 - `lotCode`, `product`, `releasedOn` and `coa` are required. `coa.url` must be `https`, and `coa.sha256` must be 64 lowercase hex characters.
 - `lot.recalled` adds `recall.on` and `recall.note`, with `status: "recalled"`.
-- The event id is derived from product and lot, so a repeat publish of the same release is recognizable. Making publish idempotent on event id is a follow-up to [webhook-api.md](webhook-api.md).
+- The event id is derived from product and lot, so a repeat publish of the same release is recognizable. The [SQL delivery service](webhook-api.md) retains the publication audience, rejects conflicting replays and supersedes pending releases on recall.
 - Under the reseller model we ingest a partner's release and do not originate it ([fulfillment-model.md](fulfillment-model.md) §6). Here the event announces that the register changed. The payload carries no figures, so subscribers read them from `/lots.json`, the one source.
 
 ### The one email (switch 3)

@@ -31,7 +31,7 @@ func TestPublishAndDrain(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		bodies++
 		body, _ := io.ReadAll(r.Body)
-		if err := Verify("sek", r.Header.Get(HeaderSignature), body, time.Now(), time.Minute); err != nil {
+		if err := Verify("sek", r.Header.Get(HeaderSignature), body, time.Date(2026, 12, 13, 12, 0, 0, 0, time.UTC), time.Minute); err != nil {
 			t.Error(err)
 		}
 		w.WriteHeader(http.StatusNoContent)
@@ -39,6 +39,7 @@ func TestPublishAndDrain(t *testing.T) {
 	defer srv.Close()
 
 	svc := testService(t, srv.Client())
+	svc.clock = &fakeClock{now: time.Date(2026, 12, 13, 12, 0, 0, 0, time.UTC)}
 	ctx := context.Background()
 	if err := svc.Register(ctx, Endpoint{ID: "lab", URL: srv.URL, Secret: "sek", Types: []string{"lot.released"}}); err != nil {
 		t.Fatal(err)
