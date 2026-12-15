@@ -1,5 +1,11 @@
 const esc = text => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const headings = ["Product", "Certificate", "Retail", "Variant match", "Stock", "Processor"];
+const policyDecisions = {
+  shipping: "Confirm seller identity, US coverage, carrier rates, handling times and tracking with the fulfillment partner.",
+  returns: "Approve the window, seal and item conditions, return address, postage, replacement rules and refund timing.",
+  privacy: "Verify the controller, processors, analytics, retention periods and removal workflow. Test an alert cancellation privately.",
+  terms: "Confirm legal name, address, order acceptance, pricing, cancellations and dispute terms with counsel."
+};
 const reviews = [
   ["Identity and evidence", "Confirm the exact supplied form, label facts, redistribution rights and manufacturer PDF. Recheck the published file hash and recall history."],
   ["Seller and support", "Confirm the brand, registered entity, address, monitored inbox, responsible person and reporting route. Approve the public terms and privacy notice."],
@@ -81,7 +87,7 @@ ${r.event ? `<code>${esc(r.event)} · SHA-256 ${esc(r.reviewSHA256)}</code>` : "
 </section>
 <section><h2>Policy review</h2>
 <p>${pending.length ? "Check unresolved language or missing policy text in these files." : "No pending markers found. Confirm approval separately."}</p>
-${pending.map(name => `<code>site/legal/${esc(name)}.html</code><br>`).join("")}
+${pending.map(name => `<p><code>site/legal/${esc(name)}.html</code><br>${esc(policyDecisions[name] ?? "Review the product notice and acknowledgment language.")}</p>`).join("")}
 <h2>Manual sign-off</h2>
 <p>Expand each item for evidence to verify privately. This report does not record approvals.</p>
 ${reviews.map(([label,note]) => `<details><summary>${label}</summary><p>${note}</p></details>`).join("")}

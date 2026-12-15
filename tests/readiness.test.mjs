@@ -89,3 +89,16 @@ test("activation checklist holds alerts on global failures without delaying reca
   assert.match(recall.tasks[0], /fulfillment stop/);
   assert.match(actions({ ...row, missing: ["identityMethod"] }, false, 0).tasks[0], /identityMethod/);
 });
+
+test("store policies pass claims checks and link to existing support destinations", async () => {
+  const { scan } = await import("../scripts/register.mjs");
+  const { readFileSync } = await import("node:fs");
+  const read = path => readFileSync(path, "utf8");
+  const support = read("site/support.html");
+  for (const name of ["shipping", "returns", "privacy", "terms", "cosmetic-disclaimer", "raw-material-notice"]) {
+    const html = read("site/legal/" + name + ".html");
+    scan(html);
+    for (const [, id] of html.matchAll(/href="\/support#([^"]+)"/g))
+      assert.ok(support.includes('id="' + id + '"'));
+  }
+});
