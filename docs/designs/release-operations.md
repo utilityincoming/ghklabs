@@ -64,3 +64,18 @@ Run `node --test tests/checkout.test.mjs` for the offline order scenarios. The f
 4. A receipt records payment only. Use a single confirmation sender and retain separate receipt and fulfillment keys. Production needs durable unique keys, atomic claims and reconciliation with provider receipts after uncertain delivery. The in-memory test set only simulates completed work.
 5. Hold the whole shipment for a changed certificate, missing reservation or partial fulfillment. Check the actual pack and lot with the partner. The reviewed document hash does not identify the shipped unit. Provide tracking only after shipment confirmation.
 6. Test real cancellations, refunds, notification delivery and partner acknowledgment in a sandbox before enabling checkout. Verify the inbox, seller details, return terms and responsible person’s reporting route. The support page directs customers to the label for reaction reporting. The general inbox helps locate that contact.
+
+### Private launch dashboard
+
+Run from the repository root after fetching the intended base branch.
+
+```sh
+LOT_BASE=origin/main node scripts/readiness/report.mjs > "$HOME/GHK-Readiness.private.html"
+```
+
+Open the output locally. To include an inventory and processor snapshot, pass the same private JSON file used by `scripts/checkout.mjs` after the script name. Only the `variants` map is used. Keep snapshots outside the repository. Use `--json` before the optional path for a machine-readable summary.
+
+- The report is a point-in-time check. Rebuild after a release, recall, configuration change or stock expiry. No service is queried. Unknown stock means no snapshot was supplied for that SKU.
+- Eligibility checks one unit at the generation time and uses the existing checkout rules. Failed repository checks block the count. Catalog interests are listed separately. A passing stock or processor field only reflects the supplied snapshot.
+- Policy flags identify unresolved text. Verify all terms and manual sign-offs independently, even when no markers remain. Record approvals privately. A clean dashboard does not authorize sales.
+- A nonzero exit indicates a failed check or unavailable report. Rerun the indicated checks before relying on the output. A zero exit only means the checks ran successfully. Business blockers are expected during preview.
