@@ -38,10 +38,18 @@
 <a href="/science">Science</a>
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart" aria-current="page">Bag</a></header>
   <main id="main" tabindex="-1">
-<p class="kicker">GHK Labs</p><h1>Your bag</h1><div id="cart"><p>Your bag is empty.</p><p>Checkout opens with the first lot.</p>
+<p class="kicker">GHK Labs</p><h1>Your bag</h1><div id="cart"><p>Your bag is empty. Ordering hasn’t opened yet.</p>
+<p>Choose an item for one email when you can order it.</p>
 <form class="order" action="/api/notify" method="post">
   <input type="hidden" name="source" value="cart">
-  <input type="hidden" name="sku" value="P1">
+  <label>Item
+    <select name="sku" required>
+      <option value="">Choose an item</option>
+      <option value="P1">Serum</option>
+      <option value="R1">Powder · 1 g</option>
+      <option value="R2">Powder · 5 g</option>
+    </select>
+  </label>
 
   <div class="capture-row">
     <label class="preview-only">Email address<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
