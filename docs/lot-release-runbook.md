@@ -105,7 +105,7 @@ node --test tests/*.test.mjs
 
 ## 6. Review and deploy
 
-- [ ] Open a pull request with the PDF and the register change only.
+- [ ] Open a pull request with the original PDF, the register change and the regenerated storefront files. Exclude private drafts and review patches.
 - [ ] A second person opens the PDF and compares every figure in the diff against it.
 - [ ] Merge and deploy.
 
@@ -114,18 +114,34 @@ node --test tests/*.test.mjs
 - [ ] `/quality`: the lot appears, and **Check this file** says "Matches the recorded hash."
 - [ ] Run `shasum -a 256` on the downloaded file and compare it with the full hash on the page.
 - [ ] `/shop/serum` or `/shop/powder`: the lot section shows the lot code, the representative line, and the certificate link.
-- [ ] Home: the lot register row appears.
+- [ ] For serum, check the home page register row. For powder, check each covered pack.
 
-## 8. Publish the event
+## 8. Review and publish one event
 
-```bash
-curl -s -H "Authorization: Bearer $GHK_API_TOKEN" -H "Content-Type: application/json" \
-  -d '{"id":"lot.released:PRODUCT:LOT","type":"lot.released","data":{"lotCode":"LOT","product":"PRODUCT","status":"released","releasedOn":"YYYY-MM-DD","coa":{"url":"https://ghklabs.com/coa/FILE.pdf","sha256":"HASH"}}}' \
-  https://ghklabs.com/v1/events
-```
+From the repository root, set `PRODUCT` to `serum` or `powder` and `LOT` to the exact documented code. Use the deployed revision. Run each step separately.
 
-- [ ] A 400 means the payload breaks the contract. Fix it and resend. Nothing was queued.
-- [ ] The event carries no figures. Subscribers read them from `/lots.json`.
+1. Generate the event locally. This command checks the register and generated pages without a network request.
+
+   ```sh
+   node scripts/lot-event.mjs preview "$PRODUCT" "$LOT"
+   ```
+
+2. Compare the event ID, status, dates, public PDF URL, SHA-256 and any recall note against the reviewed record. The script derives release or recall from the register. Analytical figures stay in the register. Keep the reviewed `reviewSHA256` with the approval. It covers both the event and the generated quality ledger.
+3. After deployment, verify the public quality ledger, downloaded PDF bytes and register. This step uses only unauthenticated reads against ghklabs.com. A mismatch stops the workflow. Review any changes before approving another digest.
+
+   ```sh
+   node scripts/lot-event.mjs verify "$PRODUCT" "$LOT"
+   ```
+
+4. Only with explicit publication approval, supply the previously reviewed digest as `REVIEW_SHA256` and the publishing credential through `GHK_API_TOKEN` in a private shell. The following command repeats verification and makes **one real publish request**. Never run it as part of CI or a preview build.
+
+   ```sh
+   node scripts/lot-event.mjs publish "$PRODUCT" "$LOT" "$REVIEW_SHA256"
+   ```
+
+5. Keep the delivery IDs. HTTP 202 means the publication was accepted. Zero IDs means no matching recipients. Inspect each authenticated `GET /v1/deliveries/{id}` for final status. Counts describe only the immediate attempt. A 400 indicates malformed input, 409 a conflict with the published or recorded event, and 503 an unavailable service or ledger. After a timeout reconcile delivery state before retrying. Never change an event ID to force a resend.
+
+Preview mode controls storefront ordering only. A published webhook can reach live subscribers even when checkout is closed. No event authorizes an email campaign.
 
 ## 9. Send the one email (after checkout opens)
 
@@ -150,4 +166,4 @@ When the manufacturer issues a corrected certificate for the same lot:
 
 - [ ] Set `status` to `recalled` and add `"recall": { "on": "YYYY-MM-DD", "note": "…" }`. Keep the lot, its file and its hash.
 - [ ] Regenerate with `node scripts/lots.mjs --write`. Verify recalls first on `/quality` and check the affected product bindings. The lot is never shown as current and cannot be bought.
-- [ ] Publish `lot.recalled` with the same shape plus `recall`, and `id` `lot.recalled:PRODUCT:LOT`.
+- [ ] Repeat step 8 with the recalled register and a fresh review digest. Stop sales and fulfillment and escalate urgent safety communications independently of webhook availability.

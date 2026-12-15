@@ -10,7 +10,9 @@ Status: accepted
 
 - `POST /v1/endpoints` creates or replaces a subscriber: `id`, `url`, `secret`, and optional `types`. An empty `types` list receives every event.
 - `POST /v1/events` stores one pending delivery per matching endpoint, attempts those deliveries before responding, and returns their ids plus the drain counts. The event `id` and `type` are required. `data` is JSON. Deliveries that fail this attempt stay pending for a later drain.
-- A `lot.*` event must follow the payload contract in [lot-release.md](lot-release.md). Only `lot.released` and `lot.recalled` exist. A malformed lot event is rejected with 400 and nothing is queued. Other event types are not inspected.
+- A `lot.*` event must follow the payload contract in [lot-release.md](lot-release.md). Only `lot.released` and `lot.recalled` exist. A malformed lot event is rejected with 400 and nothing is queued. Before queueing a lot event, the HTTP handler reads `https://ghklabs.com/lots.json` without credentials or redirects. A missing, ambiguous or different public record returns 409. An unavailable or unreadable register returns 503. The handler rebuilds the event data from the matched public fields and sets the time on the server. Other event types do not trigger the ledger lookup.
+
+The operator CLI also compares the generated quality ledger and original certificate bytes with the deployed versions before publishing. The CLI limits the register to 4 MiB, the quality page to 8 MiB and PDFs to 64 MiB. The API checks the register independently. Direct calls to the Go Service are internal and do not perform the public lookup.
 - `POST /v1/drain` and `GET /v1/drain` attempt each delivery that is due. Success marks it delivered. Failure schedules the existing backoff. The attempt limit is still five, then the delivery is failed.
 - `GET /v1/deliveries/{id}` returns status and attempts. It does not return the endpoint secret.
 - `GET /healthz` and `GET /` are unauthenticated and return `{"status":"ok"}` from the Go handler. On Vercel, `/` is the product page, so the public health check there is `GET /healthz`.

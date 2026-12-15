@@ -186,7 +186,7 @@ func TestSignedDeliveryDoesNotFollowRedirect(t *testing.T) {
 
 func TestLotHTTPConflictAndInvalidRecall(t *testing.T) {
 	svc, _ := lotService(t, func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(204) })
-	h := Handler{Service: svc, Tokens: []string{"test"}}
+	h := Handler{Service: svc, Tokens: []string{"test"}, ledgerTransport: fixtureLedger(t, EventLotReleased)}
 	post := func(ev Event, suffix string) int {
 		body, err := json.Marshal(ev)
 		if err != nil {
