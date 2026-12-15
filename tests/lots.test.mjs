@@ -168,7 +168,9 @@ test("private intake patch applies in isolation and preserves the original bytes
   const draft = intakeDraft();
   const hash = createHash("sha256").update(intakeBytes).digest("hex");
   assert.throws(() => preview(root, draft, intakeBytes, SHA), /hash mismatch/);
-  const { patch, skus } = preview(root, draft, intakeBytes, hash);
+  const { patch, skus, review } = preview(root, draft, intakeBytes, hash);
+  assert.ok(review.includes(hash));
+  assert.doesNotMatch(review, /<script|href=|<form/i);
   assert.deepEqual(skus, ["R1"]);
   assert.deepEqual(JSON.parse(readFileSync(join(root, "site/lots.json"))), register([]));
   assert.doesNotMatch(patch.toString(), /diff --git .*site\/(config.js|pricebook.json|store.js)/);

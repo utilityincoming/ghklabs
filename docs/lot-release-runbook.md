@@ -193,3 +193,22 @@ means the report ran, even when every SKU is on hold.
 - Keep release messages on hold until public verification, subscriber consent
   and commercial approval are complete. The report cannot confirm deployment,
   authorize a send or enable payments.
+
+## Private intake workspace
+
+Open `scripts/intake-workspace.html` locally. Use a private downloads folder
+outside the repository. Enter only documented facts. Check the selected pack
+coverage and representative status before downloading. Use the JSON template
+workflow for additional supported fields. The form checks completeness only.
+
+From the repository root, run the following with your private paths.
+
+```sh
+node scripts/lot-intake.mjs --review /private/powder-draft.json /private/original.pdf > /private/review.html
+```
+
+Open the output only after a successful exit. Compare the proposed ledger
+entry, pack coverage and SHA-256 against the original certificate and approved
+packaging. This offline view disables links and shows the generated ledger
+with simplified styling. Repeat review after any draft or PDF change. Keep
+the existing hash-pinned patch and independent approval steps.

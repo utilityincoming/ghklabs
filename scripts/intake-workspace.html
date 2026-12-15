@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>GHK Labs · Private lot intake</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:960px;background:#f6f9ff;color:#102147;font:16px/1.5 system-ui}
+h1{font:normal clamp(40px,6vw,72px)/1 Georgia;letter-spacing:-.05em;margin:32px 0 12px}
+small,legend{font:14px monospace;color:#153bb3}fieldset{border:1px solid #bfd0ee;background:white;margin:28px 0;padding:20px;min-width:0}
+label{display:block;margin:12px 0}input,select,button{padding:12px;font:inherit;color:inherit;border:1px solid #7586a5;width:100%;background:white}
+input[type=checkbox]{width:auto}button{background:#183cbe;color:white;cursor:pointer}button:disabled{opacity:.55}
+</style>
+<small>GHK Labs / PRIVATE · OFFLINE</small>
+<h1>Prepare a lot draft.</h1>
+<p>Use the original manufacturer certificate and approved packaging. Leave undocumented fields blank. This file saves a local draft only.</p>
+<form autocomplete="off">
+<fieldset><legend>01 / Release record</legend>
+<label>Product<select name="product"><option value="serum">Serum</option><option value="powder">GHK-Cu powder</option></select></label>
+<label>Exact lot code<input name="lotCode" required pattern="[a-zA-Z0-9][a-zA-Z0-9._\-]{0,63}"></label>
+<label>Release date<input name="releasedOn" type="date" required></label>
+<label><input type="checkbox" name="representative" checked> Representative lot</label>
+Keep checked unless the partner guarantees this lot on each order.
+</fieldset>
+<fieldset><legend>02 / Manufacturer certificate</legend>
+<label>Identity method<input required name="method"></label>
+<label>Identity result (optional)<input name="result"></label>
+</fieldset>
+<fieldset id="powder" disabled hidden><legend>03 / Certificate and documented pack coverage</legend>
+<label>Supplied form<select required name="suppliedForm"><option value="">Select the documented form</option><option>GHK-Cu Acetate</option><option>GHK-Cu Hydrochloride</option></select></label>
+<label>Purity with units<input required name="purity"></label>
+<label>Purity method<input required name="purityMethod"></label>
+<label>Storage from certificate (optional)<input name="storage"></label>
+<label><input type="checkbox" name="R1"> R1 · 1 g</label>
+<label><input type="checkbox" name="R2"> R2 · 5 g</label>
+</fieldset>
+<fieldset id="serum"><legend>03 / Approved serum label</legend>
+<label>Declared percentage<input required name="percent"></label>
+<label>Net contents<input required name="netContents"></label>
+<label>Full INCI<input required name="inci"></label>
+</fieldset>
+<p role="status"></p>
+<button disabled>Download draft JSON</button>
+</form>
+<p>Keep the download outside the repository. Run the private review command with the original PDF before preparing a patch.</p>
+<script>
+const form = document.querySelector("form");
+function update() {
+  const powder = form.elements.product.value === "powder";
+  for (const id of ["serum","powder"]) {
+    const group = document.getElementById(id);
+    group.hidden = group.disabled = id !== form.elements.product.value;
+  }
+  const missing = Array.from(form.querySelectorAll(":required:enabled"))
+    .filter(field => !field.value.trim() || !field.validity.valid).map(field => field.name);
+  if (powder && !form.elements.R1.checked && !form.elements.R2.checked) missing.push("pack coverage");
+  form.querySelector("[role=status]").textContent = missing.length ? "Check " + missing.join(", ") : "Draft complete. PDF and register checks still required.";
+  form.querySelector("button").disabled = missing.length > 0;
+  return !missing.length;
+}
+form.addEventListener("input", update);
+window.addEventListener("pageshow", update);
+form.onsubmit = event => {
+  event.preventDefault();
+  if (!update()) return;
+  const { product, lotCode, releasedOn, representative, method, result, suppliedForm, purity, purityMethod, storage, R1, R2, percent, netContents, inci } = Object.fromEntries(new FormData(form));
+  const draft = { product, lotCode, releasedOn, representative: Boolean(representative), figures: { identity: { method } } };
+  if (result) draft.figures.identity.result = result;
+  if (product === "powder") {
+    draft.figures.suppliedForm = suppliedForm;
+    draft.figures.purity = { value: purity, method: purityMethod };
+    if (storage) draft.figures.storage = storage;
+    draft.packs = {};
+    if (R1) draft.packs.R1 = "1 g";
+    if (R2) draft.packs.R2 = "5 g";
+  } else draft.label = { percent, netContents, inci };
+  const link = document.createElement("a");
+  link.download = product + "-draft.json";
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)], {type:"application/json"}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+};
+update();
+</script></html>
