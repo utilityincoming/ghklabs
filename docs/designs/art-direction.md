@@ -69,3 +69,16 @@ The larger-volume link prepares an email draft to the current support address. I
 The second home path opens `/materials`. Keep the four catalog names linkable by fragment and the email drafts specific to each name. GHK2-Cu and Bis-GHK-Cu share one entry. Confirm naming against manufacturer documents before assigning a lot. The circles are decorative and convey no structural information.
 
 The index stays identity_only. It has no variant IDs, pack reservations, price or signup. R1 and R2 remain general GHK-Cu powder pack interests. Never infer a requested salt from a pack selection or migrate those contacts to a specific material list without consent. Before offering another form, give it a separate product mapping, manufacturer documentation and release review.
+
+### Iteration 06 — Material illustrations and photography
+
+Use four original line illustrations across the shop, index and material sheets. Numbers 01 through 04 indicate reading order only. The patterns are decorative. They convey no chemical structure, color specification, analytical measurement or lot identity. Pair each with its name in text and keep illustrations out of the certificate area.
+
+On phones, keep name, document inquiry and ordering alert together. The illustration and name share a detail link on the index. The separate email link opens an inquiry draft. Weight selection remains on the general GHK-Cu powder page. The larger quantity path stays separate from both pack lists.
+
+**First photography session**
+
+1. Match the packed unit to the approved label and manufacturer record. Record the material ID, pack, lot, capture date, rights and reviewer privately alongside the source files.
+2. Shoot a straight-on label view, a three-quarter view showing the closure and a detail of the actual printed identity. Use diffuse side light, a neutral field, fixed white balance and a reference frame with a color target. Preserve the true material color. Keep supplier paperwork and unrelated samples out of frame.
+3. For the pack comparison, photograph both released weights of the same confirmed form at one scale. Read the exact material name first, then net contents, then the lot reference. Keep bulk inquiries text-only until a corresponding pack exists.
+4. Export a square index crop and a wider collection crop. Check the name at phone width, provide literal alt text and mark real images as product photography. Keep each photo scoped to its verified product. Retire it from current display when the depicted pack or lot changes. Preserve the public certificate history.

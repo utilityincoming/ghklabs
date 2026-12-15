@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <circle id="unit" cx="47" r="102"/>
+    <g id="r0"><use href="#unit"/><use href="#unit" transform="rotate(11.25)"/></g>
+    <g id="r1"><use href="#r0"/><use href="#r0" transform="rotate(22.5)"/></g>
+    <g id="r2"><use href="#r1"/><use href="#r1" transform="rotate(45.0)"/></g>
+    <g id="r3"><use href="#r2"/><use href="#r2" transform="rotate(90.0)"/></g>
+    <g id="r4"><use href="#r3"/><use href="#r3" transform="rotate(180.0)"/></g>
+  </defs>
+  <path fill="#dae4ff" d="M0 0H400V400H0Z"/>
+  <g fill="none" stroke="#102fc4" transform="translate(200 200)">
+    <circle r="173" stroke-dasharray="1 6" opacity=".75"/>
+    <use href="#r4" stroke-width="1.2"/>
+    <path d="M-181 0h16m330 0h16M0-181v16m0 330v16"/>
+    <circle cx="173" r="5" fill="#102fc4" transform="rotate(45)"/>
+  </g>
+</svg>

@@ -91,3 +91,24 @@ test("a certificate requires a reviewed exact match and is withdrawn on recall",
   assert.match(documentSlot(material, state, hash), /recalled/);
   assert.doesNotMatch(documentSlot(material, state, hash), /data-coa-hash/);
 });
+
+test("each index illustration follows the same material through shop, index and detail", () => {
+  const shop = read("shop.html");
+  const prints = [...shop.matchAll(/src="\/media\/index-([^"]+)\.svg"/g)];
+  assert.deepEqual(prints.map(match => match[1]), materials.map(m => m.id));
+  for (const [i, { id }] of materials.entries()) {
+    const row = html.split(`<article id="${id}"`)[1].split("</article>")[0];
+    const path = "media/index-" + id + ".svg";
+    for (const surface of [row, read("materials/" + id + ".html")]) {
+      assert.ok(surface.includes(`src="/${path}"`));
+      assert.ok(surface.includes(`0${i + 1} · Index illustration`));
+    }
+    const art = read(path);
+    assert.doesNotMatch(art, /<script|<text|<image|href="(?!#)/i);
+    scan(art);
+  }
+  for (const pack of ["R1", "R2"]) {
+    assert.ok(shop.includes('href="/shop/powder?pack=' + pack + '"'));
+  }
+  assert.ok(shop.includes('href="/shop/powder#inquiry"'));
+});
