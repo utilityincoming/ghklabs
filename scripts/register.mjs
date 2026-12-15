@@ -55,13 +55,18 @@ export function project(lots) {
 }
 
 // Missing documentation may appear in the public history, never in the bag.
+export function missingFacts(sku, r) {
+  const fields = sku === "P1"
+    ? { netContents: r.label?.size, percent: r.label?.percent, inci: r.label?.inci }
+    : { suppliedForm: r.suppliedForm, purity: r.purity, purityMethod: r.purityMethod };
+  return Object.entries({ identityMethod: r.identityMethod, ...fields })
+    .filter(([, value]) => !value).map(([key]) => key);
+}
+
 export function bindings(current) {
   const result = {};
   for (const [sku, r] of Object.entries(current)) {
-    if (!r.identityMethod) continue;
-    if (sku === "P1") {
-      if (!r.label?.size || !r.label.percent || !r.label.inci) continue;
-    } else if (!r.suppliedForm || !r.purity || !r.purityMethod) continue;
+    if (missingFacts(sku, r).length) continue;
     result[sku] = { hash: r.documentSha256, size: r.label?.size ?? r.packs[sku] };
   }
   return result;

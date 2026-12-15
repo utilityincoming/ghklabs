@@ -4,6 +4,9 @@ import { createHash } from "node:crypto";
 import { prepare, run } from "../scripts/lot-event.mjs";
 import { project } from "../scripts/register.mjs";
 import { slots } from "../scripts/render-register.mjs";
+import { report } from "../scripts/activation.mjs";
+import { checkoutState } from "../scripts/checkout.mjs";
+import { spawnSync } from "node:child_process";
 
 // Synthetic records stay in memory. No test makes a network request.
 const bytes = Buffer.from("%PDF-1.4\nfixture\n%%EOF");
@@ -84,4 +87,33 @@ test("recall publication requires fresh review and preserves the public note", a
   assert.equal(posts.length, 1);
   assert.equal(posts[0].type, "lot.recalled");
   assert.deepEqual(posts[0].data.recall, recalled.lots[0].recall);
+});
+
+
+test("activation separates published evidence, pack eligibility and recall review", () => {
+  const state = { ...checkoutState(), lots: {} };
+  const [serum, small, bulk] = report(register, state);
+  assert.equal(serum.status, "awaiting release");
+  assert.equal(bulk.status, "awaiting release");
+  assert.equal(small.reviewSHA256, review.reviewSHA256);
+  assert.equal(small.record, "/quality#powder-test-0001");
+  assert.deepEqual(small.missing, ["identityMethod", "suppliedForm", "purity", "purityMethod"]);
+  assert.equal(small.notification, "hold");
+  const recall = report(recalled, state)[1];
+  assert.equal(recall.notification, "recall review required");
+  assert.notEqual(recall.reviewSHA256, small.reviewSHA256);
+});
+
+
+test("activation CLI rejects writes and emits an offline report without a snapshot", () => {
+  const runCLI = (...args) => spawnSync(process.execPath, ["scripts/activation.mjs", ...args], { encoding: "utf8" });
+  const rejected = runCLI("--write");
+  assert.match(rejected.stderr, /Usage:/);
+  assert.notEqual(rejected.status, 0);
+  const result = runCLI();
+  assert.equal(result.status, 0, result.stderr);
+  const data = JSON.parse(result.stdout);
+  assert.equal(data.offline, true);
+  assert.equal(data.rows.length, 3);
+  assert.ok(data.rows.every(row => row.issues.includes("no Shopify snapshot")));
 });
