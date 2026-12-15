@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { runInNewContext } from "node:vm";
 import { readFileSync } from "node:fs";
 import { scan } from "../scripts/register.mjs";
 
@@ -34,4 +35,16 @@ test("the identity index stays separate from pack signup and checkout", () => {
   for (const file of ["index.html", "shop.html", "shop/powder.html"]) {
     assert.match(read(file), /href="\/materials"/);
   }
+});
+
+test("formulator footers stay identity-only with or without layout scripts", () => {
+  const layout = runInNewContext(read("layout.js") + "\nlayout");
+  for (const route of ["/materials", "/shop/powder"]) {
+    const footer = layout(route).footer;
+    assert.match(footer, /Copper peptides for cosmetic formulators/);
+    assert.doesNotMatch(footer, /look and feel of skin/);
+    assert.ok(read(route.slice(1) + ".html").includes(footer));
+    scan(footer);
+  }
+  assert.match(layout("/shop/serum").footer, /look and feel of skin/);
 });
