@@ -1,3 +1,4 @@
+import { materialPages } from "./render-materials.mjs";
 import { existsSync, lstatSync, readFileSync, writeFileSync } from "node:fs";
 import { ok } from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -18,7 +19,7 @@ for (const { coa } of lots) {
 const state = project(lots);
 
 for (const file of ["store.js", "notify.js", "cart.html", "materials.html", "thank-you.html"]) scan(read("site/" + file));
-const output = new Map();
+const output = materialPages(read("site/materials.html"), state);
 for (const [page, blocks] of Object.entries(slots(state))) {
   const path = "site/" + page + ".html";
   let html = read(path);
