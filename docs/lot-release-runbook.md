@@ -12,6 +12,35 @@ The rule underneath every step: **the manufacturer's certificate is the only sou
 - [ ] For the powder: the net weight printed on each pack label (1 g, 5 g).
 - [ ] A second person to compare figures against the PDF (step 6).
 
+## Optional private preflight for a new release
+
+Use this shortcut in preview for a new, fully documented serum or GHK-Cu powder lot. Keep the original PDF, draft and patch in a private directory outside the checkout. The patch contains the entire certificate. Do not upload it to a ticket or commit the draft. For corrections, recalls, historical records or incomplete evidence, use the register procedure below. Never fill a missing fact just to pass preflight.
+
+1. Choose one blank template. Use a new filename so you do not overwrite a previous draft.
+
+   ```sh
+   node scripts/lot-intake.mjs --template powder > "$HOME/powder-draft.json"
+   node scripts/lot-intake.mjs --template serum > "$HOME/serum-draft.json"
+   ```
+
+2. Copy the document fields described in step 3 below. For powder, add only the documented keys to `packs`. R1 covers the 1 g label and R2 covers the 5 g label. Leave out any uncovered pack. The shortcut recognizes the catalog names GHK-Cu Acetate and GHK-Cu Hydrochloride verbatim. If the certificate uses different wording, preserve it and review the mapping manually. Other materials need independent SKU approval.
+3. Run the check from the repository root. The first command also works without the PDF to list missing fields. The tool checks the PDF header and end marker, computes SHA-256, derives the public filename and UTC recording date, checks the register and regenerates a temporary copy of the storefront. It cannot authenticate the issuer, read the figures or establish publication rights.
+
+   ```sh
+   node scripts/lot-intake.mjs --check "$HOME/powder-draft.json" "$HOME/original.pdf"
+   node scripts/lot-check.mjs --hash "$HOME/original.pdf"
+   ```
+
+4. Compare both digests with the privately retained original. Have a second person check the exact figures, label, lot identity, pack coverage and permission to publish the complete file. Set `REVIEWED_SHA256` to that reviewed digest. Only the PDF is pinned by this hash. Review the generated text diff separately.
+
+   ```sh
+   node scripts/lot-intake.mjs --patch "$HOME/powder-draft.json" "$HOME/original.pdf" "$REVIEWED_SHA256" > "$HOME/release.patch"
+   git apply --stat "$HOME/release.patch"
+   git apply --check "$HOME/release.patch"
+   ```
+
+5. Inspect the private patch before any application. After approval, apply it on a release branch using `git apply "$HOME/release.patch"` and continue at step 4 below. Review the new PDF as well as the tracked changes. Material-specific document links require the independent mapping review in the release operations guide. No command above enables payment, publishes a release or contacts the notify list.
+
 ## 1. Keep the file as received
 
 - [ ] Do not open and re-save, print to PDF, compress, rename inside a viewer, or annotate the certificate. Any change creates a different file and a different hash.

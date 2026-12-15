@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, rmSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { currentLot, ledgerOrder, purityLine, sha256Hex, skuProduct, validateRegister } from "../site/lots.js";
+import { execFileSync } from "node:child_process";
+import { candidate, preview, template } from "../scripts/lot-intake.mjs";
 import { appendOnly, checkRegister } from "../scripts/lot-check.mjs";
 
 // Synthetic fixture. These are not product data and are never served.
@@ -25,9 +27,10 @@ function lot(overrides = {}) {
 const register = lots => ({ schema: 1, lots });
 const errorsOf = lots => validateRegister(register(lots), { today }).errors;
 
-test("the checked-in register is valid and empty", () => {
+test("the checked-in register validates before and after the first release", () => {
   const shipped = JSON.parse(readFileSync(new URL("../site/lots.json", import.meta.url)));
-  assert.deepEqual(validateRegister(shipped, { today }), { lots: [], errors: [] });
+  assert.deepEqual(validateRegister(shipped).errors, []);
+  assert.deepEqual(validateRegister(register([])), { lots: [], errors: [] });
 });
 
 test("a complete fixture lot validates", () => {
@@ -123,4 +126,59 @@ test("checker verifies hashes on disk and finds unrecorded files", () => {
   writeFileSync(join(root, "site", "coa", "stray.pdf"), "");
   writeFileSync(join(root, "site", "coa", "powder-TEST-0001.pdf"), Buffer.concat([PDF, Buffer.from(" ")]));
   assert.match(checkRegister({ root, today }).errors.join(), /hashes to/);
+});
+
+// Deliberately synthetic bytes exercise file handling, never document authenticity.
+const intakeBytes = Buffer.concat([PDF, Buffer.from("\0\n%%EOF\n")]);
+function intakeDraft() {
+  const { status, source, coa, ...draft } = lot();
+  return { ...draft, releasedOn: "1970-01-01", figures: { ...draft.figures, suppliedForm: "GHK-Cu Acetate" }, packs: { R1: "1 g" } };
+}
+
+test("intake lists missing evidence and rejects broken files and conflicting product mappings", () => {
+  for (const product of ["serum", "powder"]) {
+    assert.throws(() => candidate(template(product), null, register([])), /lotCode.*identity.method.*manufacturer PDF/);
+  }
+  const draft = intakeDraft();
+  const check = (data, bytes = intakeBytes) => candidate(data, bytes, register([]));
+  assert.throws(() => check(draft, PDF), /end marker/);
+  assert.throws(() => check({ ...draft, lotCode: "../invalid" }), /lotCode/);
+  assert.throws(() => check({ ...draft, coa: {} }), /register-managed/);
+  assert.throws(() => check({ ...draft, packs: { R1: "5 g" } }), /weights/);
+  assert.throws(() => check({ ...draft, figures: { ...draft.figures, suppliedForm: "AHK-Cu" } }), /supplied form/);
+  for (const change of [{ storage: "clinical proof" }, { appearance: "proven" },
+    { identity: { ...draft.figures.identity, result: "repair" } }]) {
+    assert.throws(() => check({ ...draft, figures: { ...draft.figures, ...change } }), /language/);
+  }
+  const { next } = check(draft);
+  assert.throws(() => candidate(draft, intakeBytes, next), /already recorded/);
+});
+
+test("private intake patch applies in isolation and preserves the original bytes", t => {
+  const root = mkdtempSync(join(tmpdir(), "ghk-intake-test-"));
+  t.after(() => rmSync(root, { force: true, recursive: true }));
+  cpSync("site", join(root, "site"), { recursive: true });
+  // Start with an empty fixture even after a real release.
+  rmSync(join(root, "site/coa"), { recursive: true, force: true });
+  writeFileSync(join(root, "site/lots.json"), JSON.stringify(register([])));
+  const env = { ...process.env };
+  delete env.LOT_BASE;
+  const generate = (...args) => execFileSync(process.execPath, [join(process.cwd(), "scripts/lots.mjs"), ...args], { cwd: root, env });
+  generate("--write");
+  const draft = intakeDraft();
+  const hash = createHash("sha256").update(intakeBytes).digest("hex");
+  assert.throws(() => preview(root, draft, intakeBytes, SHA), /hash mismatch/);
+  const { patch, skus } = preview(root, draft, intakeBytes, hash);
+  assert.deepEqual(skus, ["R1"]);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, "site/lots.json"))), register([]));
+  assert.doesNotMatch(patch.toString(), /diff --git .*site\/(config.js|pricebook.json|store.js)/);
+  execFileSync("git", ["apply", "-p1", "-"], { cwd: root, input: patch });
+  generate();
+  const output = JSON.parse(readFileSync(join(root, "site/lots.json"))).lots[0];
+  assert.equal(output.coa.sha256, hash);
+  assert.deepEqual(readFileSync(join(root, "site", output.coa.path)), intakeBytes);
+  assert.ok(readFileSync(join(root, "site/quality.html"), "utf8").includes(hash));
+  const config = join(root, "site/config.js");
+  writeFileSync(config, readFileSync(config, "utf8").replace('mode: "preview"', 'mode: "live"'));
+  assert.throws(() => preview(root, draft, intakeBytes), /requires preview mode/);
 });
