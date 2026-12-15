@@ -1,7 +1,7 @@
 import { verifyButton } from "./lots.js";
 import { bindNotify, track } from "/site/notify.js";
 import { evaluatePrice, validateBook } from "./pricing.js";
-import { eligible, quantities } from "/site/bag.js";
+import { eligible, quantities, reviewedCents, savedLine } from "/site/bag.js";
 import { currentLots } from "/site/current-lots.js";
 
 for (const link of document.querySelectorAll("[data-coa-hash]")) {
@@ -53,15 +53,16 @@ async function start() {
 
   function readBag() {
     const saved = JSON.parse(localStorage.getItem(key) || "{}");
-    return quantities(saved, live, currentLots, products);
+    const bag = quantities(saved, live, currentLots, products);
+    return { bag, changed: Object.keys(saved || {}).length !== Object.keys(bag).length };
   }
   function changeBag(id, change) {
     const update = () => {
-      const bag = readBag();
+      const { bag } = readBag();
       const qty = change(bag[id] || 0);
       if (qty > 0) bag[id] = qty;
       else delete bag[id];
-      const lines = Object.entries(bag).map(([sku, qty]) => [sku, { qty, hash: currentLots[sku].hash }]);
+      const lines = Object.entries(bag).map(([sku, qty]) => [sku, savedLine(qty, currentLots[sku], products.get(sku))]);
       localStorage.setItem(key, JSON.stringify(Object.fromEntries(lines)));
     };
     return navigator.locks ? navigator.locks.request(key, update) : update();
@@ -69,7 +70,8 @@ async function start() {
   function price(node) {
     const item = products.get(node.dataset.price);
     const amount = node.querySelector('[aria-live="polite"]');
-    amount.textContent = item.status === "confirmed" || debug ? money(item.targetPrice) : "Price pending";
+    const reviewed = reviewedCents(item) !== null;
+    amount.textContent = reviewed || debug ? money(item.targetPrice) : "Price pending";
     for (const sibling of [...node.children]) {
       if (sibling !== amount) sibling.remove();
     }
@@ -79,9 +81,9 @@ async function start() {
       span.textContent = text;
       node.append(span);
     }
-    if (item.status !== "confirmed" && !debug) return;
+    if (!reviewed && !debug) return;
     if (item.grams > 1) detail(money(item.targetPrice / item.grams, 2) + "/g", "unit-price");
-    if (item.status === "suggested") detail("Planning only", "price-chip");
+    if (!reviewed) detail("Planning only", "price-chip");
     if (debug) detail("Planning GM " + (evaluatePrice(book, item).margin * 100).toFixed(2) + "%", "debug-margin");
   }
   // The visitor can change packs while the price book is loading.
@@ -124,8 +126,8 @@ async function start() {
         await changeBag(form.elements.sku.value, qty => qty + 1);
         location.assign("/cart");
       } catch {
-        form.querySelector('[role="status"]').textContent = "Your bag could not be saved. Please try again.";
         sync();
+        form.querySelector('[role="status"]').textContent = "Your bag could not be saved. Please try again.";
       }
     });
   }
@@ -135,26 +137,34 @@ async function start() {
   badge.className = "bag-count";
   document.querySelector(".bag").append(badge);
   function renderCart() {
-    const count = live ? Object.values(readBag()).reduce((sum, qty) => sum + qty, 0) : 0;
+    const { bag, changed } = live ? readBag() : { bag: {} };
+    const count = Object.values(bag).reduce((sum, qty) => sum + qty, 0);
     badge.textContent = String(count);
     badge.parentElement.setAttribute("aria-label", `Bag, ${count} items`);
     if (!cart || !live) return;
-    const lines = Object.entries(readBag());
+    const lines = Object.entries(bag);
+    cart.replaceChildren();
+    if (changed) {
+      const notice = document.createElement("p");
+      notice.className = "notice";
+      notice.textContent = "Some saved items have changed or are unavailable. Review the shop before adding them again.";
+      cart.append(notice);
+    }
     if (!lines.length) {
-      cart.innerHTML = '<p>Your bag is empty.</p><a class="button" href="/shop">Explore the shop</a>';
+      cart.insertAdjacentHTML("beforeend", '<p>Your bag is empty.</p><a class="button" href="/shop">Explore the shop</a>');
       return;
     }
     const raw = lines.some(([id]) => products.get(id).grams);
     const cosmetic = lines.some(([id]) => !products.get(id).grams);
-    let total = 0;
-    cart.innerHTML = "";
+    let totalCents = 0;
     for (const [id, qty] of lines) {
       const item = products.get(id);
-      total += item.targetPrice * qty;
+      const lineCents = reviewedCents(item) * qty;
+      totalCents += lineCents;
       const row = document.createElement("div");
       row.className = "actions";
       const label = document.createElement("p");
-      label.textContent = `${item.name} · ${currentLots[id].size} × ${qty} · ${money(item.targetPrice * qty)}`;
+      label.textContent = `${item.name} · ${currentLots[id].size} × ${qty} · ${money(lineCents / 100)}`;
       const remove = document.createElement("button");
       remove.textContent = "Remove";
       remove.setAttribute("aria-label", "Remove " + item.name + ", " + item.size);
@@ -163,7 +173,7 @@ async function start() {
       cart.append(row);
     }
     const summary = document.createElement("div");
-    summary.innerHTML = `<h2>Subtotal · ${money(total)}</h2>
+    summary.innerHTML = `<h2>Subtotal · ${money(totalCents / 100)}</h2>
       ${cosmetic ? '<label><input type="checkbox" name="cosmetic"><span>I have read the <a href="/legal/cosmetic-disclaimer">cosmetic disclaimer</a>.</span></label>' : ''}
       ${raw ? '<label><input type="checkbox" name="raw"><span>I am buying GHK-Cu as a cosmetic ingredient to formulate. It is not a finished product to swallow, inject, or apply as sold. <a href="/legal/raw-material-notice">Raw material notice</a></span></label>' : ''}
       <button disabled>Checkout</button><p>Checkout is not connected yet.</p>`;
@@ -181,7 +191,7 @@ async function start() {
   if (path.startsWith("/shop/")) {
     const serum = path.endsWith("/serum");
     const variants = book.products.filter(item => serum === !item.grams);
-    const confirmed = variants.filter(item => item.status === "confirmed");
+    const confirmed = variants.filter(item => reviewedCents(item) !== null);
 
     const data = document.createElement("script");
     data.type = "application/ld+json";

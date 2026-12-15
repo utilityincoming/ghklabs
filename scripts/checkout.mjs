@@ -3,6 +3,7 @@ import { ok, deepStrictEqual } from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { reviewedCents } from "../site/bag.js";
 import { currentLots } from "../site/current-lots.js";
 import { validateBook } from "../site/pricing.js";
 import { checkRegister } from "./lot-check.mjs";
@@ -30,9 +31,8 @@ export function blockers(sku, state, qty = 1, now = Date.now()) {
   const variant = variants[sku];
   const reasons = [];
   if (!lot || !/^[a-f0-9]{64}$/.test(lot.hash)) reasons.push("no eligible lot");
-  if (item?.status !== "confirmed" || !/^\d{4}-\d{2}-\d{2}$/.test(item.checkedOn) ||
-      !Number.isFinite(Date.parse(item.checkedOn)) || Date.parse(item.checkedOn) > now ||
-      new Date(item.checkedOn).toISOString().slice(0, 10) !== item.checkedOn) reasons.push("price unconfirmed");
+  const cents = reviewedCents(item, now);
+  if (cents === null) reasons.push("price unconfirmed");
   if (!variant) return [...reasons, "no Shopify snapshot"];
   if (variant.sku !== sku || !/^gid:\/\/shopify\/ProductVariant\/[1-9]\d*$/.test(variant.id) ||
       Object.values(variants).filter(v => v?.id === variant.id).length !== 1)
@@ -41,7 +41,7 @@ export function blockers(sku, state, qty = 1, now = Date.now()) {
     reasons.push("lot or size changed");
   if (variant.processorApproved !== true) reasons.push("processor approval missing");
   if (variant.currency !== "USD" || !Number.isSafeInteger(variant.priceCents) ||
-      variant.priceCents <= 0 || variant.priceCents / 100 !== item?.targetPrice)
+      variant.priceCents <= 0 || variant.priceCents !== cents)
     reasons.push("retail mismatch");
   if (variant.availableForSale !== true || !Number.isSafeInteger(variant.available) ||
       variant.available < qty) reasons.push("insufficient stock");
@@ -54,13 +54,15 @@ export function rehearse(request, state, now = Date.now()) {
   ok(request.country === "US", "US only");
   ok(Array.isArray(request.lines) && request.lines.length && request.lines.length <= skus.length, "Invalid bag");
   const seen = new Set();
-  const lines = request.lines.map(({ sku, qty, hash }) => {
+  const lines = request.lines.map(({ sku, qty, hash, size, unitPriceCents }) => {
     ok(!seen.has(sku), "Duplicate SKU");
     seen.add(sku);
     ok(Number.isSafeInteger(qty) && qty > 0 && qty <= 2147483647, "Invalid quantity");
     const reasons = blockers(sku, state, qty, now);
     ok(!reasons.length, sku + ": " + reasons.join(", "));
     ok(hash === state.lots[sku].hash, "Bag certificate changed");
+    ok(size === state.lots[sku].size, "Bag size changed");
+    ok(unitPriceCents === state.variants[sku].priceCents, "Bag price changed");
     return { merchandiseId: state.variants[sku].id, quantity: qty };
   });
   const attributes = [];
@@ -93,7 +95,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(sku, issues.length ? issues.join(", ") : "eligible for rehearsal");
   }
   console.log("Policy versions", state.notices);
-  if (snapshot.request) {
+  if (Object.hasOwn(snapshot, "request")) {
     const input = rehearse(snapshot.request, state);
     console.log("Cart input validated for", input.lines.length, "lines. No cart created.");
   }

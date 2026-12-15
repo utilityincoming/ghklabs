@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { savedLine } from "../site/bag.js";
 import { blockers, notices, rehearse } from "../scripts/checkout.mjs";
 
 function fixture() {
@@ -15,7 +16,7 @@ function fixture() {
     state.variants[sku] = { sku, id: "gid://shopify/ProductVariant/" + (i + 1),
       size, documentSha256: hash, processorApproved: true, priceCents: item.targetPrice * 100,
       currency: "USD", availableForSale: true, available: 2, asOfMs: 1, expiresMs: 3 };
-    request.lines.push({ sku, qty: 1, hash, price: 0, merchandiseId: "ignored" });
+    request.lines.push({ sku, ...savedLine(1, state.lots[sku], state.products.get(sku)), price: 0, merchandiseId: "ignored" });
   });
   return { state, request };
 }
@@ -74,4 +75,30 @@ test("preview cannot silently choose a signup SKU or submit a checkout", () => {
   assert.deepEqual([...cart.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]), ["P1", "R1", "R2"]);
   assert.match(readFileSync("site/config.js", "utf8"), /mode: "preview"/);
   assert.match(readFileSync("site/store.js", "utf8"), /<button disabled>Checkout<\/button>/);
+});
+
+test("synchronized catalog and Shopify changes still require a fresh bag", () => {
+  const { state, request } = fixture();
+  const variant = state.variants.R1;
+  variant.priceCents += 1;
+  state.products.get("R1").targetPrice = variant.priceCents / 100;
+  assert.deepEqual(blockers("R1", state, 1, 2), []);
+  assert.throws(() => rehearse(request, state, 2), /Bag price changed/);
+  request.lines.find(line => line.sku === "R1").unitPriceCents = variant.priceCents;
+  variant.size = state.lots.R1.size = "changed";
+  assert.throws(() => rehearse(request, state, 2), /Bag size changed/);
+});
+
+test("a legacy line without the reviewed unit price cannot be replayed", () => {
+  const { state, request } = fixture();
+  delete request.lines[0].unitPriceCents;
+  assert.throws(() => rehearse(request, state, 2), /Bag price changed/);
+});
+
+test("sub-cent prices and invalid review dates cannot enter the bag", () => {
+  const { state } = fixture();
+  const item = state.products.get("P1");
+  for (const patch of [{ targetPrice: 48.001 }, { checkedOn: "2026-02-30" }, { checkedOn: "9999-01-01" }]) {
+    assert.throws(() => savedLine(1, state.lots.P1, { ...item, ...patch }), /Invalid bag line/);
+  }
 });
