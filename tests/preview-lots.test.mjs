@@ -103,3 +103,13 @@ test("different supplied forms cannot be sold as pack sizes of the same powder",
   assert.throws(() => replay([powder, other]), /same supplied form/);
   assert.deepEqual(Object.keys(replay([powder, other, recall]).current), ["R1"]);
 });
+
+test("public records retain focusable links and explicit recall advice with a custom note", () => {
+  const state = replay([{ ...powder, recall: { note: "Check <label> & box." } }, recall, next]);
+  const { ledger } = slots(state).quality;
+  assert.match(ledger, /id="powder-\{lot\}" tabindex="-1" data-code="\{lot\}" data-status="Recalled"/);
+  assert.ok(ledger.indexOf('data-status="Recalled"') < ledger.indexOf('data-status="Released"'));
+  assert.match(ledger, /Do not use this lot\.<\/strong> Check &lt;label&gt; &amp; box\./);
+  assert.ok(ledger.includes('href="/quality#powder-{lot}"'));
+  assert.ok(ledger.includes('href="/support#lots"'));
+});
