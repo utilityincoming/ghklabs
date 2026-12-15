@@ -12,8 +12,9 @@ import (
 // Tokens authorizes Bearer GHK_API_TOKEN. Drain also accepts each extra token,
 // which is how Vercel Cron's CRON_SECRET is allowed in.
 type Handler struct {
-	Service *Service
-	Tokens  []string
+	Service         *Service
+	Tokens          []string
+	ledgerTransport http.RoundTripper
 }
 
 func (h Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -89,6 +90,22 @@ func (h Handler) publish(w http.ResponseWriter, r *http.Request) {
 	if err := decodeJSON(r, &ev); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
+	}
+	if strings.HasPrefix(ev.Type, "lot.") {
+		if err := validateLotEvent(ev, h.Service.clock.Now()); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		verified, err := h.publicEvent(r.Context(), ev)
+		if errors.Is(err, errLedgerMismatch) {
+			http.Error(w, errLedgerMismatch.Error(), http.StatusConflict)
+			return
+		}
+		if err != nil {
+			http.Error(w, errLedgerUnavailable.Error(), http.StatusServiceUnavailable)
+			return
+		}
+		ev = verified
 	}
 	ids, err := h.Service.Publish(r.Context(), ev)
 	if errors.Is(err, errPublicationConflict) {

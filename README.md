@@ -7,12 +7,14 @@ The long-running server is `cmd/ghklabs`. It stores endpoints and deliveries in 
 ```sh
 GHK_API_TOKEN=dev go run ./cmd/ghklabs
 curl -s -H "Authorization: Bearer dev" -H "Content-Type: application/json" \
-  -d '{"id":"lab","url":"https://example.com/hooks","secret":"sek","types":["lot.released"]}' \
+  -d '{"id":"lab","url":"http://127.0.0.1:9090/hooks","secret":"sek","types":["example.ping"]}' \
   http://localhost:8080/v1/endpoints
 curl -s -H "Authorization: Bearer dev" -H "Content-Type: application/json" \
-  -d '{"id":"lot.released:powder:TEST-0001","type":"lot.released","data":{"lotCode":"TEST-0001","product":"powder","status":"released","releasedOn":"2026-12-01","coa":{"url":"https://ghklabs.com/coa/powder-TEST-0001.pdf","sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}' \
+  -d '{"id":"local-check","type":"example.ping","data":{}}' \
   http://localhost:8080/v1/events
 ```
+
+For real lot events use the [review and publication workflow](docs/lot-release-runbook.md#8-review-and-publish-one-event). The HTTP API verifies lot announcements against the public register even on a local server.
 
 `/v1` routes require that bearer token. Drain also accepts `CRON_SECRET`. `POST /v1/events` attempts the new deliveries before it responds. Anything still pending is retried by the local one-second drain, or on Vercel by the daily `GET /api` cron. Set `DATABASE_URL` (Postgres) and both secrets on Vercel. A SQLite file does not persist across Vercel invocations.
 
@@ -21,7 +23,7 @@ curl -s -H "Authorization: Bearer dev" -H "Content-Type: application/json" \
 ```go
 d := webhook.NewDispatcher(webhook.Options{})
 _ = d.Register(webhook.Endpoint{
-    ID: "billing", URL: "https://example.com/hooks", Secret: os.Getenv("HOOK_SECRET"),
+    ID: "billing", URL: "http://127.0.0.1:9090/hooks", Secret: os.Getenv("HOOK_SECRET"),
     Types: []string{"invoice.paid"},
 })
 ids, _ := d.Publish(webhook.Event{ID: "evt_1", Type: "invoice.paid", Data: json.RawMessage(`{"id":"in_1"}`)})
