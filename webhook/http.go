@@ -2,6 +2,7 @@ package webhook
 
 import (
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"strings"
@@ -90,6 +91,10 @@ func (h Handler) publish(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ids, err := h.Service.Publish(r.Context(), ev)
+	if errors.Is(err, errPublicationConflict) {
+		http.Error(w, err.Error(), http.StatusConflict)
+		return
+	}
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
@@ -141,10 +146,14 @@ func (h Handler) get(w http.ResponseWriter, r *http.Request) {
 }
 
 func decodeJSON(r *http.Request, dest any) error {
-	dec := json.NewDecoder(io.LimitReader(r.Body, 1<<20))
+	body := &io.LimitedReader{R: r.Body, N: (1 << 20) + 1}
+	dec := json.NewDecoder(body)
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(dest); err != nil {
 		return err
+	}
+	if dec.Decode(new(any)) != io.EOF || body.N == 0 {
+		return errors.New("webhook: expected one JSON object within 1 MiB")
 	}
 	return nil
 }

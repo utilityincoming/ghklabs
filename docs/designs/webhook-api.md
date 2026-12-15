@@ -23,3 +23,15 @@ Status: accepted
 ## Out of scope
 
 Inbound webhook verification for payments, a subscriber UI, and automatic endpoint registration from the catalog.
+
+## Lot delivery and recall operations
+
+The SQL service stores one publication row per product and case-normalized lot code. It commits publication state and all matching deliveries together. An identical repeat of the current lot event returns the original delivery IDs, including an empty audience. Replaying a publish can attempt a due retry. It cannot reset backoff, revive failed deliveries or enroll new subscribers. Conflicting data for the same event and any release after recall return HTTP 409. Check the public register before resolving a conflict. Other event types and the in-memory Dispatcher have no durable publication deduplication.
+
+1. Before rollout, stop old workers and reconcile pre-upgrade deliveries. The additive table does not backfill earlier events. Confirm that every endpoint uses its final URL and a nonblank secret. Subscribers needing recalls must include both event types or subscribe to all events.
+2. Publish only after verifying the public record and original manufacturer PDF. Save the response IDs. A 202 acknowledges publication. Inspect each delivery for a 2xx response. Redirects do not count as delivery. Check failed endpoints separately. Do not rely on daily cron for urgent recalls.
+3. For a recall, stop sales and partner fulfillment immediately and follow the recall runbook. Publishing the recall supersedes pending release deliveries, including release-only subscriptions. It works even when no release was queued. Previously completed deliveries remain in history. Reconcile a request already in flight directly with the subscriber.
+4. Consumers verify the signature over the unmodified request body with a positive timestamp tolerance, deduplicate the signed event ID and treat a recall as terminal. Recheck the public ledger before acting. A timeout can occur after receipt, so delivery can repeat. An event never authorizes checkout or a mailing.
+5. Each SQL attempt takes a fresh lease. Saving the result requires the same pending lease. A late worker cannot overwrite another claim or a superseded delivery. The SQLStore SaveDelivery method now requires the lease deadline as its third argument.
+
+Run `go test -race ./...` and `go vet ./...` locally. The tests use SQLite and local HTTP servers. Before production rollout, rehearse concurrent publication, retry, supersession and rollback against an isolated Postgres database.

@@ -6,9 +6,12 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 )
+
+var errLeaseLost = errors.New("webhook: delivery claim superseded")
 
 const claimLease = 30 * time.Second
 
@@ -53,8 +56,8 @@ func NewService(store *SQLStore, opts Options) *Service {
 
 // Register stores an endpoint.
 func (s *Service) Register(ctx context.Context, ep Endpoint) error {
-	if ep.ID == "" || ep.URL == "" {
-		return errors.New("webhook: endpoint id and url are required")
+	if ep.ID == "" || ep.URL == "" || strings.TrimSpace(ep.Secret) == "" {
+		return errors.New("webhook: endpoint id, url and signing secret are required")
 	}
 	return s.store.UpsertEndpoint(ctx, ep)
 }
@@ -78,6 +81,9 @@ func (s *Service) Publish(ctx context.Context, ev Event) ([]string, error) {
 		return nil, err
 	}
 	now := s.clock.Now()
+	if ev.Type == EventLotReleased || ev.Type == EventLotRecalled {
+		return s.store.publishLot(ctx, ev, eps, now)
+	}
 	var ids []string
 	for _, ep := range eps {
 		if !wants(ep, ev.Type) {
@@ -121,17 +127,21 @@ type DrainResult struct {
 
 // DeliverIDs attempts the given deliveries when they are due. This is the first try after publish.
 func (s *Service) DeliverIDs(ctx context.Context, ids []string) (DrainResult, error) {
-	now := s.clock.Now()
 	var result DrainResult
 	for _, id := range ids {
-		ok, err := s.store.Claim(ctx, id, now, now.Add(claimLease))
+		now := s.clock.Now()
+		lease := now.Add(claimLease)
+		ok, err := s.store.Claim(ctx, id, now, lease)
 		if err != nil {
 			return result, err
 		}
 		if !ok {
 			continue
 		}
-		status, err := s.deliverClaimed(ctx, id)
+		status, err := s.deliverClaimed(ctx, id, lease)
+		if errors.Is(err, errLeaseLost) {
+			continue
+		}
 		if err != nil && status == "" {
 			return result, err
 		}
@@ -158,39 +168,19 @@ func (s *Service) Drain(ctx context.Context, limit int) (DrainResult, error) {
 	if err != nil {
 		return DrainResult{}, err
 	}
-	var result DrainResult
-	for _, id := range ids {
-		ok, err := s.store.Claim(ctx, id, now, now.Add(claimLease))
-		if err != nil {
-			return result, err
-		}
-		if !ok {
-			continue
-		}
-		status, err := s.deliverClaimed(ctx, id)
-		if err != nil && status == "" {
-			return result, err
-		}
-		result.Attempted++
-		switch status {
-		case StatusDelivered:
-			result.Delivered++
-		case StatusFailed:
-			result.Failed++
-		default:
-			result.Pending++
-		}
-	}
-	return result, nil
+	return s.DeliverIDs(ctx, ids)
 }
 
-func (s *Service) deliverClaimed(ctx context.Context, id string) (Status, error) {
+func (s *Service) deliverClaimed(ctx context.Context, id string, lease time.Time) (Status, error) {
 	dlv, ok, err := s.store.GetDelivery(ctx, id)
 	if err != nil || !ok {
 		if !ok {
 			return "", fmt.Errorf("webhook: claimed delivery %s missing", id)
 		}
 		return "", err
+	}
+	if dlv.Status != StatusPending || dlv.NextAt.UnixMilli() != lease.UnixMilli() {
+		return "", errLeaseLost
 	}
 	ep, found, err := s.store.Endpoint(ctx, dlv.EndpointID)
 	if err != nil {
@@ -206,7 +196,13 @@ func (s *Service) deliverClaimed(ctx context.Context, id string) (Status, error)
 	if !found {
 		postErr = errors.New("endpoint removed")
 	} else {
-		statusCode, postErr = postEvent(ctx, s.client, s.clock, ep, dlv.Event, body)
+		remaining := lease.Sub(s.clock.Now())
+		if remaining <= 0 {
+			return "", errLeaseLost
+		}
+		attemptCtx, cancel := context.WithTimeout(ctx, remaining)
+		defer cancel()
+		statusCode, postErr = postEvent(attemptCtx, s.client, s.clock, ep, dlv.Event, body)
 	}
 	att := Attempt{Number: attemptN, At: s.clock.Now(), StatusCode: statusCode}
 	if postErr != nil {
@@ -222,7 +218,7 @@ func (s *Service) deliverClaimed(ctx context.Context, id string) (Status, error)
 		dlv.Status = StatusPending
 		dlv.NextAt = s.clock.Now().Add(s.backoff(attemptN))
 	}
-	if err := s.store.SaveDelivery(ctx, dlv); err != nil {
+	if err := s.store.SaveDelivery(ctx, dlv, lease); err != nil {
 		return "", err
 	}
 	return dlv.Status, nil

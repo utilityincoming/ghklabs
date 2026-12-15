@@ -114,6 +114,9 @@ func validateLotEvent(ev Event, now time.Time) error {
 		if data.Recall == nil || strings.TrimSpace(data.Recall.Note) == "" {
 			return fail("recall.on and recall.note are required")
 		}
+		if data.Recall.On < data.ReleasedOn {
+			return fail("recall.on predates release")
+		}
 		if err := checkDate("recall.on", data.Recall.On); err != nil {
 			return err
 		}

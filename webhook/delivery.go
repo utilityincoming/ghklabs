@@ -13,6 +13,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 )
@@ -64,9 +65,10 @@ type Delivery struct {
 type Status string
 
 const (
-	StatusPending   Status = "pending"
-	StatusDelivered Status = "delivered"
-	StatusFailed    Status = "failed"
+	StatusPending    Status = "pending"
+	StatusDelivered  Status = "delivered"
+	StatusFailed     Status = "failed"
+	StatusSuperseded Status = "superseded"
 )
 
 // Clock supplies time so tests can drive backoff without sleeping.
@@ -113,10 +115,10 @@ type Dispatcher struct {
 	client      *http.Client
 	clock       Clock
 
-	mu          sync.Mutex
-	endpoints   map[string]Endpoint
-	deliveries  map[string]*Delivery
-	nextID      int
+	mu         sync.Mutex
+	endpoints  map[string]Endpoint
+	deliveries map[string]*Delivery
+	nextID     int
 }
 
 // NewDispatcher returns a dispatcher ready to accept endpoints and events.
@@ -147,10 +149,10 @@ func NewDispatcher(opts Options) *Dispatcher {
 	}
 }
 
-// Register stores or replaces an endpoint. ID and URL are required.
+// Register stores or replaces an endpoint. ID, URL and signing secret are required.
 func (d *Dispatcher) Register(ep Endpoint) error {
-	if ep.ID == "" || ep.URL == "" {
-		return errors.New("webhook: endpoint id and url are required")
+	if ep.ID == "" || ep.URL == "" || strings.TrimSpace(ep.Secret) == "" {
+		return errors.New("webhook: endpoint id, url and signing secret are required")
 	}
 	d.mu.Lock()
 	defer d.mu.Unlock()
@@ -286,18 +288,31 @@ func (d *Dispatcher) DeliverOnce(ctx context.Context, id string) error {
 }
 
 func postEvent(ctx context.Context, client *http.Client, clock Clock, ep Endpoint, ev Event, body []byte) (int, error) {
+	if strings.TrimSpace(ep.Secret) == "" {
+		return 0, errors.New("webhook: signing secret missing")
+	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, ep.URL, bytes.NewReader(body))
 	if err != nil {
-		return 0, err
+		return 0, errors.New("webhook: invalid endpoint URL")
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set(HeaderEventID, ev.ID)
 	req.Header.Set(HeaderEventType, ev.Type)
 	req.Header.Set(HeaderSignature, Sign(ep.Secret, clock.Now(), body))
 
-	resp, err := client.Do(req)
+	// A redirect must not forward a signed event or turn a redirect into a successful receipt.
+	sender := *client
+	sender.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	resp, err := sender.Do(req)
 	if err != nil {
-		return 0, err
+		// Transport errors may contain endpoint credentials or signed query strings.
+		if errors.Is(err, context.DeadlineExceeded) {
+			return 0, context.DeadlineExceeded
+		}
+		if errors.Is(err, context.Canceled) {
+			return 0, context.Canceled
+		}
+		return 0, errors.New("webhook: transport failed")
 	}
 	defer resp.Body.Close()
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 1<<16))
@@ -323,15 +338,12 @@ func Verify(secret, header string, body []byte, now time.Time, tolerance time.Du
 	var ts int64
 	var sig string
 	_, err := fmt.Sscanf(header, "t=%d,v1=%s", &ts, &sig)
-	if err != nil || sig == "" {
+	if err != nil || len(sig) != sha256.Size*2 || header != fmt.Sprintf("t=%d,v1=%s", ts, sig) || strings.TrimSpace(secret) == "" || tolerance < 0 {
 		return errors.New("webhook: malformed signature")
 	}
 	if tolerance > 0 {
 		delta := now.Sub(time.Unix(ts, 0))
-		if delta < 0 {
-			delta = -delta
-		}
-		if delta > tolerance {
+		if delta < -tolerance || delta > tolerance {
 			return errors.New("webhook: signature timestamp outside tolerance")
 		}
 	}
