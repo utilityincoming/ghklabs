@@ -1,0 +1,80 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { productRows, pendingPolicies, snapshotVariants } from "../scripts/readiness/report.mjs";
+
+function fixture() {
+  const hash = "a".repeat(64);
+  const item = { status: "confirmed", checkedOn: "1970-01-01", targetPrice: 10 };
+  return {
+    products: new Map([["P1", item]]), lots: { P1: { hash, size: "fixture" } },
+    variants: { P1: { sku: "P1", id: "gid://shopify/ProductVariant/1", documentSha256: hash,
+      size: "fixture", priceCents: 1000, currency: "USD", availableForSale: true,
+      available: 1, asOfMs: 1, expiresMs: 3, processorApproved: true } }
+  };
+}
+
+test("SKU checks distinguish absent, expired and valid snapshots", () => {
+  const state = fixture();
+  const [serum, powder] = productRows(state, 2);
+  assert.deepEqual(serum.issues, []);
+  assert.equal(serum.stock, "Passed");
+  assert.equal(powder.stock, "Unknown");
+  assert.equal(powder.processor, "Unknown");
+  assert.equal(powder.lot, "Missing");
+  assert.equal(powder.retail, "Pending");
+  assert.equal(productRows(state, 3)[0].stock, "Blocked");
+  state.variants.P1.processorApproved = false;
+  state.variants.P1.priceCents++;
+  const [changed] = productRows(state, 2);
+  assert.equal(changed.mapping, "Blocked");
+  assert.equal(changed.processor, "Blocked");
+  assert.equal(changed.stock, "Passed");
+  delete state.lots.P1;
+  assert.equal(productRows(state, 2)[0].lot, "Missing");
+});
+
+test("unresolved policy text or absent article requires manual review", () => {
+  const article = text => '<article class="policy-body">' + text + '</article>';
+  assert.deepEqual(pendingPolicies(() => article("Reviewed copy")), []);
+  const files = pendingPolicies(path => {
+    if (path.endsWith("/returns.html")) return "";
+    if (path.endsWith("/shipping.html")) return article("Pending review");
+    if (path.endsWith("/terms.html")) return article("{seller}");
+    return article("Reviewed copy");
+  });
+  assert.deepEqual(files, ["shipping", "returns", "terms"]);
+});
+
+test("only recognized SKU snapshots are accepted", () => {
+  for (const variants of [null, [], { P1: false }, { "ahk-cu": {} }, { R1: [] }]) {
+    assert.throws(() => snapshotVariants({ variants }), /Invalid variants/);
+  }
+});
+
+test("dashboard omits private inputs and malformed snapshot errors do not echo their contents", t => {
+  const dir = mkdtempSync(join(tmpdir(), "readiness-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const file = join(dir, "snapshot.json");
+  const secret = "PRIVATE-MARKER";
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  const run = (...args) => spawnSync(process.execPath, ["scripts/readiness/report.mjs", ...args, file], { encoding: "utf8", env });
+  writeFileSync(file, JSON.stringify({ variants: { P1: { id: secret } }, request: { email: secret } }));
+  const html = run();
+  assert.equal(html.status, 0, html.stderr);
+  assert.match(html.stdout, /default-src 'none'/);
+  assert.doesNotMatch(html.stdout, /PRIVATE-MARKER|<script|<form|https?:/);
+  const json = run("--json");
+  assert.equal(json.status, 0, json.stderr);
+  assert.equal(JSON.parse(json.stdout).eligible, 0);
+  assert.doesNotMatch(json.stdout, /PRIVATE-MARKER/);
+  writeFileSync(file, secret);
+  const bad = run();
+  assert.equal(bad.status, 1);
+  assert.equal(bad.stdout, "");
+  assert.doesNotMatch(bad.stderr, /PRIVATE-MARKER/);
+});

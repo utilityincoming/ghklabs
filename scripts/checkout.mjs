@@ -9,7 +9,7 @@ import { validateBook } from "../site/pricing.js";
 import { checkRegister } from "./lot-check.mjs";
 import { project, bindings } from "./register.mjs";
 
-const skus = ["P1", "R1", "R2"];
+export const skus = ["P1", "R1", "R2"];
 const read = path => readFileSync(path, "utf8");
 
 export function notices() {
@@ -80,15 +80,20 @@ export function rehearse(request, state, now = Date.now()) {
   return { lines, attributes, buyerIdentity: { countryCode: "US" } };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+export function checkoutState(variants = {}) {
   const { lots, errors } = checkRegister({ root: process.cwd() });
   ok(!errors.length, errors.join("\n"));
   const book = validateBook(JSON.parse(read("site/pricebook.json")));
   const products = new Map(book.products.map(item => [item.sku, item]));
   ok(products.size === book.products.length && skus.every(sku => products.has(sku)), "Invalid catalog");
-  const snapshot = process.argv[2] ? JSON.parse(read(process.argv[2])) : {};
-  const state = { products, lots: bindings(project(lots).current), variants: snapshot.variants ?? {}, notices: notices() };
+  const state = { products, lots: bindings(project(lots).current), variants, notices: notices() };
   deepStrictEqual(state.lots, currentLots, "Stale generated lot bindings");
+  return state;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const snapshot = process.argv[2] ? JSON.parse(read(process.argv[2])) : {};
+  const state = checkoutState(snapshot.variants);
   console.log("Offline checkout rehearsal. No Shopify requests.");
   for (const sku of skus) {
     const issues = blockers(sku, state);
