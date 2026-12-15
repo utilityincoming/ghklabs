@@ -2,7 +2,7 @@ export function track(name, data) {
   window.va?.("event", { name, data });
 }
 
-const success = "Noted. One email when this lot ships, no list.";
+const success = "You’re on the list for one email when ordering opens.";
 function failure() {
   const address = window.storefront.supportEmail;
   return address ? `That did not save. Try again, or write ${address}.` : "That did not save. Try again.";

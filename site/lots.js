@@ -15,8 +15,8 @@ const COA_PATH = /^\/coa\/[A-Za-z0-9][A-Za-z0-9._-]*\.pdf$/;
 const LOT_KEYS = ["lotCode", "product", "status", "releasedOn", "representative", "source", "coa", "figures", "label", "packs", "recall"];
 const COA_KEYS = ["path", "sha256", "recordedOn", "history"];
 const HISTORY_KEYS = ["path", "sha256", "recordedOn", "replacedOn", "reason"];
-const FIGURE_KEYS = ["identity", "purity", "appearance", "storage"];
-const LABEL_KEYS = ["percent", "netContents", "pH"];
+const FIGURE_KEYS = ["identity", "purity", "appearance", "storage", "suppliedForm"];
+const LABEL_KEYS = ["percent", "netContents", "pH", "inci"];
 
 export function skuProduct(sku) {
   return Object.keys(PRODUCTS).find(product => PRODUCTS[product].skus.includes(sku));
@@ -70,7 +70,7 @@ export function validateRegister(register, { today = new Date().toISOString().sl
     if (!isObject(lot)) return fail(where, "not an object");
     strictKeys(where, lot, LOT_KEYS);
     if (typeof lot.lotCode !== "string" || !LOT_CODE.test(lot.lotCode)) fail(where, "lotCode must be letters, digits, dot, dash or underscore");
-    if (!PRODUCTS[lot.product]) fail(where, "product must be serum or powder");
+    if (!Object.hasOwn(PRODUCTS, lot.product)) fail(where, "product must be serum or powder");
     const id = `${lot.product}:${lot.lotCode}`;
     if (seenLots.has(id)) fail(where, `duplicate lot ${id}`);
     seenLots.add(id);
@@ -119,7 +119,7 @@ export function validateRegister(register, { today = new Date().toISOString().sl
           if (!text(purity.method)) fail(at + ".purity", "method is required beside purity");
         }
       }
-      for (const key of ["appearance", "storage"]) {
+      for (const key of ["appearance", "storage", "suppliedForm"]) {
         if (lot.figures[key] !== undefined && !text(lot.figures[key])) fail(at, `${key} must be text`);
       }
     }
@@ -222,7 +222,7 @@ function figure(value) {
   return value ? el("span", { text: value }) : el("span", { class: "pending", text: NOT_ON_FILE });
 }
 
-function verifyButton(lot, sha256, path) {
+export function verifyButton(lot, sha256, path) {
   const status = el("span", { role: "status", class: "verify-status" });
   const button = el("button", { type: "button", class: "verify", text: "Check this file" });
   button.addEventListener("click", async () => {

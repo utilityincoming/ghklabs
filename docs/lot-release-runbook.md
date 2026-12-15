@@ -40,6 +40,7 @@ Add one object to `lots`. Copy each figure **character for character**: same dig
   "source": "supplier",
   "coa": { "path": "/coa/powder-LOT.pdf", "sha256": "", "recordedOn": "" },
   "figures": {
+    "suppliedForm": "",
     "identity": { "method": "" },
     "purity": { "value": "", "method": "" },
     "storage": ""
@@ -51,13 +52,15 @@ Add one object to `lots`. Copy each figure **character for character**: same dig
 - [ ] `releasedOn` is the release date on the certificate. `recordedOn` is today.
 - [ ] **Delete any key the certificate does not report.** Do not leave it empty. Do not fill it from an earlier lot or a supplier spec sheet. The page shows "Not on this certificate."
 - [ ] `purity` needs both `value` and `method`. If the certificate gives purity without a method, stop and ask the supply partner.
-- [ ] Serum lots use `label` (`percent`, `netContents`, `pH`) from the label or formula sheet, and no `packs`. Powder lots use `packs` and no `label`.
+- [ ] Serum lots use `label` (`percent`, `netContents`, `inci`, `pH`) from the label or formula sheet, and no `packs`. Powder lots use `packs` and no `label`.
 - [ ] Keep `representative: true` unless a partner feed guarantees which lot ships in each order.
 
 ## 4. Check
 
 ```bash
 node scripts/lot-check.mjs
+node scripts/lots.mjs --write
+node scripts/lots.mjs
 ```
 
 ```bash
@@ -117,5 +120,5 @@ When the manufacturer issues a corrected certificate for the same lot:
 ## Recalling a lot
 
 - [ ] Set `status` to `recalled` and add `"recall": { "on": "YYYY-MM-DD", "note": "…" }`. Keep the lot, its file and its hash.
-- [ ] The recall line appears first on `/quality`, the home register and the product page. The lot is never shown as current and cannot be bought.
+- [ ] Regenerate with `node scripts/lots.mjs --write`. Verify recalls first on `/quality` and check the affected product bindings. The lot is never shown as current and cannot be bought.
 - [ ] Publish `lot.recalled` with the same shape plus `recall`, and `id` `lot.recalled:PRODUCT:LOT`.

@@ -39,13 +39,9 @@
 <a href="/quality" aria-current="page">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
 <section class="section-intro"><p class="kicker">Quality</p><h1>Reading a lot certificate.</h1><p class="lede">The lot code identifies a batch. The manufacturer’s certificate tells you what was tested, how it was tested, and the result.</p></section>
-<section class="lot-line" aria-label="Certificate availability" data-lot="status-line"><strong>Lot status</strong><p>Awaiting the first released lot. Its certificate will appear here.</p><span class="pending">No lot released</span></section>
-<section class="section ledger-section" aria-labelledby="ledger-title" data-lot="ledger" hidden>
-  <p class="index"><span>00 — Certificates</span><span>Append-only</span></p>
-  <h2 id="ledger-title">Lot register</h2>
-  <p>Each certificate is the manufacturer’s file, hosted unedited. We record its SHA-256 hash when it is published. To check a download yourself, run <code>shasum -a 256</code> on the file and compare it with the hash below, or press “Check this file.” A corrected certificate gets a new file and a new hash; the old hash stays listed.</p>
-  <div data-lot-list></div>
-</section>
+<!-- register:ledger -->
+<section class="lot-line" aria-label="Certificate availability"><strong>Lot status</strong><p>Awaiting the first released lot. Its certificate will appear here.</p><span class="pending">No lot released</span></section>
+<!-- end-register -->
 <section class="section" aria-labelledby="check-title">
   <p class="index"><span>01 — What to check</span><span>Four places on the file</span></p>
   <div class="grid">
