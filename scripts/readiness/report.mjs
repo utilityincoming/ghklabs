@@ -10,6 +10,7 @@ import { render } from "./view.mjs";
 const read = path => readFileSync(path, "utf8");
 const labels = { P1: "Serum", R1: "Powder · 1 g", R2: "Powder · 5 g" };
 const checks = [
+  ["Seller disclosures", "scripts/seller.mjs"],
   ["Register, certificates and generated pages", "scripts/lots.mjs"],
   ["Research citations and evidence labels", "scripts/evidence.mjs"],
   ["Offline checkout and order tests", "--test", "tests/checkout.test.mjs"]
