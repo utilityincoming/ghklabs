@@ -65,6 +65,21 @@ export function actions(row, failed, pending) {
   };
 }
 
+// A technical rehearsal can pass while launch still requires human authorization.
+export function launchControls({ mode, failed, sellerSet, pending, rows }) {
+  const affected = predicate => rows.filter(predicate).map(row => row.sku).join(", ");
+  return [
+    ["Repository checks", failed ? "Failed" : "Passed"],
+    ["Seller identity", !sellerSet ? "Missing" : failed ? "Recheck" : "Verify registration"],
+    ["Policy review", pending.length ? pending.length + " flagged" : "Confirm approval"],
+    ["Lot documentation", affected(r => r.lot !== "Bound") || "Verify publication"],
+    ["Retail approval", affected(r => r.retail !== "Reviewed") || "Confirm margins"],
+    ["Fulfillment", affected(r => r.stock !== "Passed") || "Test dispatch and recall"],
+    ["Payment setup", affected(r => r.mapping !== "Passed" || r.processor !== "Passed") || "Test sandbox"],
+    ["Checkout authorization", mode === "preview" ? "Closed in preview" : "Manual approval required"]
+  ].map(([name, status]) => ({ name, status }));
+}
+
 export function report(snapshot) {
   const results = checks.map(([name, ...args]) => ({
     name, command: "node " + args.join(" "),
@@ -79,11 +94,18 @@ export function report(snapshot) {
   const { lots } = register;
   const pending = pendingPolicies(read);
   const failed = results.some(r => !r.passed);
-  const checklist = activation(register, state, now).map(row => actions(row, failed, pending.length));
+  const seller = JSON.parse(read("config/seller.json"));
+  const sellerSet = Boolean(seller?.legalName && seller?.publicAddress);
+  const controls = launchControls({ mode, failed, sellerSet, pending, rows });
+  const checklist = activation(register, state, now).map(row => {
+    const item = actions(row, failed, pending.length);
+    if (row.status !== "recalled" && (!sellerSet || mode === "preview")) item.notification = "hold";
+    return item;
+  });
   return {
     asOf: new Date(now).toISOString(), mode, results, rows,
     eligible: results.every(r => r.passed) ? rows.filter(row => !row.issues.length).length : 0,
-    pending, checklist, recorded: lots.length,
+    pending, controls, checklist, recorded: lots.length,
     recalled: lots.filter(lot => lot.status === "recalled").length,
     interests: materials.map(m => ({ name: m.name, method: m.capture ? "Web form" : "Email draft" }))
   };

@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { actions, productRows, pendingPolicies, snapshotVariants } from "../scripts/readiness/report.mjs";
+import { actions, launchControls, productRows, pendingPolicies, snapshotVariants } from "../scripts/readiness/report.mjs";
 
 function fixture() {
   const hash = "a".repeat(64);
@@ -101,4 +101,19 @@ test("store policies pass claims checks and link to existing support destination
     for (const [, id] of html.matchAll(/href="\/support#([^"]+)"/g))
       assert.ok(support.includes('id="' + id + '"'));
   }
+});
+
+test("launch controls distinguish missing SKU evidence from independent approvals", () => {
+  const good = { sku: "P1", lot: "Bound", retail: "Reviewed", stock: "Passed", mapping: "Passed", processor: "Passed" };
+  const input = { mode: "preview", failed: false, sellerSet: false, pending: ["terms"],
+    rows: [good, { ...good, sku: "R1", stock: "Unknown", processor: "Blocked" }] };
+  const statuses = data => Object.fromEntries(launchControls(data).map(c => [c.name, c.status]));
+  const preview = statuses(input);
+  assert.equal(preview["Seller identity"], "Missing");
+  assert.equal(preview.Fulfillment, "R1");
+  assert.equal(preview["Payment setup"], "R1");
+  assert.equal(preview["Checkout authorization"], "Closed in preview");
+  const live = statuses({ ...input, sellerSet: true, rows: [good], pending: [], mode: "live" });
+  assert.equal(live["Checkout authorization"], "Manual approval required");
+  assert.equal(live.Fulfillment, "Test dispatch and recall");
 });
