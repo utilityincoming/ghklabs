@@ -151,7 +151,8 @@ Every signup was promised "One email when this lot ships, no list." Spend that e
 - [ ] `{entity}` and `{address}` exist for the footer. If not, stop: this is Gate E.
 - [ ] In Resend, build the segment: serum, `ghk_notify_p1_source` is set; powder, `ghk_notify_r1_source` **or** `ghk_notify_r2_source` is set.
 - [ ] Use the message for that product in [lot-release.md](designs/lot-release.md) (The one email). Fill each brace from `https://ghklabs.com/lots.json`, copying, not retyping. Leave out a line whose figure the register leaves out.
-- [ ] Send a test to yourself and check every link, including the `/quality#lot-…` anchor, which goes to the lot's entry.
+- [ ] Send a test to yourself and check every link, including the `/quality#<product>-<lowercase-code>` link from “Link to this record”.
+- [ ] Look up the full printed code on `/quality`. Check product, status and PDF. A shared code must list both products. Check that a partial code does not select a longer code and that recall notices remain visible with JavaScript off.
 - [ ] Send once. Export the segment and keep it with the release record. Do not email these contacts about this product again.
 
 ## Replacing a certificate

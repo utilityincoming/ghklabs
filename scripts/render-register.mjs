@@ -21,11 +21,12 @@ ${powder ? field("Net weight", sku ? r.packs[sku] : Object.values(r.packs).join(
 
 function entry(r) {
   const name = r.product === "serum" ? "Serum" : "Powder";
-  return `<section class="detail-row lot-record" id="${r.id}">
+  return `<section class="detail-row lot-record" id="${r.id}" tabindex="-1" data-code="${r.lot}" data-status="${r.recalledOn ? "Recalled" : "Released"}">
 <h2>${name} · ${r.lot}</h2>
-<div>${r.recalledOn ? `<p class="notice caution"><strong>Recalled ${r.recalledOn}.</strong> ${escape(r.recall?.note ?? "Do not use this lot.")} <a href="/legal/returns">Contact support</a>.</p>` : "<p>Released</p>"}
+<div>${r.recalledOn ? `<p class="notice caution recall"><strong>Recalled ${r.recalledOn}. Do not use this lot.</strong>${r.recall?.note ? " " + escape(r.recall.note) : ""} <a href="/support#lots">Contact support</a>.</p>` : "<p>Released</p>"}
 ${specs(r)}
 <p>Recorded ${r.coa.recordedOn}</p>
+<a href="/quality#${r.id}">Link to this record</a>
 ${(r.coa.history ?? []).map(file => `<p>Replaced ${file.replacedOn} · ${escape(file.reason)} · ${file.path} · <code>${file.sha256}</code></p>`).join("")}</div></section>`;
 }
 
@@ -51,7 +52,7 @@ ${record ? `<p>${representative}</p>${specs(record, sku)}` :
   return {
     "quality": {
       ledger: history.length ? `<p>Match the lot code on your unit. To check the file, compare its SHA-256 hash with the full value below.</p>\n${[...history].sort((a,b) => Number(!!b.recalledOn) - Number(!!a.recalledOn)).map(entry).join("\n")}` :
-        '<section class="lot-line" aria-label="Certificate availability"><strong>Lot status</strong><p>Awaiting the first released lot. Its certificate will appear here.</p><span class="pending">No lot released</span></section>'
+        '<section class="lot-line" aria-label="Certificate availability"><strong>Lot status</strong><p>The first record will appear here when we release a lot.</p><span class="pending">No lot released</span></section>'
     },
     "index": {
       fill: label?.percent ? fill + field("Copper Tripeptide-1", label.percent) : fill,

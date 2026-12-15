@@ -4,7 +4,7 @@ import { cpSync, rmSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { currentLot, ledgerOrder, purityLine, sha256Hex, skuProduct, validateRegister } from "../site/lots.js";
+import { currentLot, ledgerOrder, matchingRecords, purityLine, sha256Hex, skuProduct, validateRegister } from "../site/lots.js";
 import { execFileSync } from "node:child_process";
 import { candidate, preview, template } from "../scripts/lot-intake.mjs";
 import { appendOnly, checkRegister } from "../scripts/lot-check.mjs";
@@ -181,4 +181,13 @@ test("private intake patch applies in isolation and preserves the original bytes
   const config = join(root, "site/config.js");
   writeFileSync(config, readFileSync(config, "utf8").replace('mode: "preview"', 'mode: "live"'));
   assert.throws(() => preview(root, draft, intakeBytes), /requires preview mode/);
+});
+
+test("full code lookup preserves both products, punctuation and recall order", () => {
+  const records = ["TEST-0001", "test-0001", "TEST-0001.A_B"].map(code => ({ dataset: { code } }));
+  assert.deepEqual(matchingRecords(records, " Test-0001 "), records.slice(0, 2));
+  assert.deepEqual(matchingRecords(records, "test-0001.a_b"), records.slice(2));
+  for (const query of ["", "TEST", "TEST-000", "TEST0001", "*", "#test-0001", "TEST-0002"]) {
+    assert.deepEqual(matchingRecords(records, query), []);
+  }
 });
