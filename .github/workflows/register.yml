@@ -25,4 +25,5 @@ jobs:
           fi
           node scripts/lots.mjs
           node scripts/evidence.mjs
+          node scripts/checkout.mjs
       - run: node --test tests/*.test.mjs

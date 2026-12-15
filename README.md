@@ -83,3 +83,5 @@ Add each accepted design to `docs/designs/SITEMAP.md`.
 Edit `docs/studies.json`, then run `node scripts/evidence.mjs --write` and `node --test tests/*.test.mjs`. Keep the anchor stable. Each setting maps to an evidence class in `scripts/evidence.mjs`. Review the design, finding and limitation together against the original record. Keep product links internal and their approved labels in `tests/evidence.test.mjs`. Never copy study summaries into product pages or metadata.
 
 The initial three notes were checked against the [Ufnalska full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC8653159/) and the PubMed abstracts for [Maquart](https://pubmed.ncbi.nlm.nih.gov/3169264/) and [Miller](https://pubmed.ncbi.nlm.nih.gov/16847171/). CI checks structure and drift. Scientific interpretation and claim review remain editorial responsibilities.
+
+Run `node scripts/checkout.mjs` for the [offline Shopify readiness report](docs/designs/release-operations.md#offline-checkout-rehearsal). This command makes no network requests and cannot place an order.

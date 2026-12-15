@@ -25,6 +25,11 @@ export function project(lots) {
   for (const r of lots) {
     const { product, lotCode: lot, releasedOn, figures, label, coa, packs } = r;
     fact(lot);
+    for (const value of [figures.identity?.method, figures.purity?.method,
+      figures.purity?.value, figures.suppliedForm, ...Object.values(label ?? {})]) {
+      if (value !== undefined) fact(value);
+    }
+    if (r.recall) ok(r.recall.on >= releasedOn, "Recall predates release");
     const release = { type: "release", product, lot, releasedOn, coa,
       documentSha256: coa.sha256, identityMethod: figures.identity?.method,
       identity: figures.identity?.result, appearance: figures.appearance,

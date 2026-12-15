@@ -11,6 +11,9 @@ function failure() {
 export function bindNotify(form) {
   const status = form.querySelector('[role="status"]');
   const button = form.querySelector('button[type="submit"]');
+  form.addEventListener("change", event => {
+    if (event.target.name === "sku") status.textContent = "";
+  });
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (button.disabled) return;
@@ -33,7 +36,8 @@ export function bindNotify(form) {
         signal: AbortSignal.timeout(12000)
       });
       if (!response.ok || !(await response.json()).ok) throw Error("Capture failed");
-      status.textContent = success;
+      const item = { P1: "Serum", R1: "Powder · 1 g", R2: "Powder · 5 g" }[sku];
+      status.textContent = item + " — " + success;
       form.elements.email.value = "";
       track("notify_success", fields);
     } catch {

@@ -10,7 +10,7 @@ for (const link of document.querySelectorAll("[data-coa-hash]")) {
 
 const live = window.storefront.mode === "live";
 const key = "ghklabs.bag.v2";
-const money = (value, digits = 0) => value.toLocaleString("en-US", {
+const money = (value, digits = Number.isInteger(value) ? 0 : 2) => value.toLocaleString("en-US", {
   style: "currency", currency: "USD", minimumFractionDigits: digits, maximumFractionDigits: digits
 });
 
@@ -90,7 +90,6 @@ async function start() {
     slot.dataset.price = pack.value;
     packForm.addEventListener("change", event => {
       if (event.target.name !== "sku") return;
-      if (!live) packForm.querySelector('[role="status"]').textContent = "";
       slot.dataset.price = pack.value;
       price(slot);
       track("pack_select", { sku: pack.value });
@@ -165,10 +164,14 @@ async function start() {
     }
     const summary = document.createElement("div");
     summary.innerHTML = `<h2>Subtotal · ${money(total)}</h2>
-      ${cosmetic ? '<p>Cosmetic for appearance and feel. Not a drug.</p>' : ''}
-      <label><input type="checkbox"> ${raw ? 'I am buying GHK-Cu as a cosmetic ingredient to formulate. It is not a finished product to swallow, inject, or apply as sold.' : 'I have read the cosmetic disclaimer.'}</label>
+      ${cosmetic ? '<label><input type="checkbox" name="cosmetic"><span>I have read the <a href="/legal/cosmetic-disclaimer">cosmetic disclaimer</a>.</span></label>' : ''}
+      ${raw ? '<label><input type="checkbox" name="raw"><span>I am buying GHK-Cu as a cosmetic ingredient to formulate. It is not a finished product to swallow, inject, or apply as sold. <a href="/legal/raw-material-notice">Raw material notice</a></span></label>' : ''}
       <button disabled>Checkout</button><p>Checkout is not connected yet.</p>`;
-    summary.querySelector("input").onchange = event => { track("ack_toggle", { source: "cart", accepted: event.target.checked }); };
+    summary.addEventListener("change", event => {
+      if (event.target.matches("input")) track("ack_toggle", {
+        source: "cart", notice: event.target.name, accepted: event.target.checked
+      });
+    });
     cart.append(summary);
   }
   renderCart();

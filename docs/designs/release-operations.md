@@ -22,3 +22,15 @@ The generator owns only marked HTML blocks and `site/current-lots.js`. Check mod
 ## Recall
 
 Stop sales and pending fulfillment with the commerce and supply partners first. Pause messages. Set the lot status to `recalled` and supply the documented date and public note per the runbook. Regenerate, review and publish promptly. Verify that the original PDF and recall remain public. A recall removes affected bindings without falling back to an older batch. Follow the runbook for certificate replacement and outbound events.
+
+## Offline checkout rehearsal
+
+Run `node scripts/lots.mjs` and then `node scripts/checkout.mjs` from the repository root. The second command reports per-SKU blockers and the notice versions derived from each policy article. With no snapshot this is a diagnostic, so expected preview blockers leave CI green. It does not contact Shopify or Resend.
+
+To validate a particular bag, pass a private JSON file outside the checkout to `node scripts/checkout.mjs /absolute/path/to/snapshot.json`. Keep credentials, customer information and actual commercial terms out of the file. A supplied request that fails validation exits nonzero.
+
+- `variants` is keyed by SKU. Each entry has `sku`, Shopify ProductVariant GID `id`, exact `size`, `documentSha256`, `currency` (USD), integer `priceCents`, boolean `processorApproved` and `availableForSale`, integer available units `available`, and UTC epoch milliseconds `asOfMs` and `expiresMs` from the inventory review. Source these independently of browser input.
+- `request` contains `country` (US), `lines` with `sku`, `qty` and the saved certificate `hash`, and `accepted` keyed by `cosmetic` or `raw` with the version the shopper acknowledged. Mixed bags require both. See the synthetic fixtures in `tests/checkout.test.mjs`.
+- The script compares data supplied by the operator. It cannot authenticate a snapshot or establish approval. Success only constructs a Shopify cart input in memory. Never use a customer-supplied snapshot as authority.
+
+Before enabling any checkout route, obtain the approved Shopify store and variant map, processor approval per SKU, and a partner stock source with a freshness policy. Recheck all values server-side, repeat the powder notice at hosted checkout and enforce US shipping there. Test order totals, shipping, taxes, rejected payments, fulfillment and refunds in a test store. An offline pass does not open checkout or authorize a notification.
