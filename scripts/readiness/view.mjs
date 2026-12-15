@@ -47,6 +47,8 @@ ol{padding-left:1.5em}ol li{display:list-item;padding:7px 0}.lower>section{flex:
 @media(max-width:800px){thead{display:none}tr{display:block;margin:12px 0;padding:10px 14px;background:white}
 td{display:flex;justify-content:space-between;align-items:center;padding:6px 0}td:first-child{justify-content:start}
 td:not(:first-child):before{content:attr(data-label)}td:last-child{border:none}.stats{padding:18px;gap:16px}.stats div{flex-basis:42%}strong{font-size:28px}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));column-gap:32px}
+.controls li{flex-wrap:wrap}.controls span{white-space:normal}
 </style>
 <header><b>GHK<i>Labs</i></b><small>Private review · ${esc(data.asOf.slice(0,16).replace("T"," "))} UTC</small></header>
 <main>
@@ -60,6 +62,9 @@ td:not(:first-child):before{content:attr(data-label)}td:last-child{border:none}.
 </div>
 ${data.recalled ? '<p class="hold">Review every recall in the lot index, including earlier lots. Confirm fulfillment stops and affected customer follow-up separately.</p>' : ""}
 <p><small>NEXT STEP</small> &nbsp; ${first}</p>
+<section><h2>Launch controls</h2>
+<p>Listed SKUs need evidence or a fresh check. Review each intended SKU separately. Fulfillment and checkout require independent sign-off.</p>
+<ul class="controls">${data.controls.map(c => `<li>${esc(c.name)}${badge(c.status)}</li>`).join("")}</ul></section>
 <h2>Product checks</h2>
 <p>One unit per SKU at the time shown. Unknown means no variant snapshot was supplied. Refresh before every review.</p>
 <table aria-label="SKU checks"><thead><tr>${headings.map(h => `<th>${h}</th>`).join("")}</tr></thead>
