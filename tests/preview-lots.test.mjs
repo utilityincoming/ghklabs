@@ -69,14 +69,17 @@ test("product scan covers metadata, alternative text and case variants", () => {
 });
 
 test("local bag requires live mode, confirmed pricing and the same active certificate", async () => {
-  const { quantities } = await import("../site/bag.js");
-  const saved = { R1: { hash: "{hash}", qty: 1 } };
-  const products = new Map([["R1", { status: "confirmed" }]]);
-  const lots = { R1: { hash: "{hash}" } };
+  const { quantities, savedLine } = await import("../site/bag.js");
+  const products = new Map([["R1", { status: "confirmed", checkedOn: "2020-01-01", targetPrice: 34 }]]);
+  const lots = { R1: { hash: "{hash}", size: "1 g" } };
+  const saved = { R1: savedLine(1, lots.R1, products.get("R1")) };
   assert.deepEqual(quantities(saved, true, lots, products), { R1: 1 });
   assert.deepEqual(quantities(saved, false, lots, products), {});
   assert.deepEqual(quantities(saved, true, {}, products), {});
   assert.deepEqual(quantities(saved, true, { R1: { hash: "{next}" } }, products), {});
+  products.get("R1").targetPrice = 35;
+  assert.deepEqual(quantities(saved, true, lots, products), {});
+  products.get("R1").targetPrice = 34;
   products.get("R1").status = "suggested";
   assert.deepEqual(quantities(saved, true, lots, products), {});
 });
