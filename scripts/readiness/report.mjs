@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { blockers, checkoutState, skus } from "../checkout.mjs";
 import { materials } from "../../site/material-catalog.js";
+import { report as activation } from "../activation.mjs";
 import { render } from "./view.mjs";
 
 const read = path => readFileSync(path, "utf8");
@@ -45,6 +46,24 @@ export function pendingPolicies(readPage) {
   });
 }
 
+export function actions(row, failed, pending) {
+  const tasks = [];
+  if (row.status === "recalled") tasks.push("Keep this lot off sale. Review the recall and fulfillment stop immediately.");
+  if (failed) tasks.push("Resolve failed repository checks and rerun the rehearsal.");
+  if (row.status === "awaiting release") tasks.push("Verify the manufacturer PDF and register the lot for this SKU.");
+  if (row.missing?.length) tasks.push("Check the certificate and approved label for " + row.missing.join(", ") + ".");
+  if (row.issues.includes("price unconfirmed")) tasks.push("Review costs and confirm the retail price.");
+  if (row.issues.includes("no Shopify snapshot")) tasks.push("Supply a fresh private Shopify variant snapshot.");
+  else if (row.issues.some(issue => !["price unconfirmed", "no eligible lot"].includes(issue)))
+    tasks.push("Resolve the checkout blockers below and refresh the snapshot.");
+  if (pending) tasks.push("Resolve flagged policies before launch.");
+  return {
+    ...row,
+    notification: row.status !== "recalled" && (failed || pending) ? "hold" : row.notification,
+    tasks: tasks.length ? tasks : ["Verify publication, subscriber consent and commercial approval privately."]
+  };
+}
+
 export function report(snapshot) {
   const results = checks.map(([name, ...args]) => ({
     name, command: "node " + args.join(" "),
@@ -55,11 +74,15 @@ export function report(snapshot) {
   if (!mode) throw Error("Unrecognized storefront mode");
   const now = Date.now();
   const rows = productRows(state, now);
-  const lots = JSON.parse(read("site/lots.json")).lots;
+  const register = JSON.parse(read("site/lots.json"));
+  const { lots } = register;
+  const pending = pendingPolicies(read);
+  const failed = results.some(r => !r.passed);
+  const checklist = activation(register, state, now).map(row => actions(row, failed, pending.length));
   return {
     asOf: new Date(now).toISOString(), mode, results, rows,
     eligible: results.every(r => r.passed) ? rows.filter(row => !row.issues.length).length : 0,
-    pending: pendingPolicies(read), recorded: lots.length,
+    pending, checklist, recorded: lots.length,
     recalled: lots.filter(lot => lot.status === "recalled").length,
     interests: materials.map(m => ({ name: m.name, method: m.capture ? "Web form" : "Email draft" }))
   };

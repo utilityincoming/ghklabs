@@ -37,7 +37,7 @@ td:first-child small{margin-right:12px;color:#455678}td span,li span{font-size:1
 .hold{color:#873506;background:#fff0df}.pass{color:#135742;background:#d9f3e9}
 summary{cursor:pointer;padding:4px 0}details p{margin:10px 0 4px}ul{list-style:none;padding:0;margin:0}
 li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}li span{white-space:nowrap}
-.lower>section{flex:1 1 350px;min-width:0}code{overflow-wrap:anywhere}footer{margin-top:36px;color:#455678}
+ol{padding-left:1.5em}ol li{display:list-item;padding:7px 0}.lower>section{flex:1 1 295px;min-width:0}code{overflow-wrap:anywhere}footer{margin-top:36px;color:#455678}
 @media(max-width:800px){thead{display:none}tr{display:block;margin:12px 0;padding:10px 14px;background:white}
 td{display:flex;justify-content:space-between;align-items:center;padding:6px 0}td:first-child{justify-content:start}
 td:not(:first-child):before{content:attr(data-label)}td:last-child{border:none}.stats{padding:18px;gap:16px}.stats div{flex-basis:42%}strong{font-size:28px}}
@@ -52,13 +52,25 @@ td:not(:first-child):before{content:attr(data-label)}td:last-child{border:none}.
 <div><small>Recalled</small><strong>${data.recalled}</strong></div>
 <div><small>Policies flagged</small><strong>${pending.length}</strong></div>
 </div>
+${data.recalled ? '<p class="hold">Review every recall in the lot index, including earlier lots. Confirm fulfillment stops and affected customer follow-up separately.</p>' : ""}
 <p><small>NEXT STEP</small> &nbsp; ${first}</p>
 <h2>Product checks</h2>
 <p>One unit per SKU at the time shown. Unknown means no variant snapshot was supplied. Refresh before every review.</p>
 <table aria-label="SKU checks"><thead><tr>${headings.map(h => `<th>${h}</th>`).join("")}</tr></thead>
 <tbody>${rows.map(r => `<tr><td><small>${r.sku}</small>${esc(r.name)}</td>${[r.lot,r.retail,r.mapping,r.stock,r.processor].map((v,i) => `<td data-label="${headings[i+1]}">${badge(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>
-<details><summary>Show checkout blockers by SKU</summary>
-${rows.map(r => `<p>${r.sku} · ${esc(r.issues.join(" · ") || "No product blockers in this snapshot")}</p>`).join("")}</details>
+<h2>Activation checklist</h2>
+<p>Release alerts require separate verification of the published record, consent and commercial approval.</p>
+<div class="lower">
+${data.checklist.map(r => `<section>
+<small>${esc(r.sku)} · ${esc(r.status)}</small>
+<p>${badge(r.notification)}</p>
+<ol>${r.tasks.map(task => `<li>${esc(task)}</li>`).join("")}</ol>
+${r.record ? `<code>${esc(r.record)}</code>` : ""}
+</section>`).join("")}
+</div>
+<details><summary>Checkout blockers and event review digests</summary>
+${data.checklist.map(r => `<p>${esc(r.sku)} · ${esc(r.issues.join(" · ") || "No product blockers in this snapshot")}</p>
+${r.event ? `<code>${esc(r.event)} · SHA-256 ${esc(r.reviewSHA256)}</code>` : ""}`).join("")}</details>
 <div class="lower">
 <section><h2>Repository checks</h2>
 <ul>${results.map(r => `<li>${esc(r.name)}${badge(r.passed ? "Passed" : "Failed")}</li>`).join("")}</ul>
