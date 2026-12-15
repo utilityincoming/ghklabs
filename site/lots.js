@@ -364,3 +364,35 @@ export async function mountLots(root = document) {
   }
   return lots;
 }
+
+// Search only the published ledger. Never hide records or send codes to a server.
+export function matchingRecords(records, input) {
+  const code = input.trim();
+  if (!LOT_CODE.test(code)) return [];
+  return Array.from(records).filter(record => record.dataset.code.toLowerCase() === code.toLowerCase());
+}
+
+export function bindLotLookup(form, records) {
+  if (!records.length) return;
+  const input = form.querySelector("input");
+  const result = form.querySelector('[role="status"]');
+  input.addEventListener("input", () => result.replaceChildren());
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const matches = matchingRecords(records, input.value);
+    result.replaceChildren();
+    if (!matches.length) {
+      result.append("No exact match. Check the full code on your package. ",
+        el("a", { href: "/support#lots", text: "Ask about a lot" }));
+      return;
+    }
+    if (matches.length > 1) result.append("Choose the product on your package.");
+    for (const record of matches) {
+      const link = el("a", { href: "#" + record.id,
+        text: record.dataset.status + " · " + record.querySelector("h2").textContent });
+      if (record.dataset.status === "Recalled") link.className = "recall";
+      result.append(el("p", {}, link));
+    }
+  });
+  form.hidden = false;
+}

@@ -18,7 +18,7 @@ for (const { coa } of lots) {
 }
 const state = project(lots);
 
-for (const file of ["store.js", "notify.js", "cart.html", "support.html", "notify-error.html", "materials.html", "thank-you.html"]) scan(read("site/" + file));
+for (const file of ["store.js", "lots.js", "notify.js", "cart.html", "support.html", "notify-error.html", "materials.html", "thank-you.html"]) scan(read("site/" + file));
 const output = materialPages(read("site/materials.html"), state);
 for (const [page, blocks] of Object.entries(slots(state))) {
   const path = "site/" + page + ".html";

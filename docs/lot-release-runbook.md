@@ -151,7 +151,8 @@ Every signup was promised "One email when this lot ships, no list." Spend that e
 - [ ] `{entity}` and `{address}` exist for the footer. If not, stop: this is Gate E.
 - [ ] In Resend, build the segment: serum, `ghk_notify_p1_source` is set; powder, `ghk_notify_r1_source` **or** `ghk_notify_r2_source` is set.
 - [ ] Use the message for that product in [lot-release.md](designs/lot-release.md) (The one email). Fill each brace from `https://ghklabs.com/lots.json`, copying, not retyping. Leave out a line whose figure the register leaves out.
-- [ ] Send a test to yourself and check every link, including the `/quality#lot-…` anchor, which goes to the lot's entry.
+- [ ] Send a test to yourself and check every link, including the `/quality#<product>-<lowercase-code>` link from “Link to this record”.
+- [ ] Look up the full printed code on `/quality`. Check product, status and PDF. A shared code must list both products. Check that a partial code does not select a longer code and that recall notices remain visible with JavaScript off.
 - [ ] Send once. Export the segment and keep it with the release record. Do not email these contacts about this product again.
 
 ## Replacing a certificate
@@ -167,3 +168,28 @@ When the manufacturer issues a corrected certificate for the same lot:
 - [ ] Set `status` to `recalled` and add `"recall": { "on": "YYYY-MM-DD", "note": "…" }`. Keep the lot, its file and its hash.
 - [ ] Regenerate with `node scripts/lots.mjs --write`. Verify recalls first on `/quality` and check the affected product bindings. The lot is never shown as current and cannot be bought.
 - [ ] Repeat step 8 with the recalled register and a fresh review digest. Stop sales and fulfillment and escalate urgent safety communications independently of webhook availability.
+
+## Offline activation rehearsal
+
+After intake and static generation, run from the repository root with the
+reviewed base ref available locally.
+
+```sh
+LOT_BASE=origin/main node scripts/activation.mjs
+LOT_BASE=origin/main node scripts/activation.mjs /private/shopify-snapshot.json
+```
+
+The optional file uses the checkout rehearsal’s keyed `variants` object.
+Keep it outside the repository. The command checks register history, PDF
+bytes, generated pages, evidence and checkout bindings without writing files
+or contacting services. A failed check stops the report. A successful exit
+means the report ran, even when every SKU is on hold.
+
+- Review each pack separately. Resolve missing fields from the manufacturer’s
+  certificate or approved label. Leave undocumented fields empty.
+- Compare the event and review digest with the lot-event preview. Two packs
+  on one lot share an event. Review that event once.
+- Handle recall review immediately, independently of commercial blockers.
+- Keep release messages on hold until public verification, subscriber consent
+  and commercial approval are complete. The report cannot confirm deployment,
+  authorize a send or enable payments.

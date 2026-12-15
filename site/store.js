@@ -1,8 +1,11 @@
-import { verifyButton } from "./lots.js";
+import { bindLotLookup, verifyButton } from "./lots.js";
 import { bindNotify, track } from "/site/notify.js";
 import { evaluatePrice, validateBook } from "./pricing.js";
 import { eligible, quantities, reviewedCents, savedLine } from "/site/bag.js";
 import { currentLots } from "/site/current-lots.js";
+
+const lookup = document.getElementById("lot-lookup");
+if (lookup) bindLotLookup(lookup, document.querySelectorAll(".lot-record"));
 
 for (const link of document.querySelectorAll("[data-coa-hash]")) {
   link.after(verifyButton(null, link.dataset.coaHash, link.href));

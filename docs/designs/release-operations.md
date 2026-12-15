@@ -79,3 +79,16 @@ Open the output locally. To include an inventory and processor snapshot, pass th
 - Eligibility checks one unit at the generation time and uses the existing checkout rules. Failed repository checks block the count. Catalog interests are listed separately. A passing stock or processor field only reflects the supplied snapshot.
 - Policy flags identify unresolved text. Verify all terms and manual sign-offs independently, even when no markers remain. Record approvals privately. A clean dashboard does not authorize sales.
 - A nonzero exit indicates a failed check or unavailable report. Rerun the indicated checks before relying on the output. A zero exit only means the checks ran successfully. Business blockers are expected during preview.
+
+## Public seller identity
+
+Keep both fields in `config/seller.json` null until the registered seller name
+and public business address are verified and approved for publication. Never
+put private registration documents, supplier information or an internal
+returns address here. The brand and support email do not establish legal identity.
+
+Set both fields together, run `node scripts/seller.mjs --write`, and inspect
+the four policy diffs. Run `node scripts/seller.mjs` to check consistency.
+The register workflow and private dashboard run this check. A passing check
+can include the pending state. Confirm the identity separately and retain
+each policy hold until its remaining commercial terms are approved.

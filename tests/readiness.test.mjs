@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { productRows, pendingPolicies, snapshotVariants } from "../scripts/readiness/report.mjs";
+import { actions, productRows, pendingPolicies, snapshotVariants } from "../scripts/readiness/report.mjs";
 
 function fixture() {
   const hash = "a".repeat(64);
@@ -77,4 +77,28 @@ test("dashboard omits private inputs and malformed snapshot errors do not echo t
   assert.equal(bad.status, 1);
   assert.equal(bad.stdout, "");
   assert.doesNotMatch(bad.stderr, /PRIVATE-MARKER/);
+});
+
+test("activation checklist holds alerts on global failures without delaying recalls", () => {
+  const row = { status: "released", notification: "manual release review required", issues: [] };
+  assert.equal(actions(row, false, 0).notification, row.notification);
+  assert.equal(actions(row, true, 0).notification, "hold");
+  assert.equal(actions(row, false, 1).notification, "hold");
+  const recall = actions({ ...row, status: "recalled", notification: "recall review required" }, true, 1);
+  assert.equal(recall.notification, "recall review required");
+  assert.match(recall.tasks[0], /fulfillment stop/);
+  assert.match(actions({ ...row, missing: ["identityMethod"] }, false, 0).tasks[0], /identityMethod/);
+});
+
+test("store policies pass claims checks and link to existing support destinations", async () => {
+  const { scan } = await import("../scripts/register.mjs");
+  const { readFileSync } = await import("node:fs");
+  const read = path => readFileSync(path, "utf8");
+  const support = read("site/support.html");
+  for (const name of ["shipping", "returns", "privacy", "terms", "cosmetic-disclaimer", "raw-material-notice"]) {
+    const html = read("site/legal/" + name + ".html");
+    scan(html);
+    for (const [, id] of html.matchAll(/href="\/support#([^"]+)"/g))
+      assert.ok(support.includes('id="' + id + '"'));
+  }
 });

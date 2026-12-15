@@ -750,3 +750,9 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 }
 .support h2 { font-size: clamp(2rem, 3.2vw, 3.5rem); }
 .support a { overflow-wrap: anywhere; }
+
+#certificate-guide { scroll-margin-top: 112px; }
+#lot-lookup { padding: var(--s3); background: var(--wash); margin-bottom: var(--s3); overflow-wrap: anywhere; }
+#lot-lookup .capture-row { margin: 0; }
+#lot-lookup [role=status]:not(:empty) { margin-top: var(--s2); }
+#lot-lookup p { margin: var(--s1) 0 0; }
