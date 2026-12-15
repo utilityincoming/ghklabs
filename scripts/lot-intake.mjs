@@ -92,10 +92,19 @@ export function preview(root, draft, bytes, expectedHash) {
     writeFileSync(join(after, "site/lots.json"), JSON.stringify(next, null, 2) + "\n");
     generate(after, true);
     generate(after, false);
+    const page = readFileSync(join(after, "site/quality.html"), "utf8");
+    const ledger = page.match(/<!-- register:ledger -->\n([\s\S]*?)\n<!-- end-register -->/)?.[1];
+    requireThat(ledger?.includes(lot.coa.sha256), "Missing candidate record.");
+    const review = `<!doctype html><html lang="en"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Private ledger preview</title><style>body{max-width:760px;margin:auto;padding:5%;font:16px/1.5 system-ui;color:#102147;overflow-wrap:anywhere}dt,h1{color:#153bb3}.recall{color:#922}</style>
+<h1>Private ledger preview</h1><p>Proposed coverage · ${skus.join(", ")}. Verify the original PDF and label independently. Links disabled.</p>
+${ledger.replace(/<a [^>]*>|<\/a>/g, "")}</html>`;
     const diff = spawnSync("git", ["diff", "--no-index", "--no-prefix", "--no-ext-diff", "--no-textconv",
       "--binary", "--", "before/site", "after/site"], { cwd: temp, maxBuffer: 64 * 1024 * 1024 });
     requireThat(diff.status === 1 && !diff.error && diff.stdout.length, "Unable to prepare the review diff.");
-    return { sha256: lot.coa.sha256, skus, patch: diff.stdout };
+    return { sha256: lot.coa.sha256, skus, review, patch: diff.stdout };
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
@@ -106,11 +115,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const [action, input, pdf, hash, ...rest] = process.argv.slice(2);
     if (action === "--template" && !pdf) console.log(JSON.stringify(template(input), null, 2));
     else {
-      requireThat(input && !rest.length && ((action === "--check" && !hash) || (action === "--patch" && hash)),
-        "Use --template serum|powder, --check DRAFT [PDF], or --patch DRAFT PDF SHA256.");
+      requireThat(input && !rest.length && ((action === "--review" && pdf && !hash) || (action === "--check" && !hash) || (action === "--patch" && hash)),
+        "Use --template serum|powder, --check DRAFT [PDF], --review DRAFT PDF, or --patch DRAFT PDF SHA256.");
       if (pdf) requireThat(lstatSync(pdf).isFile(), "Supply the original PDF as a regular file.");
       const result = preview(resolve("."), JSON.parse(readFileSync(input, "utf8")), pdf && readFileSync(pdf), hash);
-      if (action === "--patch") process.stdout.write(result.patch);
+      if (action === "--review") process.stdout.write(result.review);
+      else if (action === "--patch") process.stdout.write(result.patch);
       else console.log("Local review only. Check the original document and labels independently.\nSHA-256", result.sha256,
         "\nProposed pack coverage", result.skus.join(", "), "\nNo files changed.");
     }
