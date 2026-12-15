@@ -266,7 +266,7 @@ Draft copy for the `/legal` routes, in the brand voice. Not legal advice; counse
 
 **A problem with the product.** If an item arrives wrong, damaged, or past its date, that is on us — email {support_email} with the lot code and a photo, and we replace or refund it without the return dance.
 
-**Adverse reaction.** If the serum irritates your skin, rinse off and stop. For a reaction you want on record, use the adverse-event contact on [Contact]; that is separate from a return and it reaches the responsible person for the product.
+**Adverse reaction.** If the serum irritates your skin, rinse off and stop. Report a reaction using the responsible person’s contact details on the product label. This is separate from a return. [Help finding the contact](/support#safety).
 
 ### Cosmetic disclaimer — `/legal/cosmetic-disclaimer`
 
