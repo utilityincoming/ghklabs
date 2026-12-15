@@ -64,7 +64,7 @@
       "destination": "/site/shop/powder"
     },
     {
-      "source": "/:page(shop|materials|cart|404|styleguide)",
+      "source": "/:page(shop|materials|support|cart|404|styleguide)",
       "destination": "/site/:page"
     },
     {

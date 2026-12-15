@@ -1,3 +1,4 @@
+import { reviewCheckout, reviewOrder } from "../scripts/order-review.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -101,4 +102,71 @@ test("sub-cent prices and invalid review dates cannot enter the bag", () => {
   for (const patch of [{ targetPrice: 48.001 }, { checkedOn: "2026-02-30" }, { checkedOn: "9999-01-01" }]) {
     assert.throws(() => savedLine(1, state.lots.P1, { ...item, ...patch }), /Invalid bag line/);
   }
+});
+
+function paidFixture() {
+  const { request, state } = fixture();
+  const quote = { checkoutId: "test-checkout", currency: "USD", shippingCents: 500, taxCents: 200 };
+  const review = reviewCheckout(request, state, quote, 2);
+  const order = { ...quote, orderId: "test-order", country: "US", payment: "paid",
+    cancelled: false, refundedCents: 0, onHold: false, fulfillment: "unfulfilled", inventoryReserved: true,
+    subtotalCents: review.subtotalCents, totalCents: review.totalCents, capturedCents: review.totalCents,
+    items: structuredClone(review.items).reverse(),
+    attributes: Object.fromEntries(review.attributes.map(a => [a.key, a.value])) };
+  return { review, order, lots: state.lots };
+}
+
+test("paid review separates the customer receipt and partner handoff with independent replay keys", () => {
+  const { review, order, lots } = paidFixture();
+  const done = new Set();
+  const { receipt, handoff } = reviewOrder(review, order, lots, done);
+  assert.equal(receipt.lines.length, 3);
+  assert.equal(receipt.totalCents, receipt.subtotalCents + 700);
+  assert.equal(receipt.support, "/support#orders");
+  assert.equal(handoff.lines[0].reviewedDocument, lots.P1.hash);
+  assert.doesNotMatch(JSON.stringify(receipt), /hash|lotCode|tracking|merchandiseId/);
+  done.add(receipt.key);
+  assert.deepEqual(reviewOrder(review, order, lots, done), { receipt: null, handoff, hold: null });
+  done.add(handoff.key);
+  assert.deepEqual(reviewOrder(review, order, lots, done), { receipt: null, handoff: null, hold: null });
+});
+
+test("mismatched, partial, refunded or cancelled payments cannot produce actions", () => {
+  const { review, order, lots } = paidFixture();
+  for (const changes of [{ checkoutId: "different" }, { payment: "authorized" }, { cancelled: true },
+    { refundedCents: 1 }, { country: "CA" }, { onHold: true }, { currency: "CAD" }, { capturedCents: 0 },
+    { taxCents: 0 }, { shippingCents: 0 }, { attributes: {} }, { items: order.items.slice(1) },
+    { items: order.items.map(line => ({ ...line, quantity: 2 })) }]) {
+    assert.throws(() => reviewOrder(review, { ...order, ...changes }, lots, new Set()));
+  }
+});
+
+test("one withdrawn lot or missing reservation holds the entire shipment after payment", () => {
+  const { review, order, lots } = paidFixture();
+  for (const [changes, current] of [[{}, { ...lots, R1: undefined }], [{ inventoryReserved: false }, lots],
+    [{ fulfillment: "partial" }, lots], [{}, { ...lots, P1: { ...lots.P1, size: "changed" } }]]) {
+    const result = reviewOrder(review, { ...order, ...changes }, current, new Set());
+    assert.ok(result.receipt && result.hold);
+    assert.equal(result.handoff, null);
+  }
+});
+
+test("support topics resolve and notification receipts stay separate from payments", () => {
+  const read = path => readFileSync("site/" + path + ".html", "utf8");
+  const support = read("support");
+  const address = readFileSync("site/config.js", "utf8").match(/supportEmail: "([^"]+)"/)[1];
+  const links = [...support.matchAll(/href="mailto:([^"?]+)(?:\?([^"]+))?"/g)];
+  assert.equal(links.length, 5);
+  for (const [, inbox, query] of links) {
+    assert.equal(inbox, address);
+    assert.deepEqual([...new URLSearchParams(query).keys()], query ? ["subject"] : []);
+  }
+  for (const page of ["cart", "notify-error", "thank-you", "legal/returns", "legal/shipping"]) {
+    const html = read(page);
+    assert.match(html, /href="\/support/);
+    assert.doesNotMatch(html, /\[Contact\]/);
+    for (const [, id] of html.matchAll(/href="\/support#([^"]+)"/g)) assert.ok(support.includes('id="' + id + '"'));
+  }
+  assert.match(read("thank-you"), /No order was placed/);
+  assert.doesNotMatch(support, /<form|data-price|data-sku/);
 });

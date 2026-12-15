@@ -741,3 +741,12 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
   .material-sheet h1 { margin-bottom: var(--s2); }
   .material-sheet .index { margin-bottom: var(--s2); }
 }
+
+.support section {
+  margin-block: var(--s4);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 108px;
+}
+.support h2 { font-size: clamp(2rem, 3.2vw, 3.5rem); }
+.support a { overflow-wrap: anywhere; }
