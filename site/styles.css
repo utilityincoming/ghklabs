@@ -638,3 +638,41 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 .verify-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
 .verify-status { font: var(--small)/1.5 var(--mono); }
 .verify-status[data-result="mismatch"], .verify-status[data-result="error"], .recall { color: var(--fail); }
+
+/* Formulator index */
+.material-intro, .material-notes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+}
+.material-intro { margin-bottom: var(--s5); }
+.material-intro h1 { font-size: clamp(3rem, 7vw, 7.5rem); }
+.material-intro svg { width: 26%; color: var(--accent); }
+.materials article {
+  display: grid;
+  grid-template-columns: 3ch 1fr 34% auto;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4) var(--s2);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 100px;
+}
+.materials article:target { background: var(--surface); box-shadow: inset 3px 0 var(--accent); }
+.materials .mono { color: var(--accent); }
+.materials h2, .material-notes h2 { font-size: clamp(1.85rem, 3.2vw, 3.6rem); }
+.materials h2, .materials p { margin: 0; }
+.materials h2 a { color: inherit; text-decoration: none; }
+.materials h2 a:hover { color: var(--accent); }
+.materials article > a { padding-block: var(--s2); }
+.material-notes { align-items: start; border-top: 1px solid var(--line); padding-top: var(--s5); }
+.material-notes section { flex: 1; }
+@media (max-width: 960px) {
+  .materials article { grid-template-columns: 3ch 1fr; gap: var(--s1); padding: var(--s3) 0; }
+  .materials p, .materials article > a { grid-column: 2; }
+  .materials article > a { justify-self: start; }
+}
+@media (max-width: 720px) {
+  .material-intro svg { display: none; }
+  .material-notes { flex-direction: column; }
+}

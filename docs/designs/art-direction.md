@@ -63,3 +63,9 @@ The orbit now gives equal prominence to the finished serum and the powder. Each 
 For powder, keep the weight, supplied form and certificate distinct. Weight identifies a pack. The manufacturer's certificate identifies the supplied material. The powder page withholds a generic CAS number pending review of the exact form. The release register requires the supplied form for powder and rejects conflicting current forms under a single product.
 
 The larger-volume link prepares an email draft to the current support address. It does not reserve inventory or subscribe the visitor. Confirm the inbox before publishing. Track `pack_record_click` by SKU and `bulk_draft_click` separately from `notify_success`. A draft click is intent only. Count actual inquiries from the inbox.
+
+### Four-material index · preview
+
+The second home path opens `/materials`. Keep the four catalog names linkable by fragment and the email drafts specific to each name. GHK2-Cu and Bis-GHK-Cu share one entry. Confirm naming against manufacturer documents before assigning a lot. The circles are decorative and convey no structural information.
+
+The index stays identity_only. It has no variant IDs, pack reservations, price or signup. R1 and R2 remain general GHK-Cu powder pack interests. Never infer a requested salt from a pack selection or migrate those contacts to a specific material list without consent. Before offering another form, give it a separate product mapping, manufacturer documentation and release review.
