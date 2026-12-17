@@ -1,6 +1,6 @@
 # Footer: notebook close
 
-Status: proposed. Gary chose this direction on 2026-12-17 (America/Chicago) from three footer studies. Builds on [art-direction.md](art-direction.md) and [brand-color.md](brand-color.md). Does not change the wordmark, the public name, or any page’s tagline.
+Status: accepted. Gary chose this direction on 2026-12-17 (America/Chicago) from three footer studies, and accepted it by asking for the build. Builds on [art-direction.md](art-direction.md) and [brand-color.md](brand-color.md). Does not change the wordmark, the public name, or any page’s tagline.
 
 ## Idea
 
@@ -33,6 +33,6 @@ The band stays `--inverse-bg` with `--inverse-text`. The opening rule is 1 px La
 - Shortening policy labels so they fit one row.
 - Printing the supply partner’s name. Fulfillment copy stays on the shipping page.
 
-## Open
+## Implementation
 
-Acceptance. Implementation waits on this design moving from proposed to accepted. The shared footer is copied in each HTML file under `site/`; the change is that markup plus `site/styles.css`, not a new partial unless one already exists.
+`site/layout.js` is the source for the footer string. Each HTML file under `site/` copies that string into `data-site-footer` for readers without JavaScript. The year in the close row is 2026 until the checked-in pages are updated. The brand link is the same element the header uses, including the mark.
