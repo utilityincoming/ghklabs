@@ -46,7 +46,7 @@ Before enabling any checkout route, obtain the approved Shopify store and varian
 
 ### Offline pricing review
 
-Build a blank calculator from the repository root with `node scripts/private-pricing/build.mjs > "$HOME/GHK-Pricing.private.html"`. Open the downloaded file locally in a browser. Keep private data outside the repository and deployment. The generated file has no external resources, storage or submission endpoint. Inputs remain in memory while switching models. Reload to discard all edits. Rebuild after price book changes.
+Build a blank calculator from the repository root with `node scripts/private-pricing/build.mjs > "$HOME/GHK-Pricing.private.html"`. Open the downloaded file locally in a browser. Keep private data outside the repository and deployment. The generated file has no external resources, storage or submission endpoint. Inputs remain in memory while switching models. Reload to discard all edits. Rebuild after price book changes. The serum model also carries the draft trade row from [catalog-focus-and-trade.md](catalog-focus-and-trade.md): 40% off list, 6 bottles per order, with the fixed processing and platform charges shared across the order. Enter the confirmed wholesale per bottle to test it.
 
 1. Choose one material. Start from a verified batch invoice, inbound expenses and usable yield after losses. Include testing once. For finished serum, enter wholesale and inbound expense per bottle instead. Do not infer material costs from retail offers.
 2. Replace the draft order assumptions with actual fee terms and seller-funded fulfillment. Use zero only for confirmed exclusions. Enter packaging and labor per pack. Model one pack per order and rerun for each shipping or promotion scenario. Fixed order charges apply once.
