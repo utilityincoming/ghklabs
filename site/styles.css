@@ -79,6 +79,7 @@
   --brand-silver: #C5CFDA;
   --brand-tint: #E6EDFF;
   --brand-white: #FAFCFF;
+  --brand-copper: #C9784A;  /* Cu(II), the bound copper — 606 nm band. See docs/designs/brand-color.md. */
 
   --bg: var(--brand-white);
   --surface: #FFFFFF;
@@ -99,6 +100,7 @@
   --signal: var(--brand-interactive);
   --warn: #B4560A;
   --fail: #C2412D;
+  --copper: var(--brand-copper);
   --shadow-color: #07133214;
   --s1: 8px;
   --s2: 16px;
@@ -149,6 +151,7 @@
     --signal: #6F8BFF;
     --warn: #F0A050;
     --fail: #FF8A75;
+    --copper: #E8A87C;
     --shadow-color: #00000059;
     --plate: #0A1838;
   }
@@ -195,8 +198,10 @@ header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom
 header nav a:hover { color: var(--accent); }
 header nav a:hover::after, header nav a[aria-current="page"]::after { transform: scaleX(1); }
 header nav a[aria-current="page"] { color: var(--accent); }
-.brand { font: 1.9rem/1 var(--serif); letter-spacing: -.045em; }
+.brand { display: inline-flex; align-items: center; gap: .5rem; font: 1.9rem/1 var(--serif); letter-spacing: -.045em; }
 .brand span { font-style: italic; }
+.brand-mark { flex: none; border-radius: 4px; overflow: hidden; }
+.brand-mark use { width: 21px; height: 21px; }
 header .brand:hover { color: var(--accent); }
 .bag { border: 1px solid var(--line); border-radius: var(--r1); padding-inline: var(--s3); font-size: .95rem; transition: border-color var(--fast) var(--ease); }
 .bag:hover, .bag[aria-current="page"] { border-color: var(--accent); color: var(--accent); }

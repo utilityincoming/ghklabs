@@ -4,7 +4,7 @@ const policyNames = ["Shipping", "Returns", "Cosmetic disclaimer", "Privacy", "T
 
 function layout(path) {
   const link = ([href, label]) => `<a href="${href}"${path === href ? ' aria-current="page"' : ''}>${label}</a>`;
-  const brand = '<a class="brand" href="/" aria-label="GHK Labs home">GHK<span>Labs</span></a>';
+  const brand = '<a class="brand" href="/" aria-label="GHK Labs home"><svg class="brand-mark" width="21" height="21" aria-hidden="true"><use href="/brand/mark.svg#mark"/></svg>GHK<span>Labs</span></a>';
   const tagline = path === "/materials" || path.startsWith("/materials/") || path === "/shop/powder"
     ? "Copper peptides for cosmetic formulators"
     : "Copper Tripeptide-1 for the look and feel of skin";
