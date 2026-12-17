@@ -25,7 +25,7 @@ td,td:last-child,td:first-child{text-align:left;max-width:none;padding:9px}td:be
 <header><b>GHK<i>Labs</i></b><small>Private · USD · Offline</small></header>
 <main hidden>
 <div class="top"><h1>Price <em>review.</em></h1><label>Model<select id="material"></select></label></div>
-<p>One pack per order. Each model keeps its own inputs in memory. Reload to clear all edits. Nothing is saved or sent.</p>
+<p>One pack per order unless a row says otherwise. Fixed and platform charges are shared across a multi-unit order. Each model keeps its own inputs in memory. Reload to clear all edits. Nothing is saved or sent.</p>
 <div class="controls" id="costs"></div>
 <details open><summary>Order assumptions</summary><div class="controls" id="rates"></div></details>
 <div class="cards" id="metrics" aria-live="polite"></div>
@@ -80,7 +80,7 @@ function render(){
     serum,discount:0,fee:(settings.processingRate*100).toFixed(2),fixed:settings.processingFixed,
     platform:settings.platform,maxDiscount:settings.maxDiscount*100,
     floor:(serum?settings.serumFloor:settings.powderFloor)*100,
-    rows:(serum?[settings.serum]:settings.tiers).map(t=>({...t,list:t.price}))
+    rows:(serum?settings.serum:settings.tiers).map(t=>({...t,list:t.price}))
   });
   const model=cache.get(picker.value);
   controls("#costs",model,serum?{purchase:"Wholesale / bottle $",inbound:"Inbound / bottle $"}:
@@ -91,7 +91,7 @@ function render(){
   $("tbody").replaceChildren();
   for(const row of model.rows){
     const tr=$("tbody").insertRow();
-    const name=serum?"Bottle":row.grams+" g";
+    const name=serum?row.label:row.grams+" g";
     for(const label of columns)tr.insertCell().dataset.label=label;
     tr.cells[0].textContent=name;
     tr.cells[0].appendChild(document.createElement("small")).textContent=row.channel||"Serum";

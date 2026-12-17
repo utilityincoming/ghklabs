@@ -11,7 +11,9 @@ const settings = {
   choices: [...materials.map(({ id, name, alias }) => ({ id, name: alias ? name + " (" + alias + ")" : name })),
     { id: "serum", name: "Finished serum" }],
   powderFloor: small.floorGM, serumFloor: serum.floorGM,
-  serum: { reference: serum.floorGM, price: serum.targetPrice, low: serum.floorPrice, high: serum.ceilingPrice },
+  serum: [{ label: "Bottle", reference: serum.floorGM, price: serum.targetPrice, low: serum.floorPrice, high: serum.ceilingPrice },
+    // Draft trade list from catalog-focus-and-trade.md: 40% off list, 6 bottles per order.
+    { label: "Trade", channel: "Draft · 6 per order", units: 6, price: (serum.targetPrice * 0.6).toFixed(2) }],
   tiers: [small, large].map(p => ({ grams: p.grams, reference: p.floorGM, channel: "Pack", low: p.floorPrice, high: p.ceilingPrice, price: p.targetPrice }))
     .concat(laterPowder.map(p => ({ grams: p.grams, channel: p.channel, price: (p.grams * p.perGram).toFixed(2) })))
 };

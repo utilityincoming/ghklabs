@@ -63,3 +63,21 @@ test("standalone calculator includes no wholesale figures or external resources"
     assert.ok(html.includes('"id":"' + id + '"'));
   }
 });
+
+test("multi-unit orders share fixed and platform charges once", () => {
+  const trade = { ...order, serum: true, purchase: "10", inbound: "0", pack: "0", list: "28.80", benchmark: "" };
+  const single = calculate(trade);
+  const six = calculate({ ...trade, units: "6" });
+  assert.equal(single.fees - six.fees, 130n - 22n);
+  assert.equal(six.contribution - single.contribution, 108n);
+  for (const units of ["", "0", "1.5", "-2", "10000"]) assert.ok(calculate({ ...trade, units }).error);
+  const { minimumList } = six;
+  const at = cents => calculate({ ...trade, units: "6", list: (Number(cents) / 100).toFixed(2) });
+  assert.equal(at(minimumList).meets, true);
+  assert.equal(at(minimumList - 1n).meets, false);
+});
+
+test("serum model carries the draft trade row", () => {
+  const html = execFileSync(process.execPath, ["scripts/private-pricing/build.mjs"], { encoding: "utf8" });
+  assert.match(html, /"label":"Trade","channel":"Draft · 6 per order","units":6,"price":"28.80"/);
+});
