@@ -92,7 +92,7 @@ test("pages do not keep the retired touch icon or a cache-busted icon url", () =
   assert.ok(html.length > 0);
   for (const file of html) {
     const text = readFileSync(file, "utf8");
-    assert.equal(text.includes("copper-blue-touch"), false, file);
+    assert.equal(text.includes(["copper", "blue", "touch"].join("-")), false, file);
     assert.doesNotMatch(text, /rel="(?:icon|apple-touch-icon|mask-icon|manifest)"[^>]*\?v=/, file);
     assert.doesNotMatch(text, /\?v=[^"]*"[^>]*rel="(?:icon|apple-touch-icon|mask-icon)"/, file);
     const manifests = text.match(/rel="manifest"/g) ?? [];

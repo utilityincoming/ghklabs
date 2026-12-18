@@ -12,5 +12,5 @@
   <path class="ink" d="M148 78 V150"/>
   <path class="ink" d="M36 206 H110 L148 246 H250 L292 206 H364"/>
   <path class="ink" d="M148 246 V174"/>
-  <circle class="cu" cx="148" cy="162" r="5"/>
+  <circle class="cu" cx="148" cy="162" r="5" fill="#C9784A"/>
 </svg>

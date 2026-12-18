@@ -341,6 +341,7 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 
 /* Full-bleed Midnight band for the color story. Always dark. */
 .band { margin-top: clamp(var(--s8), 9vw, 160px); padding-block: clamp(var(--s8), 8vw, 140px) var(--s5); border-image: linear-gradient(var(--brand-midnight) 0 0) fill 0 / / 0 100vmax; background: var(--brand-midnight); color: var(--brand-white); --accent: #9DB1FF; --text-muted: #A3AFC2; --line: #24356B; --text: var(--brand-white); }
+.band .plate { background: var(--brand-midnight); color: var(--brand-white); }
 .band .index { margin-bottom: var(--s6); }
 .band h2 { grid-column: 1 / span 5; font-size: clamp(2.6rem, 4.6vw, 4.8rem); }
 .band-copy { grid-column: 1 / span 5; }
@@ -810,6 +811,12 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
   .cutaway-art { width: 100%; }
   .cutaway-legend li { border-left: 2px solid var(--copper); padding-left: var(--s2); }
 }
+.brand-sheet section { margin-top: var(--s8); }
+.mark-row, .icon-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4); }
+.mark-row figure, .icon-row figure { margin: 0; }
+.clear-space { display: inline-block; padding: 16px; border: 1px solid var(--line); }
+.brand-tick li { border-left: 2px solid var(--copper); padding-left: var(--s2); }
+.caption-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s4); }
 #certificate-guide { scroll-margin-top: 112px; }
 #lot-lookup { padding: var(--s3); background: var(--wash); margin-bottom: var(--s3); overflow-wrap: anywhere; }
 #lot-lookup .capture-row { margin: 0; }
