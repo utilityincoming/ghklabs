@@ -284,10 +284,14 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 .pending { display: inline-flex; align-items: center; gap: var(--s1); font: var(--small)/1.6 var(--mono); color: var(--text-muted); }
 .pending::before { content: ""; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
 
-/* Plates hold renders, illustrations and diagrams on a quiet ground. */
-.plate { background: var(--plate); position: relative; overflow: hidden; }
-.plate img { width: 100%; height: 100%; object-fit: cover; }
-.plate-figure figcaption { justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--s1); }
+/* Plates hold renders, illustrations and diagrams on a quiet ground.
+   Photographs are 3:2 and cover. Diagrams are 4:3 and meet their viewBox. */
+.plate { background: var(--plate); position: relative; overflow: hidden; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 0; }
+.plate-diagram { aspect-ratio: 4 / 3; }
+.plate img, .plate svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plate img.lineart, .plate-diagram img, .plate-diagram svg { object-fit: contain; }
+.plate-cap { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s2); margin-top: 0; padding-top: var(--s1); border-top: 1px solid var(--line); font: 400 var(--small)/1.5 var(--mono); color: var(--text-muted); }
+.plate-cap b { font-weight: 400; color: var(--accent); }
 
 /* ───────────────────────── Home ───────────────────────── */
 .hero { align-items: end; min-height: min(calc(100svh - 77px), 920px); padding-block: clamp(var(--s4), 4vw, var(--s8)) 0; }
@@ -319,7 +323,7 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 .band-copy p { color: var(--brand-silver); }
 .band-figure { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: end; }
 .band .strip { grid-column: 1 / -1; margin-top: clamp(var(--s6), 6vw, var(--s12)); }
-.band .strip .plate { aspect-ratio: 16 / 5; background: #0B1E6B; }
+.band .strip .plate { aspect-ratio: 3 / 2; }
 .band .strip img { object-position: 50% 62%; }
 .spectrum { width: 100%; height: auto; overflow: visible; font: 14px var(--mono); }
 .spectrum .axis { stroke: currentColor; stroke-width: 1; opacity: .5; }
@@ -345,8 +349,7 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 .pdp { padding-top: clamp(var(--s3), 3vw, var(--s6)); align-items: start; }
 .gallery { grid-column: 1 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(var(--s1), 1vw, var(--s2)); }
 .gallery figure:first-child { grid-column: 1 / -1; }
-.gallery .plate { aspect-ratio: 4 / 5; }
-.gallery figure:first-child .plate { aspect-ratio: 5 / 4; }
+.gallery .plate, .gallery figure:first-child .plate { aspect-ratio: 3 / 2; }
 .gallery figure:first-child img { object-position: 50% 55%; }
 .buy { grid-column: 9 / -1; position: sticky; top: 104px; padding-top: var(--s2); }
 .buy h1 { font-size: clamp(2.6rem, 4.6vw, 5rem); margin-bottom: var(--s2); }
@@ -387,7 +390,7 @@ button[type=submit] { min-width: 9em; }
 .powder-reference { grid-column: 1 / span 6; }
 .ingredient-facts { margin-top: var(--s4); }
 .ingredient-facts h2 { font-size: clamp(2rem, 3vw, 3rem); }
-.datasheet .plate { aspect-ratio: 4 / 3; border: 1px solid var(--line); background: var(--surface); }
+.datasheet .plate { aspect-ratio: 4 / 3; }
 .datasheet .plate::before, .datasheet .plate::after { content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--accent); z-index: 1; }
 .datasheet .plate::before { top: 12px; left: 12px; border-top-width: 1px; border-left-width: 1px; }
 .datasheet .plate::after { bottom: 12px; right: 12px; border-bottom-width: 1px; border-right-width: 1px; }
@@ -483,12 +486,12 @@ main > .lot-line { margin: 0 0 var(--s4); display: grid; grid-template-columns: 
   .hero { min-height: 0; padding-top: var(--s3); row-gap: var(--s3); }
   .hero-copy { padding-block: var(--s2) 0; }
   .hero-figure { margin-inline: calc(-1 * var(--gutter)); }
-  .hero-figure .plate { min-height: 0; aspect-ratio: 4 / 5; max-height: 74svh; }
+  .hero-figure .plate { min-height: 0; aspect-ratio: 3 / 2; max-height: 74svh; }
   .hero-figure figcaption { padding-inline: var(--gutter); }
-  .band .strip .plate { aspect-ratio: 16 / 9; }
+  .band .strip .plate { aspect-ratio: 3 / 2; }
   .ledger-wrap, .detail-row { grid-template-columns: minmax(0, 1fr); }
   .buy { position: static; }
-  .gallery figure:first-child .plate { aspect-ratio: 4 / 5; }
+  .gallery figure:first-child .plate { aspect-ratio: 3 / 2; }
   .pdp .buy { order: -1; }
   .detail-row h2 { margin-bottom: var(--s3); }
   .cards { grid-template-columns: minmax(0, 1fr); }
@@ -568,7 +571,8 @@ body[data-route="/"] main { padding-top: 0; }
   clip-path: inset(0 -100vmax);
   margin-bottom: var(--s5);
 }
-.orbit-art { display: grid; place-items: center; aspect-ratio: 1; position: relative; }
+.orbit-art { display: grid; place-items: center; position: relative; }
+.orbit .plate { aspect-ratio: 3 / 2; }
 .orbit-art img { width: 63%; height: 63%; object-fit: cover; border-radius: 50%; }
 .orbit-art svg { position: absolute; inset: 0; width: 100%; color: var(--accent); }
 .orbit h1 { font-size: clamp(4rem, 7.6vw, 8.5rem); line-height: .95; }
@@ -609,7 +613,7 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 @media (min-width: 861px) {
   body[data-route="/shop/serum"] .buy { grid-column: 1 / 6; grid-row: 1; }
   body[data-route="/shop/serum"] .gallery { grid-column: 7 / -1; }
-  body[data-route="/shop/serum"] .gallery figure:first-child .plate { aspect-ratio: 1; }
+  body[data-route="/shop/serum"] .gallery figure:first-child .plate { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 860px) {
   .orbit, .collection { grid-template-columns: 1fr; gap: var(--s4); }
