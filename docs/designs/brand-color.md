@@ -1,6 +1,6 @@
 # Brand color: Copper Blue No. 02
 
-Status: proposed. Supersedes the Color section of [marketing-site.md](marketing-site.md).
+Status: accepted. Supersedes the Color section of [marketing-site.md](marketing-site.md). [brand-system.md](brand-system.md) adds the copper and silver-ink primitives below and owns their use.
 
 ## Origin
 
@@ -19,6 +19,9 @@ The earlier palette attributed `#6c9ef9`, a computed transmission color of the 6
 | `--brand-silver` | Laboratory Silver | `#C5CFDA` |
 | `--brand-tint` | Blue Tint | `#E6EDFF` |
 | `--brand-white` | Clinical White | `#FAFCFF` |
+| `--brand-copper` | Copper | `#C9784A` |
+| `--brand-copper-soft` | Copper on Midnight | `#E8A87C` |
+| `--brand-silver-ink` | Silver Ink | `#7D8B9C` |
 
 Primitives live only in the `:root` block of `site/styles.css`. Components never use them directly.
 
@@ -64,6 +67,8 @@ Laboratory Silver is a divider color only (1.5:1 on white). It never carries tex
 ## Restraint
 
 One blue does the work. No gradients, glows or neon. Photography stays as shot. Blue marks what you can act on and what identifies the brand; the rest is white, midnight and silver.
+
+Copper is not a second accent. It appears once per graphic, as that graphic's subject, under the rules in [brand-system.md](brand-system.md). Silver Ink is the favicon's light facet only.
 
 ## Icon and browser chrome
 
