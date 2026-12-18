@@ -77,6 +77,7 @@
   --brand-deep: #0B1E6B;
   --brand-midnight: #071332;
   --brand-silver: #C5CFDA;
+  --brand-silver-ink: #7D8B9C; /* light facet of the favicon, where the page is not behind the mark */
   --brand-tint: #E6EDFF;
   --brand-white: #FAFCFF;
   --brand-copper: #C9784A;   /* Cu(II), bound copper, 606 nm band */
@@ -813,6 +814,10 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 }
 .brand-sheet section { margin-top: var(--s8); }
 .mark-row, .icon-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4); }
+.tab-chip { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); }
+.tab-chip.light { background: #fff; }
+.tab-chip.chrome { background: #f1f3f4; }
+.tab-chip.night { background: var(--brand-midnight); }
 .mark-row figure, .icon-row figure { margin: 0; }
 .clear-space { display: inline-block; padding: 16px; border: 1px solid var(--line); }
 .brand-tick li { border-left: 2px solid var(--copper); padding-left: var(--s2); }

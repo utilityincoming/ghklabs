@@ -56,6 +56,7 @@ function decodePng(buf) {
 
 const iconSvgs = [
   "site/favicon.svg",
+  "site/brand/favicon.svg",
   "site/mask-icon.svg",
   "site/brand/mark.svg",
   "site/brand/mark-16.svg"
@@ -100,9 +101,16 @@ test("pages do not keep the retired touch icon or a cache-busted icon url", () =
   }
 });
 
-test("favicon-16.png differs from a seam-bearing 16px render", () => {
-  const optical = decodePng(readFileSync(join(site, "favicon-16.png")));
-  const seamed = rasterize(readFileSync(join(site, "brand/mark.svg"), "utf8"), 16);
-  assert.equal(optical.length, seamed.length);
-  assert.notDeepEqual(optical, seamed);
+test("favicon is the optical size, not the page mark", () => {
+  const source = readFileSync(join(site, "brand/favicon.svg"), "utf8");
+  assert.equal(readFileSync(join(site, "favicon.svg"), "utf8"), source);
+  assert.match(source, /#7D8B9C/);
+  assert.match(source, /#E8A87C/);
+  assert.match(source, /stroke-width="4"/);
+  assert.doesNotMatch(source, /#C5CFDA/);
+  const png16 = decodePng(readFileSync(join(site, "favicon-16.png")));
+  const png32 = decodePng(readFileSync(join(site, "favicon-32.png")));
+  assert.deepEqual(png16, rasterize(source, 16));
+  assert.deepEqual(png32, rasterize(source, 32));
+  assert.notDeepEqual(png16, rasterize(readFileSync(join(site, "brand/mark.svg"), "utf8"), 16));
 });

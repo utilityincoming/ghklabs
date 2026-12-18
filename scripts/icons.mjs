@@ -1,4 +1,4 @@
-// Rasterizes site/brand/mark.svg and mark-16.svg into the committed icon set.
+// Rasterizes the mark and the optical favicon into the committed icon set.
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
@@ -188,11 +188,11 @@ function writePngBuffer(file, pixels, size) {
 
 export function main() {
   const mark = readFileSync(join(site, "brand/mark.svg"), "utf8");
-  const optical = readFileSync(join(site, "brand/mark-16.svg"), "utf8");
-  copyFileSync(join(site, "brand/mark.svg"), join(site, "favicon.svg"));
+  const favicon = readFileSync(join(site, "brand/favicon.svg"), "utf8");
+  copyFileSync(join(site, "brand/favicon.svg"), join(site, "favicon.svg"));
   copyFileSync(join(site, "brand/mask-icon.svg"), join(site, "mask-icon.svg"));
-  writePng("favicon-16.png", rasterize(optical, 16), 16);
-  writePng("favicon-32.png", rasterize(mark, 32), 32);
+  writePng("favicon-16.png", rasterize(favicon, 16), 16);
+  writePng("favicon-32.png", rasterize(favicon, 32), 32);
   writePng("icon-192.png", rasterize(mark, 192), 192);
   writePng("icon-512.png", rasterize(mark, 512), 512);
   writePng("icon-maskable-512.png", rasterize(mark, 512, { scale: 0.6, background: MIDNIGHT }), 512);

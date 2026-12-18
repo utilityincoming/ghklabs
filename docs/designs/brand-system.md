@@ -30,11 +30,21 @@ The mobile legend tick (below) is a list marker in CSS, not an element inside th
 
 Square canvas, no corner radius in the file.
 
-- `site/brand/mark.svg` — 32×32. Silver facet, Signature Blue facet, one copper seam on the crease.
+- `site/brand/mark.svg` — 32×32. Silver facet `#C5CFDA`, Signature Blue facet, one copper seam (`#C9784A`, stroke 1.6) on the crease.
 - `site/brand/mark-16.svg` — the same two facets, seam removed, for sizes below 16px and for any graphic that already spends its one copper elsewhere (the share card).
 - `site/brand/mask-icon.svg` — both facets `currentColor`, seam as a gap of about 0.85 units. No stroke. One fill.
 
 Clear space is 25% of the mark height on all sides. Minimum size is 16px. Below 16px, use `mark-16.svg`.
+
+### Favicon
+
+The favicon has no page around it. On a light tab, `#C5CFDA` is the same value as the chrome, so one facet disappears, and a 1.6 seam is under a pixel at 16px, so the copper subject disappears with it.
+
+`site/brand/favicon.svg` is the optical size of the mark. `scripts/icons.mjs` copies it to `site/favicon.svg` and rasterizes `favicon-16.png` and `favicon-32.png` from it. The lockup and the large icons keep `mark.svg`.
+
+- Both facets stay. The light facet is silver ink `#7D8B9C` (`--brand-silver-ink`), dark enough to hold an edge on white and still separate from Signature Blue.
+- The seam is the one copper, drawn in `#E8A87C` at stroke 4 on the 32 canvas so it is a real stroke at 16px. The lighter copper is the same token the system already uses when copper has to read against a darker neighbor.
+- No field, no radius, no second accent. The home-screen icons stay on the canonical mark; the maskable and apple icons sit on midnight, where the pale silver already holds its weight.
 
 Lockup: the 32px mark drawn at 21px, an 8px gap, flush left of the serif logotype. The 8px gap is more than the 5.25px clear space. The 4px corner radius is applied in CSS on `.brand-mark` only. The SVG files stay square.
 
@@ -82,7 +92,7 @@ The four material index SVGs are 400×300 line-art variations in the 04 register
 
 ## Icons and share cards
 
-`scripts/icons.mjs` commits `favicon.svg`, `favicon-16.png` (from mark-16), `favicon-32.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (mark at 60% on `#071332`, centered, inside an 80px safe margin), `apple-touch-icon.png` (70% on `#071332`, 180px), and `mask-icon.svg`.
+`scripts/icons.mjs` commits `favicon.svg`, `favicon-16.png`, and `favicon-32.png` from `site/brand/favicon.svg`, plus `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (mark at 60% on `#071332`, centered, inside an 80px safe margin), `apple-touch-icon.png` (70% on `#071332`, 180px), and `mask-icon.svg`.
 
 `site/manifest.webmanifest`: name, short_name, `start_url` `/`, `display` `browser`, background `#FAFCFF`, theme `#102FC4`, and the three PNGs, the last with `purpose: "maskable"`.
 
