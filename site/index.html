@@ -41,34 +41,60 @@
 <a href="/science">Science</a>
 <a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
   <main id="main" tabindex="-1">
-<section class="orbit" aria-labelledby="hero-title">
+<section class="cutaway" aria-labelledby="hero-title">
   <figure>
-    <div class="plate orbit-art">
-      <picture>
-        <source type="image/avif" srcset="/media/06-serum-macro-b02-640.avif 640w, /media/06-serum-macro-b02-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 46vw">
-        <img src="/media/06-serum-macro-b02.webp" srcset="/media/06-serum-macro-b02-640.webp 640w, /media/06-serum-macro-b02-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 46vw" width="1536" height="1024" fetchpriority="high"
-        alt="Detail of a glass dropper in blue serum">
-      </picture>
-      <svg viewBox="0 0 500 500" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
-        <circle cx="250" cy="250" r="221"/>
-        <circle cx="250" cy="250" r="187" stroke-dasharray="1 6"/>
-        <ellipse cx="250" cy="250" rx="246" ry="100" transform="rotate(-40 250 250)"/>
-        <circle cx="250" cy="29" r="6" fill="white"/>
-        <circle cx="471" cy="250" r="5"/>
-        <path d="M4 250h58M438 250h58M250 435v52"/>
+    <div class="plate plate-diagram cutaway-art">
+      <img src="/media/06-serum-macro-b02.webp" srcset="/media/06-serum-macro-b02-640.webp 640w, /media/06-serum-macro-b02-1280.webp 1280w" sizes="(max-width: 1040px) 100vw, 46vw" width="1536" height="1024" fetchpriority="high" alt="Blue serum in glass, cropped below the shoulder. The sample lot code is outside the frame.">
+      <!-- Hero diagram, solid schematic: 1px strokes, dashed hatching, dimension bracket.
+           Fig. 04 stays thin line art, with no fills and no callouts. Do not converge the two. -->
+      <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1" role="img">
+        <title>Serum bottle section, not to scale</title>
+        <desc>A section through the bottle showing the 30 mL fill volume, the glass dropper, and the Copper Tripeptide-1 label. Not to scale.</desc>
+        <g vector-effect="non-scaling-stroke">
+          <line x1="214" y1="88" x2="214" y2="252"/>
+          <line x1="232" y1="88" x2="232" y2="252"/>
+          <g stroke-dasharray="2 2">
+            <line x1="214" y1="96" x2="232" y2="114"/>
+            <line x1="214" y1="114" x2="232" y2="132"/>
+            <line x1="214" y1="132" x2="232" y2="150"/>
+            <line x1="214" y1="150" x2="232" y2="168"/>
+            <line x1="214" y1="168" x2="232" y2="186"/>
+            <line x1="214" y1="186" x2="232" y2="204"/>
+            <line x1="214" y1="204" x2="232" y2="222"/>
+            <line x1="214" y1="222" x2="232" y2="240"/>
+            <rect x="128" y="116" width="86" height="136"/>
+          </g>
+          <line x1="118" y1="108" x2="232" y2="108" stroke="var(--copper)"/>
+          <path d="M252 108 H268 M260 108 V158 M260 202 V252 M252 252 H268"/>
+        </g>
+        <text x="260" y="180" text-anchor="middle" dominant-baseline="central" fill="currentColor" stroke="none" font-family="IBM Plex Mono, monospace" font-size="11">30 mL</text>
+        <g fill="currentColor" stroke="none" font-family="IBM Plex Mono, monospace" font-size="10">
+          <circle cx="168" cy="108" r="9"/><text x="168" y="108" text-anchor="middle" dominant-baseline="central" fill="var(--bg)">1</text>
+          <circle cx="158" cy="170" r="9"/><text x="158" y="170" text-anchor="middle" dominant-baseline="central" fill="var(--bg)">2</text>
+          <circle cx="200" cy="210" r="9"/><text x="200" y="210" text-anchor="middle" dominant-baseline="central" fill="var(--bg)">3</text>
+          <circle cx="223" cy="88" r="9"/><text x="223" y="88" text-anchor="middle" dominant-baseline="central" fill="var(--bg)">4</text>
+        </g>
       </svg>
     </div>
-    <figcaption class="plate-cap"><span><b>Fig. 01</b> Serum detail</span><span>Illustrative</span></figcaption>
+    <figcaption class="plate-cap"><span><b>Fig. 01</b> Diagram</span><span>Not to scale</span></figcaption>
   </figure>
-  <div>
-    <p class="kicker">Cu(II) · GHK &nbsp; / &nbsp; The collection</p>
-    <h1 id="hero-title">Copper.<br><em>Two paths.</em></h1>
-    <p>Explore the finished serum for daily skin care or compare four copper peptides for cosmetic formulation.</p>
-    <nav aria-label="Choose a format">
-      <a href="/shop/serum?source=home" data-hero-cta><span>01</span><strong>Serum</strong>Daily skin care</a>
-      <a href="/materials"><span>02</span><strong>Materials</strong>For formulators</a>
-    </nav>
-    <a href="/shop">Compare formats</a>
+  <div class="cutaway-copy">
+    <div>
+      <p class="kicker">Cu(II) · GHK &nbsp; / &nbsp; The collection</p>
+      <h1 id="hero-title">Copper.<br><em>Two paths.</em></h1>
+      <p>Explore the finished serum for daily skin care or compare four copper peptides for cosmetic formulation.</p>
+      <nav aria-label="Choose a format">
+        <a href="/shop/serum?source=home" data-hero-cta><span>01</span><span class="cutaway-cta"><strong>Serum</strong><em>Daily skin care</em></span></a>
+        <a href="/materials"><span>02</span><span class="cutaway-cta"><strong>Materials</strong><em>For formulators</em></span></a>
+        <a href="/shop"><span>03</span><span class="cutaway-cta"><strong>Compare formats</strong></span></a>
+      </nav>
+    </div>
+    <ol class="cutaway-legend">
+      <li>30 mL target fill</li>
+      <li>Glass dropper</li>
+      <li>Copper Tripeptide-1 label</li>
+      <li>Glass wall</li>
+    </ol>
   </div>
 </section>
 <dl class="specimen" aria-label="Serum at a glance">
@@ -106,7 +132,7 @@
     <figure class="band-figure">
       <div class="plate plate-diagram"><svg class="spectrum" viewBox="0 0 560 300" role="img" aria-labelledby="spec-t spec-d"><title id="spec-t">Absorption of copper-bound GHK across visible light</title><desc id="spec-d">A single broad absorption band peaks near 606 nanometers, in the orange-red. Blue light is barely absorbed, so it passes through and the solution looks blue. Modeled band shape, not a measurement of this serum.</desc>
 <path class="area" d="M40.0 230.0 L45.0 230.0 L50.0 230.0 L55.0 230.0 L60.0 230.0 L65.0 230.0 L70.0 230.0 L75.0 230.0 L80.0 230.0 L85.0 230.0 L90.0 230.0 L95.0 230.0 L100.0 230.0 L105.0 230.0 L110.0 230.0 L115.0 230.0 L120.0 230.0 L125.0 230.0 L130.0 230.0 L135.0 230.0 L140.0 230.0 L145.0 230.0 L150.0 229.9 L155.0 229.9 L160.0 229.8 L165.0 229.7 L170.0 229.5 L175.0 229.3 L180.0 228.9 L185.0 228.3 L190.0 227.4 L195.0 226.2 L200.0 224.6 L205.0 222.3 L210.0 219.4 L215.0 215.5 L220.0 210.7 L225.0 204.7 L230.0 197.3 L235.0 188.7 L240.0 178.7 L245.0 167.3 L250.0 154.9 L255.0 141.6 L260.0 127.8 L265.0 114.0 L270.0 100.7 L275.0 88.5 L280.0 77.8 L285.0 69.4 L290.0 63.4 L295.0 60.4 L300.0 60.4 L305.0 63.4 L310.0 69.4 L315.0 77.8 L320.0 88.5 L325.0 100.7 L330.0 114.0 L335.0 127.8 L340.0 141.6 L345.0 154.9 L350.0 167.3 L355.0 178.7 L360.0 188.7 L365.0 197.3 L370.0 204.7 L375.0 210.7 L380.0 215.5 L385.0 219.4 L390.0 222.3 L395.0 224.6 L400.0 226.2 L405.0 227.4 L410.0 228.3 L415.0 228.9 L420.0 229.3 L425.0 229.5 L430.0 229.7 L435.0 229.8 L440.0 229.9 L445.0 229.9 L450.0 230.0 L455.0 230.0 L460.0 230.0 L465.0 230.0 L470.0 230.0 L475.0 230.0 L480.0 230.0 L485.0 230.0 L490.0 230.0 L495.0 230.0 L500.0 230.0 L505.0 230.0 L510.0 230.0 L515.0 230.0 L520.0 230.0 L525.0 230.0 L530.0 230.0 L535.0 230.0 L540.0 230.0 L540.0 230 L40.0 230 Z"/><path class="curve" d="M40.0 230.0 L45.0 230.0 L50.0 230.0 L55.0 230.0 L60.0 230.0 L65.0 230.0 L70.0 230.0 L75.0 230.0 L80.0 230.0 L85.0 230.0 L90.0 230.0 L95.0 230.0 L100.0 230.0 L105.0 230.0 L110.0 230.0 L115.0 230.0 L120.0 230.0 L125.0 230.0 L130.0 230.0 L135.0 230.0 L140.0 230.0 L145.0 230.0 L150.0 229.9 L155.0 229.9 L160.0 229.8 L165.0 229.7 L170.0 229.5 L175.0 229.3 L180.0 228.9 L185.0 228.3 L190.0 227.4 L195.0 226.2 L200.0 224.6 L205.0 222.3 L210.0 219.4 L215.0 215.5 L220.0 210.7 L225.0 204.7 L230.0 197.3 L235.0 188.7 L240.0 178.7 L245.0 167.3 L250.0 154.9 L255.0 141.6 L260.0 127.8 L265.0 114.0 L270.0 100.7 L275.0 88.5 L280.0 77.8 L285.0 69.4 L290.0 63.4 L295.0 60.4 L300.0 60.4 L305.0 63.4 L310.0 69.4 L315.0 77.8 L320.0 88.5 L325.0 100.7 L330.0 114.0 L335.0 127.8 L340.0 141.6 L345.0 154.9 L350.0 167.3 L355.0 178.7 L360.0 188.7 L365.0 197.3 L370.0 204.7 L375.0 210.7 L380.0 215.5 L385.0 219.4 L390.0 222.3 L395.0 224.6 L400.0 226.2 L405.0 227.4 L410.0 228.3 L415.0 228.9 L420.0 229.3 L425.0 229.5 L430.0 229.7 L435.0 229.8 L440.0 229.9 L445.0 229.9 L450.0 230.0 L455.0 230.0 L460.0 230.0 L465.0 230.0 L470.0 230.0 L475.0 230.0 L480.0 230.0 L485.0 230.0 L490.0 230.0 L495.0 230.0 L500.0 230.0 L505.0 230.0 L510.0 230.0 L515.0 230.0 L520.0 230.0 L525.0 230.0 L530.0 230.0 L535.0 230.0 L540.0 230.0"/>
-<line class="peak" x1="297.5" x2="297.5" y1="44" y2="230"/><text class="peak-label" x="305.5" y="52">λmax ≈ 606 nm</text>
+<line class="peak" x1="297.5" x2="297.5" y1="44" y2="230" stroke="var(--copper)"/><text class="peak-label" x="305.5" y="52">λmax ≈ 606 nm</text>
 <line class="axis" x1="40" x2="540" y1="230" y2="230"/><line class="axis" x1="40.0" x2="40.0" y1="230" y2="236"/><text class="tick" x="40.0" y="270" text-anchor="middle">400</text><line class="axis" x1="165.0" x2="165.0" y1="230" y2="236"/><text class="tick" x="165.0" y="270" text-anchor="middle">500</text><line class="axis" x1="290.0" x2="290.0" y1="230" y2="236"/><text class="tick" x="290.0" y="270" text-anchor="middle">600</text><line class="axis" x1="415.0" x2="415.0" y1="230" y2="236"/><text class="tick" x="415.0" y="270" text-anchor="middle">700</text><line class="axis" x1="540.0" x2="540.0" y1="230" y2="236"/><text class="tick" x="540.0" y="270" text-anchor="middle">800</text><rect x="40.0" y="244" width="50.0" height="6" fill="var(--spec-1)"/><rect x="90.0" y="244" width="62.5" height="6" fill="var(--spec-2)"/><rect x="152.5" y="244" width="25.0" height="6" fill="var(--spec-3)"/><rect x="177.5" y="244" width="62.5" height="6" fill="var(--spec-4)"/><rect x="240.0" y="244" width="37.5" height="6" fill="var(--spec-5)"/><rect x="277.5" y="244" width="37.5" height="6" fill="var(--spec-6)"/><rect x="315.0" y="244" width="100.0" height="6" fill="var(--spec-7)"/><rect x="415.0" y="244" width="125.0" height="6" fill="var(--spec-8)"/><text class="tick" x="540" y="292" text-anchor="end">wavelength, nm</text><text class="tick" x="40" y="292">blue passes through</text></svg></div>
       <figcaption class="plate-cap"><span><b>Fig. 02</b> Schematic</span><span>Not to scale. Modeled band shape, not a measurement of this serum</span></figcaption>
     </figure>

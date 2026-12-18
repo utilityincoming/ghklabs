@@ -56,7 +56,7 @@ export function materialPages(index, state) {
   <p class="index"><a href="/materials#${id}">← All materials</a><span>0${i + 1} / 04 · Preview</span></p>
   <div class="material-body">
     <figure>
-      <div class="plate plate-diagram"><img src="/media/index-${id}.svg" width="400" height="400" alt=""></div>
+      <div class="plate plate-diagram"><img src="/media/index-${id}.svg" width="400" height="300" alt="Line drawing of ${name}. Not to scale."></div>
       <figcaption class="plate-cap"><span>0${i + 1} · Index illustration</span><span>Not to scale</span></figcaption>
     </figure>
     <div>

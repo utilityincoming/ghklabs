@@ -1,17 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <defs>
-    <ellipse id="unit" cy="-35" rx="69" ry="116"/>
-    <g id="r0"><use href="#unit"/><use href="#unit" transform="rotate(11.25)"/></g>
-    <g id="r1"><use href="#r0"/><use href="#r0" transform="rotate(22.5)"/></g>
-    <g id="r2"><use href="#r1"/><use href="#r1" transform="rotate(45.0)"/></g>
-    <g id="r3"><use href="#r2"/><use href="#r2" transform="rotate(90.0)"/></g>
-    <g id="r4"><use href="#r3"/><use href="#r3" transform="rotate(180.0)"/></g>
-  </defs>
-  <path fill="#adc6ff" d="M0 0H400V400H0Z"/>
-  <g fill="none" stroke="#0c2374" transform="translate(200 200)">
-    <circle r="173" stroke-dasharray="1 6" opacity=".75"/>
-    <use href="#r4" stroke-width="1.2"/>
-    <path d="M-181 0h16m330 0h16M0-181v16m0 330v16"/>
-    <circle cx="173" r="5" fill="#0c2374" transform="rotate(225)"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <title>Line drawing of AHK-Cu</title>
+  <style>
+    .ink { fill: none; stroke: #071332; stroke-width: 1.4; }
+    .cu { fill: #C9784A; stroke: none; }
+    @media (prefers-color-scheme: dark) {
+      .ink { stroke: #FAFCFF; }
+      .cu { fill: #E8A87C; }
+    }
+  </style>
+  <path class="ink" d="M72 168 H118 L156 118 H248 L286 168 H360"/>
+  <path class="ink" d="M156 118 V214 L214 252"/>
+  <path class="ink" d="M196 196 H248"/>
+  <path class="ink" d="M72 168 l-18-16"/>
+  <circle class="cu" cx="132" cy="178" r="5"/>
 </svg>
