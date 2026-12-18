@@ -6,8 +6,8 @@ Index of Elephant-Goldfish design artifacts for ghklabs. Add a row when a design
 | --- | --- | --- |
 | [webhook-api.md](webhook-api.md) | accepted | HTTP API to register endpoints, publish events, and drain a SQL-backed delivery queue. |
 | [marketing-site.md](marketing-site.md) | accepted | Static product page for outbound delivery. Light page. The attributed blue is `#6c9ef9`, the transmitted color of the 606 nm copper band. |
-| [brand-color.md](brand-color.md) | proposed | Copper Blue No. 02 (`#102FC4`), from the cobalt-blue look of fresh Batch 02 GHK-Cu serum. Brand primitives, semantic light/dark tokens, contrast table. Supersedes the marketing-site color section. |
-| [art-direction.md](art-direction.md) | proposed | Batch 02 laboratory editorial: one ink, hairline structure, classified figures, route characters, and how the renderings were graded. |
+| [brand-color.md](brand-color.md) | accepted | Copper Blue No. 02 (`#102FC4`), from the cobalt-blue look of fresh Batch 02 GHK-Cu serum. Brand primitives, semantic light/dark tokens, contrast table. Supersedes the marketing-site color section. |
+| [art-direction.md](art-direction.md) | accepted; graphics superseded by brand-system.md | Batch 02 laboratory editorial: one ink, hairline structure, classified figures, route characters, and how the renderings were graded. The orbit hero and decorative index circles are retired. |
 | [footer-notebook.md](footer-notebook.md) | accepted | Notebook-close footer: silver hairline, mono seller index, Shop and Policies columns, year line. Wordmark and taglines unchanged. Entity line waits on Gate A. |
 | [storefront.md](storefront.md) | accepted | Next.js and Shopify reseller storefront (merchant of record, dropship) for cosmetic copper-peptide serums and formulator powder, including claim limits, page model, and fulfillment. |
 | [brand-voice.md](brand-voice.md) | accepted | Voice for first storefront copy, plus serum copy in The Ordinary’s page shape and raw copy in Peptaura’s spec-table shape, inside the cosmetic claim class. |
