@@ -77,9 +77,21 @@
   --brand-deep: #0B1E6B;
   --brand-midnight: #071332;
   --brand-silver: #C5CFDA;
+  --brand-silver-ink: #7D8B9C; /* light facet of the favicon, where the page is not behind the mark */
   --brand-tint: #E6EDFF;
   --brand-white: #FAFCFF;
-  --brand-copper: #C9784A;  /* Cu(II), the bound copper — 606 nm band. See docs/designs/brand-color.md. */
+  --brand-copper: #C9784A;   /* Cu(II), bound copper, 606 nm band */
+  --brand-copper-soft: #E8A87C;
+  /* Visible-spectrum data on the absorption chart. Not a brand accent. */
+  --spec-1: #6A3CC8;
+  --spec-2: #2E5BFF;
+  --spec-3: #1AA3C4;
+  --spec-4: #3DAA4A;
+  --spec-5: #D8C93A;
+  --spec-6: #EE9A2E;
+  --spec-7: #DD472E;
+  --spec-8: #7E1F24;
+  --crease: 45deg;
 
   --bg: var(--brand-white);
   --surface: #FFFFFF;
@@ -131,7 +143,7 @@
   --plate: #EEF2F8;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-scheme="light"]) {
     --bg: var(--brand-midnight);
     --surface: #0D1C45;
     --text: var(--brand-white);
@@ -151,10 +163,34 @@
     --signal: #6F8BFF;
     --warn: #F0A050;
     --fail: #FF8A75;
-    --copper: #E8A87C;
+    --copper: var(--brand-copper-soft);
     --shadow-color: #00000059;
     --plate: #0A1838;
   }
+}
+:root[data-scheme="dark"] {
+  --bg: var(--brand-midnight);
+  --surface: #0D1C45;
+  --text: var(--brand-white);
+  --text-muted: #A3AFC2;
+  --accent: #9DB1FF;
+  --accent-hover: #C9D5FF;
+  --action: var(--brand-interactive);
+  --action-hover: #3A5BF0;
+  --on-action: var(--brand-white);
+  --action-disabled: #24356B;
+  --on-action-disabled: var(--brand-silver);
+  --focus: #9DB1FF;
+  --wash: #13245A;
+  --line: #2E4180;
+  --inverse-bg: #040B20;
+  --inverse-text: var(--brand-white);
+  --signal: #6F8BFF;
+  --warn: #F0A050;
+  --fail: #FF8A75;
+  --copper: var(--brand-copper-soft);
+  --shadow-color: #00000059;
+  --plate: #0A1838;
 }
 /* ───────────────────────── Base ───────────────────────── */
 * { box-sizing: border-box; }
@@ -198,9 +234,9 @@ header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom
 header nav a:hover { color: var(--accent); }
 header nav a:hover::after, header nav a[aria-current="page"]::after { transform: scaleX(1); }
 header nav a[aria-current="page"] { color: var(--accent); }
-.brand { display: inline-flex; align-items: center; gap: .5rem; font: 1.9rem/1 var(--serif); letter-spacing: -.045em; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font: 1.9rem/1 var(--serif); letter-spacing: -.045em; }
 .brand span { font-style: italic; }
-.brand-mark { flex: none; border-radius: 4px; overflow: hidden; }
+.brand-mark { flex: none; width: 21px; height: 21px; border-radius: 4px; overflow: hidden; }
 .brand-mark use { width: 21px; height: 21px; }
 header .brand:hover { color: var(--accent); }
 .bag { border: 1px solid var(--line); border-radius: var(--r1); padding-inline: var(--s3); font-size: .95rem; transition: border-color var(--fast) var(--ease); }
@@ -273,10 +309,14 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 .pending { display: inline-flex; align-items: center; gap: var(--s1); font: var(--small)/1.6 var(--mono); color: var(--text-muted); }
 .pending::before { content: ""; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
 
-/* Plates hold renders, illustrations and diagrams on a quiet ground. */
-.plate { background: var(--plate); position: relative; overflow: hidden; }
-.plate img { width: 100%; height: 100%; object-fit: cover; }
-.plate-figure figcaption { justify-content: space-between; border-top: 1px solid var(--line); padding-top: var(--s1); }
+/* Plates hold renders, illustrations and diagrams on a quiet ground.
+   Photographs are 3:2 and cover. Diagrams are 4:3 and meet their viewBox. */
+.plate { background: var(--plate); position: relative; overflow: hidden; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 0; }
+.plate-diagram { aspect-ratio: 4 / 3; }
+.plate img, .plate svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plate img.lineart, .plate-diagram img, .plate-diagram svg { object-fit: contain; }
+.plate-cap { max-width: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s2); margin-top: 0; padding-top: var(--s1); border-top: 1px solid var(--line); font: 400 var(--small)/1.5 var(--mono); color: var(--text-muted); }
+.plate-cap b { font-weight: 400; color: var(--accent); }
 
 /* ───────────────────────── Home ───────────────────────── */
 .hero { align-items: end; min-height: min(calc(100svh - 77px), 920px); padding-block: clamp(var(--s4), 4vw, var(--s8)) 0; }
@@ -302,20 +342,21 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 
 /* Full-bleed Midnight band for the color story. Always dark. */
 .band { margin-top: clamp(var(--s8), 9vw, 160px); padding-block: clamp(var(--s8), 8vw, 140px) var(--s5); border-image: linear-gradient(var(--brand-midnight) 0 0) fill 0 / / 0 100vmax; background: var(--brand-midnight); color: var(--brand-white); --accent: #9DB1FF; --text-muted: #A3AFC2; --line: #24356B; --text: var(--brand-white); }
+.band .plate { background: var(--brand-midnight); color: var(--brand-white); }
 .band .index { margin-bottom: var(--s6); }
 .band h2 { grid-column: 1 / span 5; font-size: clamp(2.6rem, 4.6vw, 4.8rem); }
 .band-copy { grid-column: 1 / span 5; }
 .band-copy p { color: var(--brand-silver); }
 .band-figure { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: end; }
 .band .strip { grid-column: 1 / -1; margin-top: clamp(var(--s6), 6vw, var(--s12)); }
-.band .strip .plate { aspect-ratio: 16 / 5; background: #0B1E6B; }
+.band .strip .plate { aspect-ratio: 3 / 2; }
 .band .strip img { object-position: 50% 62%; }
 .spectrum { width: 100%; height: auto; overflow: visible; font: 14px var(--mono); }
 .spectrum .axis { stroke: currentColor; stroke-width: 1; opacity: .5; }
 .spectrum .tick { fill: #A3AFC2; }
 .spectrum .curve { fill: none; stroke: #9DB1FF; stroke-width: 2; }
 .spectrum .area { fill: #2446E8; opacity: .22; }
-.spectrum .peak { stroke: #FAFCFF; stroke-dasharray: 2 4; }
+.spectrum .peak { stroke: var(--copper); stroke-width: 1.5; }
 .spectrum .peak-label { fill: #FAFCFF; }
 
 /* Lot ledger */
@@ -334,8 +375,7 @@ th { font: var(--small)/1.5 var(--mono); color: var(--text-muted); font-weight: 
 .pdp { padding-top: clamp(var(--s3), 3vw, var(--s6)); align-items: start; }
 .gallery { grid-column: 1 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(var(--s1), 1vw, var(--s2)); }
 .gallery figure:first-child { grid-column: 1 / -1; }
-.gallery .plate { aspect-ratio: 4 / 5; }
-.gallery figure:first-child .plate { aspect-ratio: 5 / 4; }
+.gallery .plate, .gallery figure:first-child .plate { aspect-ratio: 3 / 2; }
 .gallery figure:first-child img { object-position: 50% 55%; }
 .buy { grid-column: 9 / -1; position: sticky; top: 104px; padding-top: var(--s2); }
 .buy h1 { font-size: clamp(2.6rem, 4.6vw, 5rem); margin-bottom: var(--s2); }
@@ -376,7 +416,7 @@ button[type=submit] { min-width: 9em; }
 .powder-reference { grid-column: 1 / span 6; }
 .ingredient-facts { margin-top: var(--s4); }
 .ingredient-facts h2 { font-size: clamp(2rem, 3vw, 3rem); }
-.datasheet .plate { aspect-ratio: 4 / 3; border: 1px solid var(--line); background: var(--surface); }
+.datasheet .plate { aspect-ratio: 4 / 3; }
 .datasheet .plate::before, .datasheet .plate::after { content: ""; position: absolute; width: 18px; height: 18px; border: 0 solid var(--accent); z-index: 1; }
 .datasheet .plate::before { top: 12px; left: 12px; border-top-width: 1px; border-left-width: 1px; }
 .datasheet .plate::after { bottom: 12px; right: 12px; border-bottom-width: 1px; border-right-width: 1px; }
@@ -402,7 +442,7 @@ img.lineart { mix-blend-mode: multiply; }
 .evidence-tag { display: inline-flex; gap: var(--s1); align-items: center; font: var(--small)/1.5 var(--mono); color: var(--accent); margin-bottom: var(--s2); }
 .evidence-tag::before { content: ""; width: 10px; height: 10px; background: var(--accent); }
 .evidence-tag[data-class=human]::before { border-radius: 50%; }
-.evidence-tag[data-class=lab]::before { transform: rotate(45deg) scale(.8); }
+.evidence-tag[data-class=lab]::before { transform: rotate(var(--crease)) scale(.8); }
 .evidence-tag[data-class=product]::before { background: none; border: 1px solid var(--accent); }
 .diagram { margin-block: var(--s5); }
 .diagram .plate { padding: clamp(var(--s3), 4vw, var(--s6)); background: var(--plate); }
@@ -454,8 +494,9 @@ main > .lot-line { margin: 0 0 var(--s4); display: grid; grid-template-columns: 
 /* ───────────────────────── Dark-mode image grounds ───────────────────────── */
 @media (prefers-color-scheme: dark) {
   /* Line art is drawn dark on light; invert it so it reads on Midnight. */
-  img.lineart { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) brightness(.95); }
+  :root:not([data-scheme="light"]) img.lineart { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) brightness(.95); }
 }
+:root[data-scheme="dark"] img.lineart { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) brightness(.95); }
 
 /* ───────────────────────── Responsive ───────────────────────── */
 @media (max-width: 1100px) {
@@ -472,12 +513,12 @@ main > .lot-line { margin: 0 0 var(--s4); display: grid; grid-template-columns: 
   .hero { min-height: 0; padding-top: var(--s3); row-gap: var(--s3); }
   .hero-copy { padding-block: var(--s2) 0; }
   .hero-figure { margin-inline: calc(-1 * var(--gutter)); }
-  .hero-figure .plate { min-height: 0; aspect-ratio: 4 / 5; max-height: 74svh; }
+  .hero-figure .plate { min-height: 0; aspect-ratio: 3 / 2; max-height: 74svh; }
   .hero-figure figcaption { padding-inline: var(--gutter); }
-  .band .strip .plate { aspect-ratio: 16 / 9; }
+  .band .strip .plate { aspect-ratio: 3 / 2; }
   .ledger-wrap, .detail-row { grid-template-columns: minmax(0, 1fr); }
   .buy { position: static; }
-  .gallery figure:first-child .plate { aspect-ratio: 4 / 5; }
+  .gallery figure:first-child .plate { aspect-ratio: 3 / 2; }
   .pdp .buy { order: -1; }
   .detail-row h2 { margin-bottom: var(--s3); }
   .cards { grid-template-columns: minmax(0, 1fr); }
@@ -536,48 +577,6 @@ main > .policy:first-child, main > .status-page:first-child { margin-top: calc(-
 .lot-record code { font: var(--small)/1.6 var(--mono); }
 .ledger td { overflow-wrap: anywhere; }
 
-/* Orbit — the circular crop is decorative, separate from the absorption plot. */
-body[data-route="/"] header, .orbit {
-  background: var(--brand-signature);
-  color: white;
-  --accent: #d1dcff;
-  --accent-hover: white;
-  --line: #8a9be8;
-  --text-muted: #d1dcff;
-  --wash: #203ea9;
-}
-body[data-route="/"] main { padding-top: 0; }
-.orbit {
-  display: grid;
-  align-items: center;
-  grid-template-columns: 44% 1fr;
-  gap: 5%;
-  padding-block: clamp(42px, 5vw, 88px);
-  box-shadow: 0 0 0 100vmax var(--brand-signature);
-  clip-path: inset(0 -100vmax);
-  margin-bottom: var(--s5);
-}
-.orbit-art { display: grid; place-items: center; aspect-ratio: 1; position: relative; }
-.orbit-art img { width: 63%; height: 63%; object-fit: cover; border-radius: 50%; }
-.orbit-art svg { position: absolute; inset: 0; width: 100%; color: var(--accent); }
-.orbit h1 { font-size: clamp(4rem, 7.6vw, 8.5rem); line-height: .95; }
-.orbit nav { display: grid; gap: 0; margin-block: var(--s3) var(--s1); border-bottom: 1px solid var(--line); }
-.orbit nav a {
-  display: grid;
-  grid-template-columns: 9% 46% 1fr auto;
-  font-size: .9rem;
-  padding-block: var(--s2);
-  text-decoration: none;
-  color: white;
-  border-top: 1px solid var(--line);
-}
-.orbit nav strong { font: clamp(2rem,3.1vw,3.6rem)/1 var(--serif); }
-.orbit nav span { font: var(--small) var(--mono); color: var(--accent); }
-.orbit nav a::after, .collection h2 a::after { content: "↗"; font: 1.5rem var(--sans); }
-.orbit nav a:hover, .orbit nav a:focus-visible { background: #ffffff14; }
-.orbit a:focus-visible, body[data-route="/"] header a:focus-visible { outline: 2px solid white; }
-.orbit > div > a { font-size: .94rem; }
-
 /* Collection */
 .collection-head { display: flex; align-items: end; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s5); }
 .collection-head h1 { margin: 0; line-height: .96; }
@@ -588,6 +587,7 @@ body[data-route="/"] main { padding-top: 0; }
 .collection .kicker { border-top: 1px solid var(--line); margin-block: var(--s3) var(--s1); padding-top: var(--s2); }
 .collection h2 { font-size: clamp(2.6rem,4vw,4rem); }
 .collection h2 a { display: flex; justify-content: space-between; text-decoration: none; }
+.collection h2 a::after { content: "↗"; font: 1.5rem var(--sans); }
 .collection h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 
 /* Vanity */
@@ -598,17 +598,10 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 @media (min-width: 861px) {
   body[data-route="/shop/serum"] .buy { grid-column: 1 / 6; grid-row: 1; }
   body[data-route="/shop/serum"] .gallery { grid-column: 7 / -1; }
-  body[data-route="/shop/serum"] .gallery figure:first-child .plate { aspect-ratio: 1; }
+  body[data-route="/shop/serum"] .gallery figure:first-child .plate { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 860px) {
-  .orbit, .collection { grid-template-columns: 1fr; gap: var(--s4); }
-  .orbit { padding-block: var(--s3); }
-  .orbit figure { width: min(100%, 360px); margin-inline: auto; }
-  .orbit figcaption { justify-content: center; font-size: .71rem; }
-  .orbit-art { width: min(64vw, 260px); margin: auto; }
-  .orbit h1 { font-size: clamp(3.3rem, 15vw, 5rem); }
-  .orbit nav a { padding-block: 12px; font-size: .8rem; grid-template-columns: 10% 41% 1fr auto; }
-  .orbit nav strong { font-size: 1.75rem; }
+  .collection { grid-template-columns: 1fr; gap: var(--s4); }
   .collection-head { display: block; margin-bottom: var(--s3); }
   .collection-head p { margin-top: var(--s3); }
 }
@@ -761,39 +754,23 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 .support h2 { font-size: clamp(2rem, 3.2vw, 3.5rem); }
 .support a { overflow-wrap: anywhere; }
 
-/* Hero-lab cutaways. Solid schematic over a cropped bottle render.
-   Fig. 04 on the home page stays thin line art and is not styled here.
-   At 860px the 4:3 art stacks full width above the copy; the legend stays HTML. */
+/* Cutaway hero. Fig. 04 stays thin line art and is not styled here.
+   The raster is covered and positioned to drop the shoulder. No leader lines. */
 .cutaway {
   display: grid;
-  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
-  gap: clamp(var(--s4), 4vw, var(--s8));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s8);
   align-items: start;
 }
 .cutaway-art {
-  position: relative;
+  display: grid;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--plate);
 }
-.cutaway-art img {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 296%;
-  height: 263%;
-  max-width: none;
-  max-height: none;
-  object-fit: fill;
-  object-position: left bottom;
-}
-.cutaway-art svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--text);
-}
+.cutaway-art img, .cutaway-art svg { grid-area: 1 / 1; width: 100%; height: 100%; }
+.cutaway-art img { object-fit: cover; object-position: 46% 78%; }
+.cutaway-art svg { color: var(--text); object-fit: fill; }
 .cutaway-art svg * { vector-effect: non-scaling-stroke; }
 .cutaway-copy {
   display: grid;
@@ -801,7 +778,7 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
   gap: var(--s4);
   align-items: start;
 }
-.cutaway h1 { font-size: clamp(3.2rem, 6vw, 6rem); line-height: .95; }
+.cutaway h1 { font-size: clamp(3.5rem, 5.2vw, 7rem); line-height: .95; }
 .cutaway nav { display: grid; margin-block: var(--s3) var(--s1); border-bottom: 1px solid var(--line); }
 .cutaway nav a {
   display: grid;
@@ -819,20 +796,32 @@ body[data-route="/shop/serum"] .buy h1 { font-size: clamp(3.55rem,5.6vw,6rem); l
 .cutaway nav span { font: var(--small) var(--mono); color: var(--accent); }
 .cutaway nav a::after { content: "↗"; font: 1.25rem var(--sans); }
 .cutaway-legend {
-  list-style: none;
+  list-style: decimal;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 1.2rem;
   border-top: 1px solid var(--line);
-  font: 13px/1.45 var(--mono);
+  font: 400 var(--small)/1.45 var(--mono);
+  color: var(--text-muted);
 }
 .cutaway-legend li { padding-block: 10px; border-bottom: 1px solid var(--line); }
-.lab-index { display: grid; gap: var(--s3); }
-.lab-index article { border-top: 1px solid var(--line); padding-top: var(--s3); }
-.lab-index h2 { font-size: var(--sub); }
-@media (max-width: 860px) {
+.lab-frames { display: grid; gap: var(--s4); }
+.lab-frames iframe { width: 100%; height: 720px; border: 1px solid var(--line); background: var(--bg); }
+.scheme-toggle { margin: 0 0 var(--s4); }
+@media (max-width: 1040px) {
   .cutaway, .cutaway-copy { grid-template-columns: minmax(0, 1fr); }
   .cutaway-art { width: 100%; }
+  .cutaway-legend li { border-left: 2px solid var(--copper); padding-left: var(--s2); }
 }
+.brand-sheet section { margin-top: var(--s8); }
+.mark-row, .icon-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s4); }
+.tab-chip { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line); }
+.tab-chip.light { background: #fff; }
+.tab-chip.chrome { background: #f1f3f4; }
+.tab-chip.night { background: var(--brand-midnight); }
+.mark-row figure, .icon-row figure { margin: 0; }
+.clear-space { display: inline-block; padding: 16px; border: 1px solid var(--line); }
+.brand-tick li { border-left: 2px solid var(--copper); padding-left: var(--s2); }
+.caption-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s4); }
 #certificate-guide { scroll-margin-top: 112px; }
 #lot-lookup { padding: var(--s3); background: var(--wash); margin-bottom: var(--s3); overflow-wrap: anywhere; }
 #lot-lookup .capture-row { margin: 0; }

@@ -43,12 +43,14 @@
   <main id="main" tabindex="-1">
 <section class="pdp datasheet grid">
   <div class="powder-reference">
+  <!-- The powder plate stays thin line art: no fills, no callouts.
+       The hero cutaway is a separate register. Do not converge the two. -->
   <figure class="plate-figure">
-    <div class="plate"><img class="lineart" src="/media/04-ghk-cu-illustration-b02.webp"
+    <div class="plate plate-diagram"><img class="lineart" src="/media/04-ghk-cu-illustration-b02.webp"
       srcset="/media/04-ghk-cu-illustration-b02-768.webp 768w, /media/04-ghk-cu-illustration-b02.webp 1536w"
       sizes="(max-width: 860px) 100vw, 48vw" width="1536" height="1024" fetchpriority="high"
       alt="Structural drawing of GHK-Cu: glycine, histidine and lysine, with copper held by three nitrogen atoms"></div>
-    <figcaption><span><b>Fig. 01</b> Scientific illustration</span><span>Glycyl-L-histidyl-L-lysine copper</span></figcaption>
+    <figcaption class="plate-cap"><span><b>Fig. 01</b> Scientific illustration</span><span>Not to scale · Glycyl-L-histidyl-L-lysine copper</span></figcaption>
   </figure>
   <section class="ingredient-facts">
   <h2>Ingredient identity</h2>
@@ -88,8 +90,8 @@
   <p role="status"></p>
 </form>
       <aside class="merchant-details" aria-label="Merchant details">
-        <a href="/legal/terms"><img src="/media/merchant-receipt.svg" width="24" height="24" alt="">Sold by GHK Labs</a>
-        <span class="preview-only"><img src="/media/payment-card.svg" width="24" height="24" alt="">No payment at signup</span>
+        <a href="/legal/terms"><img src="/media/merchant-receipt.svg" width="24" height="24" alt="Seller receipt">Sold by GHK Labs</a>
+        <span class="preview-only"><img src="/media/payment-card.svg" width="24" height="24" alt="Payment card">No payment at signup</span>
       </aside>
     </div>
     <a class="volume-link" href="#inquiry">Need more than 5 g? Ask about bulk powder ↓</a>

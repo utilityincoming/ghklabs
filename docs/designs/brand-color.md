@@ -67,4 +67,4 @@ One blue does the work. No gradients, glows or neon. Photography stays as shot. 
 
 ## Icon and browser chrome
 
-The favicon set (`favicon.svg`, `favicon.ico`, `media/copper-blue-touch.png`) keeps the Powder Paper fold on a Midnight tile, with a Laboratory Silver facet, a Signature Blue facet and the copper mark. The three files are rendered from the SVG together; bump the `?v=` tag on the SVG link when it changes. Each page sets `theme-color` to Clinical White in light mode and Midnight in dark mode.
+Icons, the mark, and the manifest are specified in [brand-system.md](brand-system.md). Each page sets `theme-color` to Clinical White in light mode and Midnight in dark mode.

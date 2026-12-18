@@ -7,6 +7,11 @@
   <meta name="description" content="Hero lab, section. Wall, fill boundary, copper fill line, and a 30 mL bracket. Not the live home hero.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/mask-icon.svg" color="#102FC4">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/config.js"></script>
   <script defer src="/layout.js"></script>
@@ -21,11 +26,13 @@
     <p class="kicker"><a href="/hero-lab/">Hero lab</a> · D2 · Section</p>
     <section class="cutaway" aria-labelledby="hero-title">
       <figure>
-        <div class="cutaway-art">
+        <div class="plate plate-diagram cutaway-art">
           <img src="/media/06-serum-macro-b02.webp" srcset="/media/06-serum-macro-b02-640.webp 640w, /media/06-serum-macro-b02-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 44vw" width="1536" height="1024" alt="Blue serum in glass, cropped below the shoulder. The sample lot code is outside the frame." fetchpriority="high">
           <!-- Hero diagram, solid schematic: 1px strokes, dashed hatching, dimension bracket.
                Fig. 04 on the home page stays thin line art, with no fills and no callouts. Do not converge the two. -->
-          <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1" role="img">
+            <title>Serum bottle section, not to scale</title>
+            <desc>A section through the bottle showing the 30 mL fill volume, the glass dropper, and the Copper Tripeptide-1 label. Not to scale.</desc>
             <g vector-effect="non-scaling-stroke">
               <line x1="214" y1="88" x2="214" y2="252"/>
               <line x1="232" y1="88" x2="232" y2="252"/>
@@ -52,7 +59,7 @@
             </g>
           </svg>
         </div>
-        <figcaption><span><b>Fig. D2</b> Diagram</span><span>Section</span></figcaption>
+        <figcaption class="plate-cap"><span><b>Fig. D2</b> Diagram</span><span>Not to scale · Section</span></figcaption>
       </figure>
       <div class="cutaway-copy">
         <div>
@@ -62,14 +69,14 @@
           <nav aria-label="Choose a format">
             <a href="/shop/serum?source=home"><span>01</span><span class="cutaway-cta"><strong>Serum</strong><em>Daily skin care</em></span></a>
             <a href="/materials"><span>02</span><span class="cutaway-cta"><strong>Materials</strong><em>For formulators</em></span></a>
+            <a href="/shop"><span>03</span><span class="cutaway-cta"><strong>Compare formats</strong></span></a>
           </nav>
-          <a href="/shop">Compare formats</a>
         </div>
         <ol class="cutaway-legend">
-          <li>1 · 30 mL target fill</li>
-          <li>2 · Glass dropper</li>
-          <li>3 · Copper Tripeptide-1 label</li>
-          <li>4 · Glass wall</li>
+          <li>30 mL target fill</li>
+          <li>Glass dropper</li>
+          <li>Copper Tripeptide-1 label</li>
+          <li>Glass wall</li>
         </ol>
       </div>
     </section>
@@ -80,5 +87,13 @@
 <a href="/legal/privacy">Privacy</a>
 <a href="/legal/terms">Terms</a>
 <a href="/legal/raw-material-notice">Raw material notice</a></nav></footer>
+  <script>
+    const scheme = new URLSearchParams(location.search).get("scheme");
+    if (scheme) document.documentElement.dataset.scheme = scheme;
+    addEventListener("message", (event) => {
+      if (event.origin !== location.origin) return;
+      if (event.data && event.data.type === "scheme") document.documentElement.dataset.scheme = event.data.scheme;
+    });
+  </script>
 </body>
 </html>

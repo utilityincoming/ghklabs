@@ -7,6 +7,11 @@
   <meta name="description" content="Three cutaway readings of the serum bottle. The live home hero is unchanged. No variant is selected.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/mask-icon.svg" color="#102FC4">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/config.js"></script>
   <script defer src="/layout.js"></script>
@@ -20,22 +25,29 @@
   <main id="main" tabindex="-1">
     <p class="kicker">Hero lab</p>
     <h1>Three diagrams.<br><em>No selection.</em></h1>
-    <p>The home hero is still the orbit crop. These pages read the same bottle as a schematic. Fig. 04 on the home page stays thin line art. Copper, when it appears, is only the fill line.</p>
-    <div class="lab-index">
-      <article>
-        <h2><a href="/hero-lab/d1-keyed-legend">D1 · Keyed legend</a></h2>
-        <p>Art in a 4:3 box, copy to the right. Three markers in the SVG: fill, dropper, label edge. The legend is an ordered list beside the copy.</p>
-      </article>
-      <article>
-        <h2><a href="/hero-lab/d2-section">D2 · Section</a></h2>
-        <p>D1 plus the wall, a dashed inner boundary, one copper fill line, and a 30 mL bracket. Four callouts.</p>
-      </article>
-      <article>
-        <h2><a href="/hero-lab/d3-exploded">D3 · Exploded</a></h2>
-        <p>Cap, dropper, body, and label, 16 units apart, on a 1-3 dashed axis. No fill line. The figcaption says the volume is on the label.</p>
-      </article>
+    <p>The home hero is the section cutaway. These frames keep the other two readings beside it. Fig. 04 stays thin line art. Copper, when a frame has a fill line, is only that line.</p>
+    <button class="button scheme-toggle" type="button" id="scheme-toggle">Dark field</button>
+    <div class="lab-frames">
+      <iframe title="D1 keyed legend" src="/hero-lab/d1-keyed-legend.html"></iframe>
+      <iframe title="D2 section" src="/hero-lab/d2-section.html"></iframe>
+      <iframe title="D3 exploded" src="/hero-lab/d3-exploded.html"></iframe>
     </div>
+    <p><a href="/hero-lab/d1-keyed-legend">D1 · Keyed legend</a> <a href="/hero-lab/d2-section">D2 · Section</a> <a href="/hero-lab/d3-exploded">D3 · Exploded</a></p>
   </main>
+  <script>
+    const frames = [...document.querySelectorAll(".lab-frames iframe")];
+    const toggle = document.getElementById("scheme-toggle");
+    let dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    function paint() {
+      const scheme = dark ? "dark" : "light";
+      document.documentElement.dataset.scheme = scheme;
+      toggle.textContent = dark ? "Light field" : "Dark field";
+      for (const frame of frames) frame.contentWindow?.postMessage({ type: "scheme", scheme }, location.origin);
+    }
+    toggle.addEventListener("click", () => { dark = !dark; paint(); });
+    for (const frame of frames) frame.addEventListener("load", paint);
+    paint();
+  </script>
   <footer data-site-footer><div><a class="brand" href="/" aria-label="GHK Labs home"><svg class="brand-mark" width="21" height="21" aria-hidden="true"><use href="/brand/mark.svg#mark"/></svg>GHK<span>Labs</span></a><p>Copper Tripeptide-1 for the look and feel of skin</p></div><nav aria-label="Footer"><a href="/shop">Shop</a><a href="/legal/shipping">Shipping</a>
 <a href="/legal/returns">Returns</a>
 <a href="/legal/cosmetic-disclaimer">Cosmetic disclaimer</a>

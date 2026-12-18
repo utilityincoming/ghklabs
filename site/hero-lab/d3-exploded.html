@@ -7,6 +7,11 @@
   <meta name="description" content="Hero lab, exploded. Cap, dropper, body, and label on a dashed axis. Not the live home hero.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/mask-icon.svg" color="#102FC4">
+  <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/config.js"></script>
   <script defer src="/layout.js"></script>
@@ -21,15 +26,17 @@
     <p class="kicker"><a href="/hero-lab/">Hero lab</a> · D3 · Exploded</p>
     <section class="cutaway" aria-labelledby="hero-title">
       <figure>
-        <div class="cutaway-art">
+        <div class="plate plate-diagram cutaway-art">
           <img src="/media/06-serum-macro-b02.webp" srcset="/media/06-serum-macro-b02-640.webp 640w, /media/06-serum-macro-b02-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 44vw" width="1536" height="1024" alt="Blue serum in glass, cropped below the shoulder. The sample lot code is outside the frame." fetchpriority="high">
           <!-- Hero diagram, solid schematic: 1px strokes, stacked parts, dashed axis.
                Fig. 04 on the home page stays thin line art, with no fills and no callouts. Do not converge the two.
                No fill line in this variant, so copper is not used. -->
-          <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none" stroke="currentColor" stroke-width="1" role="img">
+            <title>Exploded serum bottle, not to scale</title>
+            <desc>Cap, glass dropper, bottle body, and the Copper Tripeptide-1 label separated on a dashed axis. The fill volume is named on the label. Not to scale.</desc>
             <g stroke-width="1" vector-effect="non-scaling-stroke">
               <line x1="64" y1="16" x2="64" y2="288" stroke-dasharray="1 3"/>
-              <rect x="140" y="16" width="120" height="46" rx="8"/>
+              <rect x="140" y="16" width="120" height="46"/>
               <path d="M184 86 h32 v8 h-8 v42 h-16 v-42 h-8 z"/>
               <path d="M168 152 h64 v16 h-64 z M150 168 h100 v56 h-100 z"/>
               <rect x="162" y="240" width="96" height="48"/>
@@ -43,7 +50,7 @@
             </g>
           </svg>
         </div>
-        <figcaption><span><b>Fig. D3</b> Diagram</span><span>Volume shown on the label, not the body</span></figcaption>
+        <figcaption class="plate-cap"><span><b>Fig. D3</b> Diagram</span><span>Not to scale. Volume shown on the label, not the body</span></figcaption>
       </figure>
       <div class="cutaway-copy">
         <div>
@@ -53,14 +60,14 @@
           <nav aria-label="Choose a format">
             <a href="/shop/serum?source=home"><span>01</span><span class="cutaway-cta"><strong>Serum</strong><em>Daily skin care</em></span></a>
             <a href="/materials"><span>02</span><span class="cutaway-cta"><strong>Materials</strong><em>For formulators</em></span></a>
+            <a href="/shop"><span>03</span><span class="cutaway-cta"><strong>Compare formats</strong></span></a>
           </nav>
-          <a href="/shop">Compare formats</a>
         </div>
         <ol class="cutaway-legend">
-          <li>1 · Cap</li>
-          <li>2 · Glass dropper</li>
-          <li>3 · Bottle body</li>
-          <li>4 · Copper Tripeptide-1 label</li>
+          <li>Cap</li>
+          <li>Glass dropper</li>
+          <li>Bottle body</li>
+          <li>Copper Tripeptide-1 label</li>
         </ol>
       </div>
     </section>
@@ -71,5 +78,13 @@
 <a href="/legal/privacy">Privacy</a>
 <a href="/legal/terms">Terms</a>
 <a href="/legal/raw-material-notice">Raw material notice</a></nav></footer>
+  <script>
+    const scheme = new URLSearchParams(location.search).get("scheme");
+    if (scheme) document.documentElement.dataset.scheme = scheme;
+    addEventListener("message", (event) => {
+      if (event.origin !== location.origin) return;
+      if (event.data && event.data.type === "scheme") document.documentElement.dataset.scheme = event.data.scheme;
+    });
+  </script>
 </body>
 </html>

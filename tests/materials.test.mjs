@@ -104,7 +104,7 @@ test("each index illustration follows the same material through shop, index and 
       assert.ok(surface.includes(`0${i + 1} · Index illustration`));
     }
     const art = read(path);
-    assert.doesNotMatch(art, /<script|<text|<image|href="(?!#)/i);
+    assert.doesNotMatch(art, /<script|<text[\s>]|<image|href="(?!#)/i);
     scan(art);
   }
   for (const pack of ["R1", "R2"]) {

@@ -1,6 +1,6 @@
 # Hero cutaway lab
 
-Status: proposed. The live home hero stays the orbit crop. These pages do not replace it and do not pick a variant.
+Status: accepted for the lab. The live home hero is the section cutaway (D2), as specified in [brand-system.md](brand-system.md). The lab keeps all three readings and does not pick a second variant.
 
 ## Register
 
@@ -23,4 +23,4 @@ Copper appears once per variant, and only as the fill line. Every other stroke a
 
 ## Mobile
 
-At the storefront break, 860px, the 4:3 art stacks full width above the copy. The legend stays an ordered list with the copy.
+Below 1040px the art stacks full width above the copy, and the legend becomes a numbered list with a 2px copper tick. There are no leader lines.
