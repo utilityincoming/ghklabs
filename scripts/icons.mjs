@@ -190,16 +190,15 @@ export function main() {
   const mark = readFileSync(join(site, "brand/mark.svg"), "utf8");
   const optical = readFileSync(join(site, "brand/mark-16.svg"), "utf8");
   copyFileSync(join(site, "brand/mark.svg"), join(site, "favicon.svg"));
+  copyFileSync(join(site, "brand/mask-icon.svg"), join(site, "mask-icon.svg"));
   writePng("favicon-16.png", rasterize(optical, 16), 16);
   writePng("favicon-32.png", rasterize(mark, 32), 32);
   writePng("icon-192.png", rasterize(mark, 192), 192);
   writePng("icon-512.png", rasterize(mark, 512), 512);
   writePng("icon-maskable-512.png", rasterize(mark, 512, { scale: 0.6, background: MIDNIGHT }), 512);
   writePng("apple-touch-icon.png", rasterize(mark, 180, { scale: 0.7, background: MIDNIGHT }), 180);
-  for (const stale of ["favicon.ico", "media/copper-blue-touch.png"]) {
-    const file = join(site, stale);
-    if (existsSync(file)) unlinkSync(file);
-  }
+  const retired = join(site, "favicon.ico");
+  if (existsSync(retired)) unlinkSync(retired);
   const digest = createHash("sha256").update(readFileSync(join(site, "favicon-16.png"))).digest("hex").slice(0, 12);
   console.log(`icons written (${digest})`);
 }
