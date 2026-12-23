@@ -34,6 +34,35 @@ def storefront(route):
     return route.fulfill(path=file)
 
 
+def check_editorial(page):
+    page.goto(ORIGIN + "/materials/ghk-cu-acetate")
+    switcher = page.get_by_role("navigation", name="Compare materials")
+    for i in (1, 2, 3, 0):
+        link = switcher.locator("a").nth(i)
+        name = link.inner_text().strip()
+        route = link.get_attribute("href")
+        link.click()
+        expect(page).to_have_url(ORIGIN + route)
+        expect(page.locator("h1")).to_have_text(name)
+        expect(switcher.locator("[aria-current]")).to_have_text(name)
+        expect(page.locator(".specimen-photo figcaption img")).to_have_attribute(
+            "src", "/media/index-" + route.split("/")[-1] + ".svg"
+        )
+        expect(page.locator("#ordering")).to_contain_text(name)
+
+    page.goto(ORIGIN + "/about")
+    links = page.locator(".story-links a")
+    for i, route in enumerate(("/science#molecule", "/shop/serum", "/shop/powder")):
+        expect(links.nth(i)).to_have_attribute("href", route)
+
+    for topic in ("lots", "orders", "returns", "safety", "alerts"):
+        page.goto(ORIGIN + "/support#" + topic)
+        expect(page.locator(".answers details[open]")).to_have_attribute("id", topic)
+    page.locator("#safety summary").press("Enter")
+    expect(page.locator("#safety p")).to_be_visible()
+    expect(page.locator("#alerts p")).to_be_hidden()
+
+
 def check_journal(page):
     for route, chapter in [("/science", "#color"), ("/quality", "#certificate-guide")]:
         page.goto(ORIGIN + route)
@@ -145,6 +174,7 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.route("**/*", storefront)
+            check_editorial(page)
             check_journal(page)
             check_formats(page)
             check_alerts(page)
@@ -154,6 +184,9 @@ if __name__ == "__main__":
             print(f"Passed at {width}px with motion preference {motion}")
         page = browser.new_page(java_script_enabled=False)
         page.route("**/*", storefront)
+        page.goto(ORIGIN + "/support")
+        page.locator("#lots summary").click()
+        expect(page.locator("#lots p")).to_be_visible()
         page.goto(ORIGIN + "/alerts")
         page.select_option("select[name=sku]", "R2")
         page.fill("#email", "native@example.invalid")

@@ -146,6 +146,20 @@
     dialog.onclick = (e) => {
       if (e.target === dialog) dialog.close();
     };
+  // Links from receipts, policies and lot records should reveal the relevant answer.
+  const answers = document.querySelector(".support-page .answers");
+  if (answers) {
+    function revealTopic() {
+      const topic = get(location.hash.slice(1));
+      if (topic?.parentElement === answers && topic.matches("details")) {
+        topic.open = true;
+        topic.scrollIntoView({ block: "nearest", behavior: "instant" });
+      }
+    }
+    revealTopic();
+    window.addEventListener("hashchange", revealTopic);
+  }
+
   // Keep the current chapter in view without moving the document or keyboard focus.
   const chapters = document.querySelector(".chapters ol");
   if (chapters) {
