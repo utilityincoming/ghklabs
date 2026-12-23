@@ -1,0 +1,125 @@
+@font-face {
+  font-display: swap;
+  font-family: Instrument;
+  src: url(italic.woff);
+  font-style: italic;
+}
+.eclipse header {
+  background: transparent;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  color: white;
+  border-bottom: 1px solid #ffffff29;
+}
+.eclipse nav a:hover,
+.eclipse #products:hover {
+  color: #93bdff;
+}
+.eclipse #switcher {
+  color: var(--ink);
+}
+.eclipse .notify {
+  border-color: #ffffff95;
+}
+.eclipse .notify:hover,
+.night .cta {
+  background: white;
+  color: var(--ink);
+}
+.eclipse #science,
+.eclipse #faq {
+  color: white;
+  background: #070e23;
+  --line: #ffffff45;
+}
+.eclipse #science em,
+.eclipse #science .key span {
+  color: #8ebbff;
+}
+.eclipse .art {
+  background-image: url(serum-1080.webp);
+  background-position: right;
+}
+.eclipse footer {
+  background: #020419;
+}
+.eclipse .textlink:hover,
+.formats button:hover {
+  color: #b3cfff;
+}
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.1vw 2vw 2.5vw;
+}
+.intro h1 {
+  margin: 0;
+  font-size: 7.7vw;
+  letter-spacing: -0.077em;
+}
+.intro h1 span {
+  color: var(--blue);
+}
+.intro button {
+  border-bottom: 1px solid;
+  padding: 6px 0;
+  gap: 1.2vw;
+  align-self: flex-end;
+  font-size: clamp(15px, 1.15vw, 26px);
+}
+.intro button:hover {
+  color: var(--blue);
+}
+.round {
+  display: grid;
+  place-items: center;
+  background: white;
+  width: clamp(54px, 5vw, 94px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-top: auto;
+  transition: 0.3s;
+}
+.round svg {
+  transform: rotate(-45deg);
+  width: 46%;
+  height: 46%;
+}
+@media (max-width: 760px) {
+  .eclipse #menu span {
+    background: white;
+  }
+  .eclipse nav {
+    background: #020419;
+  }
+  .intro {
+    padding: 22px 1vw;
+    gap: 18px;
+  }
+  .intro h1 {
+    font-size: 10vw;
+    max-width: 5em;
+  }
+  .intro button {
+    font-size: 13px;
+    white-space: nowrap;
+    align-self: center;
+  }
+  .intro svg {
+    width: 16px;
+  }
+  .round {
+    width: 46px;
+  }
+}
+.round {
+  height: clamp(54px, 5vw, 94px);
+  flex: none;
+}
+@media (max-width: 760px) {
+  .round {
+    height: 46px;
+  }
+}

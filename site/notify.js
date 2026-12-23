@@ -12,7 +12,10 @@ export function bindNotify(form) {
   const status = form.querySelector('[role="status"]');
   const button = form.querySelector('button[type="submit"]');
   form.addEventListener("change", event => {
-    if (event.target.name === "sku") status.textContent = "";
+    if (event.target.name === "sku") {
+      status.textContent = "";
+      delete status.dataset.state;
+    }
   });
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -21,6 +24,9 @@ export function bindNotify(form) {
     const fields = material ? { material, source } : { sku, source };
     track("notify_submit", fields);
     button.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    status.dataset.state = "pending";
+    status.textContent = "Saving your request…";
     try {
       const { notifyEndpoint, supportEmail } = window.storefront;
       if (!notifyEndpoint) {
@@ -37,12 +43,15 @@ export function bindNotify(form) {
       });
       if (!response.ok || !(await response.json()).ok) throw Error("Capture failed");
       const item = material ? document.querySelector("h1").textContent : { P1: "Serum", R1: "Powder · 1 g", R2: "Powder · 5 g" }[sku];
+      status.dataset.state = "success";
       status.textContent = item + " — " + success;
       form.elements.email.value = "";
       track("notify_success", fields);
     } catch {
+      status.dataset.state = "error";
       status.textContent = failure();
     } finally {
+      form.removeAttribute("aria-busy");
       button.disabled = false;
     }
   });

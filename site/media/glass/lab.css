@@ -1,0 +1,259 @@
+.figure {
+  position: relative;
+  overflow: hidden;
+}
+.figure img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.caption,
+.status,
+summary span {
+  font:
+    12px Mono,
+    monospace;
+  letter-spacing: 0.04em;
+}
+.caption {
+  position: absolute;
+  bottom: 2vw;
+  right: 2vw;
+  background: #ffffffbc;
+  padding: 10px 16px;
+  border-radius: 40px;
+  backdrop-filter: blur(14px);
+}
+.cover {
+  position: relative;
+  min-height: clamp(590px, 100svh - var(--nav), 56vw);
+  display: flex;
+  align-items: center;
+  background: #e6f2ff;
+}
+.cover .figure {
+  position: absolute;
+  inset: 0;
+}
+.cover img {
+  object-position: center;
+}
+.quality .cover img {
+  object-position: center top;
+}
+.heroCopy {
+  position: relative;
+  padding: 4vw 0 4vw 5vw;
+  width: 42vw;
+}
+h1 {
+  font-size: 9vw;
+  line-height: 0.92;
+  font-weight: 480;
+  letter-spacing: -0.072em;
+  margin: 0.32em 0 0.27em -0.055em;
+}
+.heroCopy p {
+  max-width: 32vw;
+}
+.status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 19px;
+}
+.status span {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: #57647c;
+}
+.science .cta svg {
+  transform: rotate(90deg);
+}
+.quality .cta svg {
+  transform: rotate(-45deg);
+}
+.reading,
+.note {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8vw;
+  padding: 7vw var(--g);
+}
+.note {
+  background: #edf5ff;
+  align-items: center;
+}
+.note .textlink {
+  margin-top: 22px;
+}
+.note h2,
+.reading h2 {
+  font-size: 4.7vw;
+}
+details summary {
+  justify-content: start;
+  font-weight: 500;
+}
+summary span {
+  color: var(--blue);
+  margin-right: 0.8vw;
+}
+summary:after {
+  margin-left: auto;
+}
+details[open] summary {
+  color: var(--blue);
+}
+details[open] summary:after {
+  content: "−";
+}
+details h2 {
+  margin: 15px 0 7px;
+  font-size: 17px;
+  font-weight: 570;
+}
+details p {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #354158;
+}
+details a {
+  font-size: 14px;
+}
+.reader {
+  display: grid;
+  grid-template-columns: 48% 1fr;
+  padding: 1.8vw;
+  align-items: start;
+}
+.reader .figure {
+  height: clamp(540px, 100svh - var(--nav) - 3.6vw, 60vw);
+  border-radius: 1.6vw;
+  position: sticky;
+  top: 2vw;
+}
+.reader img {
+  object-position: 95% center;
+}
+.quality .reader img {
+  object-position: 100% center;
+}
+.readerCopy {
+  padding: 3.6vw 4.4vw 4vw 5vw;
+}
+.reader h1 {
+  font-size: 6vw;
+  line-height: 1.05;
+}
+.reader h1 em {
+  font: italic 1.18em/0.9 Instrument;
+  letter-spacing: -0.04em;
+}
+.topics {
+  margin-top: 2.5vw;
+}
+.reader .cta {
+  background: var(--ink);
+  margin-top: 20px;
+  height: 50px;
+}
+.reader .cta:hover {
+  background: var(--blue);
+}
+.reader details {
+  padding: 15px 0;
+}
+.reader .caption {
+  left: 2vw;
+  right: auto;
+}
+@media (max-width: 1050px) {
+  .reader {
+    grid-template-columns: 42% 1fr;
+  }
+  .readerCopy {
+    padding: 3vw;
+  }
+  .quality .reader img {
+    object-position: 82% center;
+  }
+  .heroCopy {
+    width: 46vw;
+  }
+  .heroCopy p {
+    max-width: 37vw;
+  }
+  .cover img {
+    object-position: 45% center;
+  }
+  .figure .caption {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .cover,
+  .reading,
+  .reader,
+  .note {
+    display: block;
+  }
+  .cover .figure,
+  .reader .figure {
+    position: relative;
+    height: min(76vw, 410px);
+    top: 0;
+    border-radius: 0;
+  }
+  .cover .figure img,
+  .reader .figure img {
+    object-position: right center;
+  }
+  .quality .figure img {
+    object-position: 90% center;
+  }
+  .reader .figure {
+    height: min(63vw, 350px);
+    border-radius: 16px;
+  }
+  .caption,
+  .reader .caption {
+    left: auto;
+    bottom: 14px;
+    right: 14px;
+  }
+  .heroCopy,
+  .readerCopy {
+    width: auto;
+    padding: 32px 6vw 46px;
+  }
+  .heroCopy p {
+    max-width: none;
+  }
+  h1 {
+    font-size: 14vw;
+  }
+  .reader h1 {
+    font-size: 12vw;
+  }
+  .reader {
+    padding: 3vw;
+  }
+  .readerCopy {
+    padding-inline: 3vw;
+  }
+  .topics {
+    margin-top: 28px;
+  }
+  .note,
+  .reading {
+    padding: 52px 6vw;
+  }
+  .note h2,
+  .reading h2 {
+    font-size: 10vw;
+    margin-bottom: 26px;
+  }
+}

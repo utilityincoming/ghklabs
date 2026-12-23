@@ -96,7 +96,7 @@
       "destination": "/site/shop/powder"
     },
     {
-      "source": "/:page(shop|materials|support|cart|404|styleguide|brand)",
+      "source": "/:page(shop|about|launch|materials|support|cart|404|styleguide|brand)",
       "destination": "/site/:page"
     },
     {

@@ -33,6 +33,33 @@ const pack = packForm?.elements.sku;
 if (pack && ["R1", "R2"].includes(params.get("pack"))) {
   pack.value = params.get("pack");
 }
+// Native fallback has a required, initially blank select. Enhance the same
+// choices to keyboard-accessible product cards without submitting twice.
+const cartSelect = document.querySelector('#cart select[name="sku"]');
+if (cartSelect && !live) {
+  const group = document.createElement("fieldset");
+  group.className = "picks";
+  group.innerHTML = '<legend class="sr-only">Choose an item</legend>';
+  for (const option of cartSelect.options) {
+    if (!option.value) continue;
+    const serum = option.value === "P1";
+    const label = document.createElement("label");
+    label.innerHTML = `<img alt="Illustrative packaging" aria-hidden="true"
+      src="/media/glass/${serum ? 'serum' : 'powder'}-640.webp">
+      <span>${serum ? "Copper Peptide Serum" : "GHK-Cu Powder"}<small></small></span>`;
+    label.querySelector("small").textContent = serum ? "Daily skincare" : option.text.split("·")[1].trim() + " pack";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "sku";
+    input.required = true;
+    input.value = option.value;
+    input.checked = option.value === params.get("item");
+    label.append(input);
+    group.append(label);
+  }
+  cartSelect.closest("label").replaceWith(group);
+}
+
 if (packForm) {
   packForm.querySelectorAll(".pack-link").forEach(link => {
     link.addEventListener("click", () => track("pack_record_click", { sku: link.dataset.pack }));
@@ -41,6 +68,15 @@ if (packForm) {
     track("bulk_draft_click", { source: "pdp-powder" });
   });
 }
+function syncBagLinks() {
+  if (live) return;
+  const sku = pack?.value || (path === "/shop/serum" || path === "/launch" ? "P1" : "");
+  if (sku) document.querySelectorAll('a[href^="/cart"]').forEach(link => link.href = "/cart?item=" + sku);
+}
+syncBagLinks();
+packForm?.addEventListener("change", syncBagLinks);
+window.addEventListener("pageshow", syncBagLinks);
+
 if (path.startsWith("/shop/")) track("pdp_view", { path });
 
 for (const form of document.querySelectorAll(".order")) {
@@ -143,7 +179,7 @@ async function start() {
   function renderCart() {
     const { bag, changed } = live ? readBag() : { bag: {} };
     const count = Object.values(bag).reduce((sum, qty) => sum + qty, 0);
-    badge.textContent = String(count);
+    badge.textContent = count ? String(count) : "";
     badge.parentElement.setAttribute("aria-label", `Bag, ${count} items`);
     if (!cart || !live) return;
     const lines = Object.entries(bag);

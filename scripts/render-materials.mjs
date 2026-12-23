@@ -40,14 +40,15 @@ export function signup(material, inbox) {
 export function materialPages(index, state) {
   const output = new Map();
   const shell = index.slice(0, index.indexOf('<section class="material-intro">'));
-  const footer = index.slice(index.indexOf("  </main>"));
+  const footer = index.slice(index.indexOf("  </main>")).replaceAll('href="/materials" aria-current="page"', 'href="/materials"');
   for (const [i, material] of materials.entries()) {
     const { id, name, alias } = material;
     const route = "/materials/" + id;
     const row = index.split(`<article id="${id}"`)[1].split("</article>")[0];
     const note = row.match(/<p>(.*?)<\/p>/)[1];
     const [inquiry, inbox] = row.match(/mailto:([^?]+)\?[^"]+/);
-    const head = shell.replaceAll('"/materials"', `"${route}"`)
+    const head = shell.replace('data-route="/materials"', `data-route="${route}"`)
+      .replaceAll('href="/materials" aria-current="page"', 'href="/materials"')
       .replaceAll('ghklabs.com/materials"', `ghklabs.com${route}"`)
       .replaceAll("Copper peptide index", name)
       .replaceAll(/Compare four copper peptide names[^"]+/g, name + " for cosmetic formulators. Check certificate status or request an ordering alert.");
