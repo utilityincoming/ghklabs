@@ -44,7 +44,7 @@ export function slots({ history, current }) {
     const record = current[sku];
     const last = history.find(r => r.packs?.[sku]);
     const status = record ? "View certificate" : last ? "Recall notice" : "Certificate pending";
-    packLinks.push(`<a class="pack-link" data-pack="${sku}" href="#spec-${sku}">${weights[sku]} · ${status} ↓</a>`);
+    packLinks.push(`<a${!record && last ? ' data-recalled' : ''} class="pack-link" data-pack="${sku}" href="#spec-${sku}">${weights[sku]} · ${status} ↓</a>`);
     return `<section class="lot-record" id="spec-${sku}" tabindex="-1"><h3>${weights[sku]} pack</h3>
 ${record ? `<p>${representative}</p>${specs(record, sku)}` :
     last ? `<a href="/quality#${last.id}">Lot ${last.lot} recalled</a>` : '<p class="pending">Pending certificate</p>'}</section>`;
@@ -52,15 +52,21 @@ ${record ? `<p>${representative}</p>${specs(record, sku)}` :
   return {
     "quality": {
       ledger: history.length ? `<p>Match the lot code on your unit. To check the file, compare its SHA-256 hash with the full value below.</p>\n${[...history].sort((a,b) => Number(!!b.recalledOn) - Number(!!a.recalledOn)).map(entry).join("\n")}` :
-        '<section class="lot-line" aria-label="Certificate availability"><strong>Lot status</strong><p>The first record will appear here when we release a lot.</p><span class="pending">No lot released</span></section>'
+        '<section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The lot code and manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>'
     },
     "index": {
       fill: label?.percent ? fill + field("Copper Tripeptide-1", label.percent) : fill,
-      status: `<div><dt>Serum lot</dt><dd>${status}</dd></div>`,
-      intro: `<h2 id="lot-title">Serum lots</h2>
-<p>${serum ? representative : latest ? "No current serum lot is available." : "We’re awaiting the first serum release."}</p>
-<a href="/quality">All lots and certificate guide</a>`,
-      rows: `<tbody><tr><td data-label="Lot">${latest?.lot ?? "First lot"}</td><td data-label="Status">${status}</td><td data-label="Certificate">${latest ? certificate(latest) : "Posted at release"}</td><td data-label="File hash">${latest ? `<a href="/quality#${latest.id}">View SHA-256</a>` : "Recorded at release"}</td></tr></tbody>`
+      status: latest ? `<div><dt>Serum lot</dt><dd>${status}</dd></div>` : "",
+      intro: latest ? `<h2 id="lot-title">Serum lots</h2>
+<p>${serum ? representative : "No current serum lot is available."}</p>
+<a href="/quality">All lots and certificate guide</a>` :
+        `<span class="kicker">First serum lot</span><h2 id="lot-title">Awaiting <em>release.</em></h2>
+<p>We’ll post the lot code and manufacturer’s certificate when the first batch is released.</p>`,
+      rows: latest ? `<table class="ledger">
+<caption class="kicker">Lot register</caption>
+<thead><tr><th scope="col">Lot</th><th scope="col">Status</th><th scope="col">Certificate</th><th scope="col">File hash</th></tr></thead>
+<tbody><tr><td data-label="Lot">${latest.lot}</td><td data-label="Status">${status}</td><td data-label="Certificate">${certificate(latest)}</td><td data-label="File hash"><a href="/quality#${latest.id}">View SHA-256</a></td></tr></tbody>
+</table>` : '<a class="release-guide" href="/quality#certificate-guide">How to read a certificate →</a>'
     },
     "shop": { contents: `<p>${label?.size ? "Net contents · " + escape(label.size) : "Target net contents · 30 mL"}</p>` },
     "shop/serum": {
