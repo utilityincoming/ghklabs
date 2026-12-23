@@ -72,6 +72,51 @@ def check_journal(page):
         expect(page.locator(".chapters [aria-current]")).to_have_count(1)
 
 
+def check_home_overlays(page):
+    page.goto(ORIGIN + "/")
+    toggle = page.locator("#menu:visible, .openShop:visible")
+    panel = page.locator("#" + toggle.get_attribute("aria-controls"))
+    toggle.press("Enter")
+    expect(panel.locator("a").first).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(toggle).to_be_focused()
+    expect(panel).to_be_hidden()
+
+    # A backdrop click over the hero link should dismiss the menu only.
+    toggle.click()
+    rect = page.locator("#explore").bounding_box()
+    page.mouse.click(rect["x"] + 10, rect["y"] + 10)
+    expect(panel).to_be_hidden()
+    expect(page).to_have_url(ORIGIN + "/")
+
+    hotspot = page.locator("#point")
+    for i, product in enumerate(("serum", "powder")):
+        page.locator(".formats button").nth(i).click()
+        hotspot.press("Enter")
+        dialog = page.get_by_role("dialog")
+        expect(dialog).to_be_visible()
+        expect(dialog.locator("h2")).to_contain_text(product.title())
+        expect(dialog.locator("a")).to_have_attribute("href", "/shop/" + product)
+        if product == "powder":
+            expect(dialog).to_contain_text("Do not use directly on skin")
+            expect(dialog).to_contain_text("1 g or 5 g")
+            page.locator("#close").click()
+        else:
+            expect(dialog).to_contain_text("Patch-test")
+            page.keyboard.press("Escape")
+        expect(hotspot).to_be_focused()
+
+    faq = page.locator("#faq")
+    expect(page.locator("#faq + .teaser:last-child")).to_be_attached()
+    expect(faq.locator('a[href="/support"]')).to_be_visible()
+    faq.locator("button").click()
+    expect(page.locator("dialog .format-cards")).to_be_visible()
+    page.keyboard.press("Escape")
+    faq.locator("summary").last.press("Enter")
+    expect(faq.locator("details[open]")).to_have_count(1)
+    expect(faq.locator("[data-alert]")).to_have_attribute("href", "/alerts?item=R1")
+
+
 def check_formats(page):
     page.goto(ORIGIN + "/")
     serum, powder = page.locator(".formats button").all()
@@ -176,6 +221,7 @@ if __name__ == "__main__":
             page.route("**/*", storefront)
             check_editorial(page)
             check_journal(page)
+            check_home_overlays(page)
             check_formats(page)
             check_alerts(page)
             check_bag(page)

@@ -666,3 +666,41 @@
     margin: 0 -7px;
   }
 }
+
+/* Above page links and sticky chapters, below the Tide header. */
+body[data-liquid]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  background: #071b3f42;
+  backdrop-filter: blur(9px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+body[data-liquid]:has(#top [aria-expanded="true"])::before {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-liquid]::before {
+    transition: opacity 180ms ease, visibility 180ms;
+  }
+  #top :is(.panelnav, .lineup) {
+    transition: opacity 160ms ease, translate 160ms ease,
+      display 160ms allow-discrete;
+  }
+  #top :is(.panelnav, .lineup)[hidden] {
+    opacity: 0;
+    translate: 0 -6px;
+    pointer-events: none;
+  }
+  @starting-style {
+    #top :is(.panelnav, .lineup):not([hidden]) {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
