@@ -20,9 +20,9 @@
   <link rel="stylesheet" href="/media/glass/studio.css">
   <link rel="stylesheet" href="/media/glass/facets.css">
   <link rel="stylesheet" href="/media/glass/frame.css?rev=8592dad13d01">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=4a39c94ab628">
+  <link rel="stylesheet" href="/media/glass/production.css?rev=044672dd2670">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js"></script>
+  <script defer src="/media/glass/ui.js?rev=5fd3907fe583"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/">
   <meta property="og:type" content="website">
@@ -74,9 +74,9 @@
 <a class="cta" data-hero-cta id="explore" href="/shop/serum?source=home"><span id="action">Explore serum</span><svg><use href="#arrow"/></svg></a>
 </div>
 <button id="point" data-show="details" aria-label="View featured product details"><svg><use href="#plus"/></svg></button>
-<div class="controls">
-<button id="prev" aria-label="Previous product"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="Next product"><svg><use href="#arrow"/></svg></button>
-<span id="num">01</span><div class="track"></div><span>02</span>
+<div class="controls formats" role="group" aria-label="Featured format">
+<button type="button" aria-pressed="true">Serum</button>
+<button type="button" aria-pressed="false">Powder</button>
 </div>
 <button class="compare" data-show="compare">Compare formats <svg><use href="#plus"/></svg></button>
 </section>
@@ -101,22 +101,17 @@
   <div class="ledger-wrap">
     <div>
 <!-- register:intro -->
-<h2 id="lot-title">Serum lots</h2>
-<p>We’re awaiting the first serum release.</p>
-<a href="/quality">All lots and certificate guide</a>
+<span class="kicker">First serum lot</span><h2 id="lot-title">Awaiting <em>release.</em></h2>
+<p>We’ll post the lot code and manufacturer’s certificate when the first batch is released.</p>
 <!-- end-register -->
     <dl><!-- register:fill -->
 <div><dt>Target fill</dt><dd>30 mL, pending label confirmation</dd></div>
 <!-- end-register --><!-- register:status -->
-<div><dt>Serum lot</dt><dd><span class="pending">Awaiting release</span></dd></div>
+
 <!-- end-register --></dl></div>
-    <table class="ledger">
-      <caption class="kicker">Lot register</caption>
-      <thead><tr><th scope="col">Lot</th><th scope="col">Status</th><th scope="col">Certificate</th><th scope="col">File hash</th></tr></thead>
 <!-- register:rows -->
-<tbody><tr><td data-label="Lot">First lot</td><td data-label="Status"><span class="pending">Awaiting release</span></td><td data-label="Certificate">Posted at release</td><td data-label="File hash">Recorded at release</td></tr></tbody>
+<a class="release-guide" href="/quality#certificate-guide">How to read a certificate →</a>
 <!-- end-register -->
-    </table>
   </div>
 </section><section class="teaser"><div class="eyebrow"><i></i>Serum launch</div><h2>Into the <em>blue.</em></h2><a class="textlink" href="/launch">Explore the launch <svg><use href="#arrow"/></svg></a></section><section id="faq"><h2>Questions<em>.</em></h2><div>
 <details><summary>Which format should I choose?</summary><p>Choose the finished serum for daily skincare. The powder is a raw ingredient for cosmetic formulators only. Do not apply it directly to skin, ingest it or inject it.</p><button class="textlink" data-show="compare">Compare formats <svg><use href="#arrow"/></svg></button></details>

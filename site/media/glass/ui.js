@@ -80,6 +80,7 @@
     .addEventListener("change", () => menus());
   window.addEventListener("pageshow", () => menus());
   if (get("hero")) {
+    const formats = all("#hero .formats button");
     function select(i) {
       index = i;
       menus();
@@ -92,12 +93,12 @@
       get("title").innerHTML = o.heading;
       get("intro").textContent = o.intro;
       get("action").textContent = "Explore " + o.label;
-      get("num").textContent = "0" + (i + 1);
+      formats.forEach((button, j) => button.setAttribute("aria-pressed", String(i === j)));
 
       get("explore").href = i ? "/shop/powder" : "/shop/serum?source=home";
       updateAlertLinks(i ? "R1" : "P1");
     }
-    get("prev").onclick = get("next").onclick = () => select(1 - index);
+    formats.forEach((button, i) => button.onclick = () => select(i));
     let start;
     get("hero").addEventListener("touchstart", (e) => (start = e.touches[0]), {
       passive: true,

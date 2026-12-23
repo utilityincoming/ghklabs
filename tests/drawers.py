@@ -34,6 +34,27 @@ def storefront(route):
     return route.fulfill(path=file)
 
 
+def check_formats(page):
+    page.goto(ORIGIN + "/")
+    serum, powder = page.locator(".formats button").all()
+    expect(serum).to_have_attribute("aria-pressed", "true")
+    powder.press("Enter")
+    expect(powder).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#explore")).to_have_attribute("href", "/shop/powder")
+    expect(page.locator("footer [data-alert]")).to_have_attribute("href", "/alerts?item=R1")
+    page.click("#hero .compare")
+    expect(page.locator("dialog")).to_be_visible()
+    page.keyboard.press("Escape")
+    serum.click()
+    expect(powder).to_have_attribute("aria-pressed", "false")
+    expect(page.locator("#explore")).to_have_attribute("href", "/shop/serum?source=home")
+    page.goto(ORIGIN + "/shop/powder?pack=R2")
+    expect(page.locator(".pack-link:visible")).to_have_attribute("href", "#spec-R2")
+    page.check(".pack-choice [value=R1]")
+    expect(page.locator(".pack-link:visible")).to_have_attribute("href", "#spec-R1")
+    expect(page.locator("footer [data-alert]")).to_have_attribute("href", "/alerts?item=R1")
+
+
 def check_alerts(page):
     page.goto(ORIGIN + "/shop")
     page.click("footer [data-alert]")
@@ -106,6 +127,7 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.route("**/*", storefront)
+            check_formats(page)
             check_alerts(page)
             check_bag(page)
             assert not errors, errors

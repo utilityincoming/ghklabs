@@ -16,6 +16,8 @@ const next = { ...powder, lot: "{next}", packs: { R1: "1 g" }, releasedOn: "2026
 test("empty register preserves preview and rejects invented data and incomplete bindings", () => {
   const state = project([]);
   assert.deepEqual(state.current, {});
+  assert.match(slots(state).index.intro, /First serum lot/);
+  assert.doesNotMatch(slots(state).index.rows, /<table/);
   assert.match(slots(state).quality.ledger, /No lot released/);
   assert.throws(() => project([{lotCode: powder.lot}]), /unsafe fact/);
   assert.deepEqual(bindings({ P1: {} }), {});
@@ -57,7 +59,8 @@ test("serum stays separate and withdrawn label facts disappear", () => {
   assert.doesNotMatch(pages["shop/powder"].packs, /percent|Storage/);
   const after = slots(replay([serum, { ...recall, product: "serum" }]));
   assert.doesNotMatch(after["shop/serum"].formula, /percent|tag/);
-  assert.match(after.index.rows, /Recalled/);
+  assert.match(pages.index.rows, /<table class="ledger">[\s\S]*Released/);
+  assert.match(after.index.rows, /<table class="ledger">[\s\S]*Recalled/);
 });
 
 test("product scan covers metadata, alternative text and case variants", () => {
@@ -94,6 +97,7 @@ test("pack links distinguish pending, current and withdrawn records", () => {
   assert.match(one.packs, /Supplied form<\/dt><dd>\{form\}/);
   const mixed = page([powder, next, recall]);
   assert.match(mixed.packLinks, /#spec-R1">1 g · View certificate/);
+  assert.match(mixed.packLinks, /data-recalled class="pack-link" data-pack="R2"/);
   assert.match(mixed.packLinks, /#spec-R2">5 g · Recall notice/);
   assert.doesNotMatch(mixed.packs.split('id="spec-R2"')[1], /\.pdf|\{form\}/);
 });
