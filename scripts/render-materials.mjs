@@ -41,6 +41,13 @@ export function materialPages(index, state) {
   const output = new Map();
   const shell = index.slice(0, index.indexOf('<section class="material-intro">'));
   const footer = index.slice(index.indexOf("  </main>")).replaceAll('href="/materials" aria-current="page"', 'href="/materials"');
+  // Keep the detail photograph and switcher tied to the gallery entry by route.
+  const gallery = new Map(materials.map(({ id }) => {
+    const photo = index.split(`href="/materials/${id}">`)[1]?.match(/^<img [^>]+>/)?.[0];
+    const thumbnail = photo?.match(/(\/media\/glass\/[a-z-]+-640\.webp) 640w/)?.[1];
+    ok(photo && thumbnail, "Missing gallery image for " + id);
+    return [id, { photo, thumbnail }];
+  }));
   for (const [i, material] of materials.entries()) {
     const { id, name, alias } = material;
     const route = "/materials/" + id;
@@ -52,33 +59,46 @@ export function materialPages(index, state) {
       .replaceAll('ghklabs.com/materials"', `ghklabs.com${route}"`)
       .replaceAll("Copper peptide index", name)
       .replaceAll(/Compare four copper peptide names[^"]+/g, name + " for cosmetic formulators. Check certificate status or request an ordering alert.");
-    const nav = materials.map(m => `<a href="/materials/${m.id}"${m === material ? ' aria-current="page"' : ""}>${m.name}</a>`).join("\n");
+    const heading = name.replace(/ (.+)$/, " <em>$1</em>");
+    const nav = materials.map(m => `<a href="/materials/${m.id}"${m === material ? ' aria-current="page"' : ""}>
+      <img src="${gallery.get(m.id).thumbnail}" width="52" height="52" alt="Illustrative photograph for ${m.name}" aria-hidden="true" loading="lazy">
+      ${m.name}</a>`).join("\n");
     const page = `${head}<article class="material-sheet" data-claim-class="identity_only">
   <p class="index"><a href="/materials#${id}">← All materials</a><span>0${i + 1} / 04 · Preview</span></p>
   <div class="material-body">
-    <figure>
-      <div class="plate plate-diagram"><img src="/media/index-${id}.svg" width="400" height="300" alt="Line drawing of ${name}. Not to scale."></div>
-      <figcaption class="plate-cap"><span>0${i + 1} · Index illustration</span><span>Not to scale</span></figcaption>
+    <figure class="specimen-photo plate">
+      ${gallery.get(id).photo}
+      <figcaption class="plate-cap">
+        <div><span>0${i + 1} · Index illustration</span><br><span>Not to scale</span></div>
+        <img src="/media/index-${id}.svg" width="400" height="300" alt="Line drawing of ${name}. Not to scale.">
+      </figcaption>
     </figure>
     <div>
-      <p class="kicker">Cosmetic ingredient</p>
-      <h1>${name}</h1>
+      <div class="eyebrow"><i></i>Cosmetic ingredient</div>
+      <h1>${heading}</h1>
       ${alias ? `<p class="lede">${alias}</p>\n      ` : ""}<p>${alias ? "Include both names when requesting documentation so the manufacturer can confirm the identity." : note}</p>
-      <a href="${inquiry}">Ask about documentation or quantities ↗</a>
+      <div class="specimen-actions">
+        <a class="button" href="#ordering">Ordering alert <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="${inquiry}">Ask about documentation or quantities ↗</a>
+      </div>
+      <section class="material-document">
+        <h2>Manufacturer’s certificate</h2>
+        ${documentSlot(material, state, approvedHashes.get(id))}
+        <a href="/quality#lot-index">Check the lot index</a>
+      </section>
     </div>
-    <section class="material-alert">
+  </div>
+  <nav aria-label="Compare materials">${nav}</nav>
+  <section class="material-alert" id="ordering">
+    <div>
       <h2>Ordering <em>alert</em></h2>
       <p>Request one email when ordering opens for ${name}. No pack selection or payment is needed.</p>
+    </div>
+    <div>
       ${signup(material, inbox)}
       <a href="/legal/privacy">Privacy</a>
-    </section>
-  </div>
-  <section class="material-document">
-    <h2>Manufacturer’s certificate</h2>
-    ${documentSlot(material, state, approvedHashes.get(id))}
-    <a href="/quality">Check the lot index</a>
+    </div>
   </section>
-  <nav aria-label="Compare materials">${nav}</nav>
   <a href="/legal/raw-material-notice">Raw material notice</a>
 </article>
 ${footer}`;

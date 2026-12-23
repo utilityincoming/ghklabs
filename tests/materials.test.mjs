@@ -63,7 +63,15 @@ test("catalog detail routes and consent stay specific to one identity", () => {
     assert.ok(rewrite.source.replace("/materials/:id(", "").slice(0, -1).split("|").includes(m.id));
     assert.ok(read("sitemap.xml").includes("https://ghklabs.com" + route + "</loc>"));
     assert.ok(page.includes(`<link rel="canonical" href="https://ghklabs.com${route}">`));
-    assert.ok(page.includes(`<h1>${m.name}</h1>`));
+    const heading = page.match(/<h1>(.*?)<\/h1>/)[1];
+    assert.equal(heading.replaceAll(/<\/?em>/g, ""), m.name);
+    const sheet = page.split('<article class="material-sheet"')[1].split("</article>")[0];
+    const image = html.split(`href="${route}">`)[1].split(">")[0];
+    assert.ok(sheet.includes(image));
+    assert.ok(sheet.includes(`href="${route}" aria-current="page"`));
+    assert.equal(sheet.match(/aria-current="page"/g).length, 1);
+    assert.ok(sheet.includes('href="/quality#lot-index"'));
+    assert.ok(sheet.includes('href="#ordering"') && sheet.includes('id="ordering"'));
     assert.match(page, /data-claim-class="identity_only"/);
     assert.doesNotMatch(page, /name="sku"|class="order"|add to bag|look and feel of skin|\$\d/i);
     const draft = signup({ ...m, capture: false }, "test@example.invalid");
