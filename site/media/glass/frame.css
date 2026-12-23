@@ -688,6 +688,10 @@ body[data-liquid]:has(#top [aria-expanded="true"])::before {
   body[data-liquid]::before {
     transition: opacity 180ms ease, visibility 180ms;
   }
+  /* Block clicks immediately, even on the first frame of the fade. */
+  body[data-liquid]:has(#top [aria-expanded="true"])::before {
+    transition-property: opacity;
+  }
   #top :is(.panelnav, .lineup) {
     transition: opacity 160ms ease, translate 160ms ease,
       display 160ms allow-discrete;

@@ -72,6 +72,33 @@ def check_journal(page):
         expect(page.locator(".chapters [aria-current]")).to_have_count(1)
 
 
+def check_collection(page):
+    page.goto(ORIGIN + "/")
+    serum, powder = page.locator(".format-photos a").all()
+    expect(serum).to_have_attribute("href", "/shop/serum")
+    expect(powder).to_have_attribute("href", "/shop/powder")
+    page.click(".comparison-links button")
+    expect(page.locator("dialog .format-cards")).to_be_visible()
+    page.keyboard.press("Escape")
+
+    page.goto(ORIGIN + "/launch")
+    page.click(".blue-spectrum a")
+    expect(page).to_have_url(ORIGIN + "/science#color")
+    expect(page.locator("#color")).to_be_visible()
+
+    for size, sku in (("1 g", "R1"), ("5 g", "R2")):
+        page.goto(ORIGIN + "/shop")
+        page.locator(".pack-links a").filter(has_text=size).click()
+        expect(page).to_have_url(ORIGIN + "/shop/powder?pack=" + sku)
+        expect(page.locator(f".pack-choice [value={sku}]")).to_be_checked()
+
+    page.goto(ORIGIN + "/shop")
+    page.locator("#solution summary").press("Enter")
+    expect(page.locator("#solution p")).to_be_visible()
+    page.click(".pack-studio .textlink")
+    expect(page.locator("#inquiry")).to_be_visible()
+
+
 def check_home_overlays(page):
     page.goto(ORIGIN + "/")
     toggle = page.locator("#menu:visible, .openShop:visible")
@@ -151,6 +178,7 @@ def check_alerts(page):
     page.goto(ORIGIN + "/shop")
     page.click("footer [data-alert]")
     expect(page.locator(".drawer")).to_be_visible()
+    expect(page.locator(".dismiss")).to_have_attribute("href", ORIGIN + "/shop")
     page.keyboard.press("Escape")
     expect(page).to_have_url(ORIGIN + "/shop")
     page.goto(ORIGIN + "/alerts")
@@ -221,6 +249,7 @@ if __name__ == "__main__":
             page.route("**/*", storefront)
             check_editorial(page)
             check_journal(page)
+            check_collection(page)
             check_home_overlays(page)
             check_formats(page)
             check_alerts(page)
