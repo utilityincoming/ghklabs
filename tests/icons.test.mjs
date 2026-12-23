@@ -147,7 +147,19 @@ test("each storefront page uses compact and reverse wordmarks with a separate ta
     assert.match(html, /<link rel="icon" href="\/favicon\.svg"/, file);
     for (const [tag, logo] of [["header", "logo-small"], ["footer", "logo-light"]]) {
       const section = html.split(`<${tag} `)[1]?.split(`</${tag}>`)[0];
-      assert.ok(section?.includes(`src="/brand/${logo}.svg"`), file);
+      const size = tag === "header" ? 'width="120" height="28"' : 'width="171" height="40"';
+      assert.ok(section?.includes(`src="/brand/${logo}.svg" ${size}`), file);
     }
+  }
+});
+
+test("wordmarks have safe display dimensions without any stylesheet", () => {
+  for (const [name, width, height] of [["logo-small", 120, 28], ["logo-light", 171, 40], ["logo", 273, 64]]) {
+    const svg = readFileSync(join(site, "brand", name + ".svg"), "utf8");
+    const rootTag = svg.match(/<svg\b[^>]*>/)[0];
+    assert.ok(rootTag.includes(`width="${width}" height="${height}"`), name);
+    const [, w, h] = rootTag.match(/viewBox="0 0 (\d+) (\d+)"/);
+    assert.ok(Math.abs(width - height * w / h) < 1, name);
+    assert.doesNotMatch(svg, /<script|<image|<text\b|<foreignObject|\bhref=|url\((?!#)/i, name);
   }
 });

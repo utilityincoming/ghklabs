@@ -32,6 +32,8 @@ The outlined wordmarks in `site/brand/` pair the cobalt drop with upright GHK an
 
 Use `mark.svg` for the standalone glass drop and `mask-icon.svg` for a pinned tab. Keep a quarter of the standalone mark’s height clear on each side.
 
+The Tide and Halo wordmarks use display dimensions in both the SVG and HTML. Keep the full artwork coordinates in the SVG viewBox. The header falls back to 120 × 28 px and the footer to 171 × 40 px when responsive sizing is unavailable. Run `node scripts/layout.mjs --write` after changes to the shared layout or its stylesheets.
+
 ### Favicon
 
 The simplified drop has a wider wave, two flat blues and a single glint. Use `mark-16.svg` for the transparent version and `favicon.svg` on its porcelain field for browser tabs. Both PNG favicon sizes use the simplified drawing.

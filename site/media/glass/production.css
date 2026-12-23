@@ -1,3 +1,38 @@
+/* Keep the home link and controls usable if frame.css fails to load.
+   The normal, unlayered Tide styles take precedence. */
+@layer navigation-fallback {
+  .bar,
+  .direct {
+    display: flex;
+    align-items: center;
+    gap: 1.5vw;
+  }
+  .bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #top .identity img {
+    width: 120px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .panelnav,
+  .lineup {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 16px;
+    background: white;
+  }
+  .bar :is(.panelnav, .lineup) img {
+    width: 64px;
+  }
+  @media (max-width: 760px) {
+    .direct {
+      display: none;
+    }
+  }
+}
 /* Shared page chrome */
 .symbols,
 .sr-only,

@@ -29,16 +29,23 @@
   font-size: clamp(15px, 1.12vw, 23px);
   font-weight: 510;
 }
+/* Reserve the wordmark slot independently of the image's intrinsic size. */
 .identity {
-  flex: none;
+  --logo-height: clamp(30px, 2.9vw, 44px);
   display: flex;
   align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: calc(var(--logo-height) * 4.28);
   min-height: 44px;
+  font: 600 18px/1.2 Inter, sans-serif;
 }
 .identity img {
   display: block;
-  width: auto;
-  height: clamp(30px, 2.9vw, 44px);
+  width: 100%;
+  min-width: 0;
+  height: var(--logo-height);
+  object-fit: contain;
 }
 .direct {
   display: flex;
@@ -355,13 +362,11 @@
   mask-image: linear-gradient(90deg, black 86%, transparent);
 }
 #footer.halo .identity {
+  --logo-height: min(5vw, 100px);
   position: absolute;
   top: 46%;
   left: 47.5%;
   transform: translate(-50%, -50%);
-}
-#footer.halo .identity img {
-  height: 5vw;
 }
 #footer.halo .identity:hover {
   filter: brightness(1.12);
@@ -414,15 +419,15 @@
   .tide .direct {
     gap: 1.85vw;
   }
-  .tide .identity img {
-    height: 30px;
+  .tide .identity {
+    --logo-height: 30px;
   }
   .bar {
     font-size: 14px;
   }
 
-  #footer.halo .identity img {
-    height: 4.7vw;
+  #footer.halo .identity {
+    --logo-height: 4.7vw;
   }
   .halo .fbutton {
     font-size: 14px;
@@ -443,8 +448,8 @@
   .tide .openShop {
     display: none;
   }
-  #top .identity img {
-    height: clamp(27px, 5vw, 34px);
+  #top .identity {
+    --logo-height: clamp(27px, 5vw, 34px);
   }
   #top .basket {
     min-height: 44px;
@@ -503,8 +508,8 @@
   .halo-info {
     margin-left: 34vw;
   }
-  #footer.halo .identity img {
-    height: 4.35vw;
+  #footer.halo .identity {
+    --logo-height: 4.35vw;
   }
   .halo .orb {
     width: 38%;
@@ -568,9 +573,7 @@
   }
   #footer.halo .identity {
     left: 50%;
-  }
-  #footer.halo .identity img {
-    height: min(9vw, 43px);
+    --logo-height: min(9vw, 43px);
   }
   .halo-info,
   .halo .fineprint {

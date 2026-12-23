@@ -1,4 +1,5 @@
 // Generate checked-in markup so navigation, policies and product links survive without JS.
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { strict as assert } from "node:assert";
@@ -6,12 +7,27 @@ import { strict as assert } from "node:assert";
 const layout = runInNewContext(
   readFileSync("site/layout.js", "utf8") + "\nlayout",
 );
+// The CDN caches CSS independently of HTML. Keep each shell paired with its styles.
+const revisions = new Map(["frame", "production"].map(name => {
+  const path = `/media/glass/${name}.css`;
+  const revision = createHash("sha256")
+    .update(readFileSync("site" + path))
+    .digest("hex")
+    .slice(0, 12);
+  return [path, revision];
+}));
+
 for (const file of readdirSync("site", { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const original = readFileSync("site/" + file, "utf8");
   if (!original.includes("data-liquid")) continue;
   const route = original.match(/data-route="([^"]+)"/)[1];
   let html = original;
+  for (const [path, revision] of revisions) {
+    const style = new RegExp(`href="${path.replace(".", "\\.")}(?:\\?rev=[a-f0-9]+)?"`);
+    assert.match(html, style, "Missing " + path + " in " + file);
+    html = html.replace(style, `href="${path}?rev=${revision}"`);
+  }
   for (const [tag, body] of Object.entries(layout(route))) {
     const pattern = new RegExp(
       "(<" + tag + " [^>]*data-site-" + tag + "[^>]*>)[\\s\\S]*?</" + tag + ">",
@@ -26,7 +42,7 @@ for (const file of readdirSync("site", { recursive: true })) {
   if (original !== html) {
     assert(
       process.argv.includes("--write"),
-      "Stale navigation in " + file + ". Run node scripts/layout.mjs --write",
+      "Stale layout in " + file + ". Run node scripts/layout.mjs --write",
     );
     writeFileSync("site/" + file, html);
   }

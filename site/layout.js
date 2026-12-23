@@ -3,8 +3,9 @@ function layout(path) {
   const link = (href, label, cls = "") =>
     `<a href="${href}"${cls ? ` class="${cls}"` : ""}${path === href ? ' aria-current="page"' : ""}>${label}</a>`;
   const arrow = '<svg aria-hidden="true"><use href="#arrow"/></svg>';
-  const brand = (name, width) =>
-    `<a href="/" class="identity" aria-label="GHK Labs home"><img src="/brand/${name}.svg" width="${width}" height="128" alt="GHK Labs"></a>`;
+  // Use display dimensions so older or missing styles cannot expose the SVG artboard.
+  const brand = (name, width, height) =>
+    `<a href="/" class="identity" aria-label="GHK Labs home"><img src="/brand/${name}.svg" width="${width}" height="${height}" alt="GHK Labs"></a>`;
   const shop = path === "/shop" || path.startsWith("/shop/");
   const product = (id, name) => link("/shop/" + id,
     `<img src="/media/glass/${id}-640.webp" alt="Illustrative ${name.toLowerCase()} packaging" loading="lazy" aria-hidden="true"><span>${name}</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg>`,
@@ -14,7 +15,7 @@ function layout(path) {
   const audience = path.startsWith("/materials") || path === "/shop/powder"
     ? "Copper peptides for cosmetic formulators" : "Copper Tripeptide-1 for the look and feel of skin";
   const header = `<div class="bar" role="navigation" aria-label="Main">
-  ${brand("logo-small", 548)}
+  ${brand("logo-small", 120, 28)}
   <div class="direct"><button class="openShop${shop ? " in-shop" : ""}" aria-expanded="false" aria-controls="lineup">Shop<svg aria-hidden="true"><use href="#chev"/></svg></button>
   ${links}</div>
   <a class="basket" hidden aria-label="Bag" href="/cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l1 14H3l1-14ZM8.5 10V6a3.5 3.5 0 117 0v4" stroke-linejoin="round"/></svg><span class="bag-count"></span></a>
@@ -22,7 +23,7 @@ function layout(path) {
   <div class="lineup" id="lineup" hidden>${cards}${link("/shop", "Shop all " + arrow)}</div>
   <div class="panelnav" id="links" hidden><div class="menucards">${cards}</div><div class="large-links">${link("/shop", "Shop")}${links}</div></div>
 </div>`;
-  const footer = `<section class="orb">${brand("logo-light", 546)}<span class="sr-only">${audience}</span></section>
+  const footer = `<section class="orb">${brand("logo-light", 171, 40)}<span class="sr-only">${audience}</span></section>
 <section class="halo-info">
   <section class="invite-row"><a class="headline" href="/launch">First to <em>know.</em></a><a class="fbutton" href="/alerts" data-alert>Get updates ${arrow}</a></section>
   <section class="orbgrid">
