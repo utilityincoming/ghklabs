@@ -72,6 +72,51 @@ def check_journal(page):
         expect(page.locator(".chapters [aria-current]")).to_have_count(1)
 
 
+def check_explainers(page):
+    for route, terms, target in [
+        ("/science#molecule", ["Glycine", "Histidine", "Lysine", "Copper"], "#color"),
+        ("/quality#certificate-guide", ["Lot code", "Identity", "Purity", "File history"], "#lot-index"),
+    ]:
+        page.goto(ORIGIN + route)
+        guide = page.locator(".explainer")
+        keys = guide.locator(".reading-keys button")
+        expect(keys).to_have_count(4)
+        expect(keys.first).to_have_attribute("aria-pressed", "true")
+        keys.first.press("ArrowLeft")
+        expect(keys.last).to_be_focused()
+        for i, term in enumerate(terms):
+            keys.nth(i - 1).press("ArrowRight")
+            expect(keys.nth(i)).to_be_focused()
+            expect(keys.nth(i)).to_have_attribute("aria-pressed", "true")
+            expect(guide.locator('[aria-pressed="true"]')).to_have_count(1)
+            entry = guide.locator('dl > div[aria-hidden="false"]')
+            expect(entry.locator("dt")).to_have_text(term)
+            expect(entry.locator("dd")).to_be_visible()
+            if route.startswith("/quality"):
+                expect(guide.locator(".cert .num-t.selected")).to_have_text(str(i + 1))
+                expect(guide.locator(".cert .hl.selected")).to_have_count(1)
+        guide.locator(".reading-link").click()
+        expect(page).to_have_url(ORIGIN + route.split("#")[0] + target)
+
+
+def check_small_hero(page):
+    viewport = page.viewport_size
+    for w, h in [(320, 568), (375, 667)]:
+        page.set_viewport_size({"width": w, "height": h})
+        page.goto(ORIGIN + "/")
+        page.evaluate("document.fonts.ready")
+        controls = page.locator(".lens-actions")
+        before = controls.bounding_box()
+        assert before["y"] + before["height"] <= h
+        expect(page.locator("#explore")).to_be_in_viewport(ratio=1)
+        assert page.locator("#point").bounding_box()["width"] >= 44
+        page.locator(".formats button").last.click()
+        expect(page.locator("h1 > span:visible")).to_contain_text("Powder")
+        assert controls.bounding_box() == before
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size(viewport)
+
+
 def check_galleries(page):
     for product, views in (("serum", 5), ("powder", 4)):
         page.goto(ORIGIN + "/shop/" + product)
@@ -299,6 +344,9 @@ if __name__ == "__main__":
             page.route("**/*", storefront)
             check_editorial(page)
             check_journal(page)
+            check_explainers(page)
+            if width == 390:
+                check_small_hero(page)
             check_galleries(page)
             check_page_links(page)
             check_collection(page)
@@ -311,6 +359,10 @@ if __name__ == "__main__":
             print(f"Passed at {width}px with motion preference {motion}")
         page = browser.new_page(java_script_enabled=False)
         page.route("**/*", storefront)
+        for route in ("/science", "/quality"):
+            page.goto(ORIGIN + route)
+            expect(page.locator(".reading-keys")).to_be_hidden()
+            expect(page.locator(".explainer dd:visible")).to_have_count(4)
         page.goto(ORIGIN + "/shop/powder")
         expect(page.locator(".samples")).to_be_hidden()
         expect(page.locator(".focus img")).to_be_visible()
