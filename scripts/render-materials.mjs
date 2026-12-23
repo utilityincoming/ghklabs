@@ -44,9 +44,12 @@ export function materialPages(index, state) {
   // Keep the detail photograph and switcher tied to the gallery entry by route.
   const gallery = new Map(materials.map(({ id }) => {
     const photo = index.split(`href="/materials/${id}">`)[1]?.match(/^<img [^>]+>/)?.[0];
-    const thumbnail = photo?.match(/(\/media\/glass\/[a-z-]+-640\.webp) 640w/)?.[1];
+    const thumbnail = photo?.match(/srcset="(\/media\/glass\/[^ "]+\.webp) \d+w/)?.[1];
     ok(photo && thumbnail, "Missing gallery image for " + id);
-    return [id, { photo, thumbnail }];
+    return [id, {
+      photo: photo.replace(/sizes="[^"]+"/, 'sizes="(max-width: 760px) 90vw, 45vw"'),
+      thumbnail,
+    }];
   }));
   for (const [i, material] of materials.entries()) {
     const { id, name, alias } = material;

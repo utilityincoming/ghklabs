@@ -18,7 +18,7 @@ Copper appears once when it is the subject of an illustration, such as the fill 
 
 A diagram with no copper subject uses no copper. The exploded bottle has no fill line, so it has no copper element.
 
-The visible-spectrum scale (`--spec-1` … `--spec-8`) is data, the same eight hardcoded chart colors, not a brand accent. The Liquid Lens gradients are reserved for the logo.
+The visible-spectrum scale (`--spec-1` … `--spec-8`) is data, the same eight hardcoded chart colors, not a brand accent. The Liquid Lens gradients are reserved for the logo and favicon.
 
 ## One copper per graphic
 
@@ -36,7 +36,7 @@ The Tide and Halo wordmarks use display dimensions in both the SVG and HTML. Kee
 
 ### Favicon
 
-The simplified drop has a wider wave, two flat blues and a single glint. Use `mark-16.svg` for the transparent version and `favicon.svg` on its porcelain field for browser tabs. Both PNG favicon sizes use the simplified drawing.
+Use `site/brand/favicon.svg` for the Liquid Lens tab icon. Two blue gradients flank a pale wave so the split stays visible on dark tabs. The SVG and both PNG sizes have transparent corners. Keep `mark-16.svg` for the flat small mark.
 
 ## Plate
 
@@ -98,7 +98,7 @@ Organization JSON-LD uses the full mark at `https://ghklabs.com/brand/mark.svg`.
 
 ## Do not
 
-- Keep gradients out of the simplified favicon and technical diagrams.
+- Keep gradients out of technical diagrams.
 - Do not add a drop shadow to the mark.
 - Do not put the legend inside the SVG.
 - Do not restyle the 04 molecular drawing into the schematic register.
