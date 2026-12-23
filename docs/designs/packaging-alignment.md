@@ -2,7 +2,7 @@
 
 Status: draft
 
-The serum is moving to an ivory and cobalt carton. This change brings back the laboratory notebook (square plates, hairlines, figure captions) on the home page, the serum page and the shared header and footer, warmed to match it.
+The serum is moving to a pale carton with a cobalt lining. This change brings back the laboratory notebook (square plates, hairlines, figure captions) on the home page, the serum page and the shared header and footer.
 
 ## Decided
 
@@ -12,15 +12,14 @@ The serum is moving to an ivory and cobalt carton. This change brings back the l
 
 ## The idea
 
-The carton is ivory outside and cobalt inside. The page works the same way: an ivory notebook that opens once, at the color section, onto a full-width cobalt field.
+The site is the white notebook the carton opens into. Product images share one cool white ground, clear glass and light blue serum, so drawings and measurements can sit directly on them. Warm stone sets and studio props are out.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#F7F7EF` | Page, header, menus, dialogs |
-| `--stone` | `#ECE8DC` | Plate ground while an image loads |
-| `--lining` | `#14307C` | The one cobalt field on the home page |
+| `--paper` | `#FBFCFF`, or `#F7F7EF` on the serum page | Page, header, menus, dialogs |
+| `--stone` | `#EAF0F8` | Plate ground |
 | `--cobalt` | `#102FC4` | Links, actions, figure numbers. Same value as Signature Blue |
-| `--midnight` | `#071332` | Text, footer |
+| `--midnight` | `#071332` | Text, the color section, footer |
 | `--copper` | `#C9784A` | The single copper subject in a diagram |
 
 Type is Instrument Serif, Schibsted Grotesk and IBM Plex Mono, as in [brand-system.md](brand-system.md).
@@ -30,7 +29,8 @@ Type is Instrument Serif, Schibsted Grotesk and IBM Plex Mono, as in [brand-syst
 - `site/media/glass/frame.css` holds the tokens, fonts, header, menus and footer for every storefront page.
 - `site/media/glass/notebook.css` holds home and serum. Those two pages load only these two sheets.
 - `site/media/set-diagram.svg` is the open-carton diagram. Its fill line is its one copper element.
-- `site/media/glass/set-*.webp` are generated renderings with a GHK Labs label. They are captioned as illustrative and are not photographs of the finished product.
+- `site/media/glass/lab-*.webp` are generated renderings, except `lab-waterline`, which is cropped from the earlier serum band. They are captioned as illustrative and are not photographs of the finished product.
+- Measurements over a rendering are inline SVG (`.overlay` in `notebook.css`), so they stay sharp and follow the one-copper-element rule.
 - The wordmark is flat: the drop in one blue, GHK upright and Labs italic in Instrument Serif. The favicon and app icons are unchanged.
 
 ## Open before release

@@ -5,7 +5,7 @@
     {
       title: "Copper Peptide <em>Serum.</em>",
       label: "serum",
-      photo: "set-bottle-928",
+      photo: "lab-bottle-900",
       for: "Daily skincare",
       note: "Finished cosmetic. For external use only. Patch-test before use. Apply a few drops to clean, unbroken skin.",
       size: "3 × 7 mL target, pending confirmation",

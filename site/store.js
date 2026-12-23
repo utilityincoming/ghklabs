@@ -55,7 +55,7 @@ if (cartSelect) {
     const serum = option.value === "P1";
     const label = document.createElement("label");
     label.innerHTML = `<img alt="Illustrative packaging" aria-hidden="true"
-      src="/media/glass/${serum ? 'set-bottle-640' : 'atelier-powder-480'}.webp">
+      src="/media/glass/${serum ? 'lab-thumb-640' : 'atelier-powder-480'}.webp">
       <span>${serum ? "Copper Peptide Serum" : "GHK-Cu Powder"}<small></small></span>`;
     label.querySelector("small").textContent = serum ? "Daily skincare" : option.text.split("·")[1].trim() + " · For formulators";
     const input = document.createElement("input");
@@ -253,7 +253,7 @@ async function start() {
       const row = document.createElement("div");
       row.className = "bag-line";
       const name = item.name + ", " + currentLots[id].size;
-      row.innerHTML = `<img src="/media/glass/${item.grams ? "atelier-powder-480" : "set-bottle-640"}.webp" alt="">
+      row.innerHTML = `<img src="/media/glass/${item.grams ? "atelier-powder-480" : "lab-thumb-640"}.webp" alt="">
         <button class="remove" data-op="remove"><svg aria-hidden="true"><use href="#plus"/></svg></button>
         <div class="tile-caption"><strong></strong><span class="amount"></span></div>
         <small></small>
