@@ -20,9 +20,9 @@
   <link rel="stylesheet" href="/media/glass/studio.css">
   <link rel="stylesheet" href="/media/glass/facets.css">
   <link rel="stylesheet" href="/media/glass/frame.css?rev=8592dad13d01">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=044672dd2670">
+  <link rel="stylesheet" href="/media/glass/production.css?rev=3221a6b22dc5">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=5fd3907fe583"></script>
+  <script defer src="/media/glass/ui.js?rev=5bdb5c7af509"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/">
   <meta property="og:type" content="website">
@@ -85,7 +85,9 @@
 </section>
 <div class="pair"><a href="/shop/serum"><img src="/media/glass/portrait-1080.webp" srcset="/media/glass/portrait-640.webp 640w, /media/glass/portrait-1080.webp 1080w, /media/glass/portrait-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Serum held beside a face" aria-hidden="true" loading="lazy"><span><span class="eyebrow">Daily skincare</span><strong>Serum</strong></span><span class="round"><svg><use href="#arrow"/></svg></span></a><a href="/shop/powder"><img src="/media/glass/mineral-1080.webp" srcset="/media/glass/mineral-640.webp 640w, /media/glass/mineral-1080.webp 1080w, /media/glass/mineral-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Blue powder in a scoop" aria-hidden="true" loading="lazy"><span><span class="eyebrow">Cosmetic formulation</span><strong>Powder</strong></span><span class="round"><svg><use href="#arrow"/></svg></span></a>
 </div>
-<section class="link-strip"><a href="/materials">Compare four copper peptides for formulation ↗</a>
+<section class="link-strip comparison-links">
+  <button data-show="compare">Compare formats <svg><use href="#plus"/></svg></button>
+  <a href="/materials">Compare four copper peptides for formulation ↗</a>
 </section>
 <section id="science" class="split">
 <div class="art" aria-hidden="true"></div>
@@ -119,7 +121,30 @@
 <details><summary>What does Copper Tripeptide-1 mean?</summary><p>It’s the name used on cosmetic labels for GHK-Cu, a complex of copper and the peptide made from glycine, histidine and lysine.</p></details>
 <details><summary>When can I order?</summary><p>Ordering and pricing are pending. Choose a product to get one email when ordering opens.</p><a class="textlink" href="/alerts" data-alert>Get notified <svg><use href="#arrow"/></svg></a></details>
 </div></section>
-  </main><dialog aria-labelledby="heading"><button id="close" aria-label="Close"><svg><use href="#plus"/></svg></button><div id="panel"></div></dialog>
+  </main>
+<template id="comparison">
+<div class="format-cards">
+  <article>
+    <div class="format-visual"><img src="/media/glass/serum-640.webp" loading="lazy" alt="Copper Peptide Serum bottle"></div>
+    <h3><a href="/shop/serum">Serum <svg><use href="#arrow"/></svg></a></h3>
+    <dl>
+      <div><dt>For</dt><dd>Daily skincare</dd></div>
+      <div><dt>Use</dt><dd>Apply to unbroken skin after patch testing.</dd></div>
+      <div><dt>Size</dt><dd>30 mL target, pending confirmation</dd></div>
+    </dl>
+  </article>
+  <article>
+    <div class="format-visual"><img src="/media/glass/powder-640.webp" loading="lazy" alt="GHK-Cu powder vial"></div>
+    <h3><a href="/shop/powder">Powder <svg><use href="#arrow"/></svg></a></h3>
+    <dl>
+      <div><dt>For</dt><dd>Cosmetic formulators</dd></div>
+      <div><dt>Use</dt><dd>Formulation only. Never apply directly to skin.</dd></div>
+      <div><dt>Size</dt><dd>1 g or 5 g</dd></div>
+    </dl>
+  </article>
+</div>
+</template>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Close"><svg><use href="#plus"/></svg></button><div id="panel"></div></dialog>
 <footer class="halo" id="footer" data-site-footer>
 <section class="orb"><a href="/" class="identity" aria-label="GHK Labs home"><img src="/brand/logo-light.svg" width="171" height="40" alt="GHK Labs"></a><span class="sr-only">Copper Tripeptide-1 for the look and feel of skin</span></section>
 <section class="halo-info">

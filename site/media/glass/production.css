@@ -1047,3 +1047,490 @@ dt {
   align-items: baseline;
 }
 .edition .order .pack-summary .pack-link {margin: 0}
+/* Editorial glass surfaces */
+:root {
+  --frost: linear-gradient(122deg, #ffffffed, #f8fbffae);
+  --lift: inset 0 1px 1px white, 0 10px 32px #0a377010;
+  --wash:
+    radial-gradient(ellipse at 90% 0%, #d6e9ff, transparent 60%),
+    linear-gradient(135deg, #f6faff, #eaf4ff);
+}
+#guide .ritual,
+#guide .ingredient-facts {
+  align-items: center;
+  background: var(--wash);
+  border: 0;
+}
+#guide .editorial-photo {
+  width: 100%;
+  height: clamp(370px, 34vw, 640px);
+  object-fit: cover;
+  border-radius: 26px;
+}
+#guide .ritual h2,
+#guide .ingredient-facts h2,
+.material-strip h2 {
+  font-size: clamp(38px, 4.1vw, 86px);
+}
+#guide .kicker,
+.material-strip .kicker {
+  color: #1245c5;
+}
+#guide .steps,
+.checks-list {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+}
+#guide .steps li,
+.checks-list > div {
+  counter-increment: step;
+  position: relative;
+  padding: 18px 0 18px 54px;
+  border-top: 1px solid #164c8825;
+}
+#guide .steps li:before,
+.checks-list > div:before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  font: 14px Mono;
+  color: #1546dc;
+  background: var(--frost);
+  border-radius: 50%;
+  box-shadow: var(--lift);
+}
+#guide .caution {
+  font-size: max(15px, 0.95em);
+  line-height: 1.6;
+  color: #314463;
+}
+#guide .formula {
+  background: linear-gradient(#eaf4ff, white);
+  border: 0;
+  padding-top: 0;
+}
+#guide .spec-list,
+#guide .records > div:last-child,
+.format-cards article,
+.material-strip .collection-print a,
+.chapters {
+  background: var(--frost);
+  box-shadow: var(--lift);
+  border: 1px solid white;
+  border-radius: 24px;
+}
+#guide .spec-list,
+#guide .records > div:last-child {
+  padding: clamp(18px, 2.1vw, 42px);
+  margin: 0;
+}
+#guide .spec-list > div {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 20px;
+}
+#guide .spec-list > div + div {
+  border-top: 1px solid #21456e22;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+#guide .spec-list dd,
+.checks-list dd,
+.format-cards dd {
+  margin: 0;
+}
+#guide .records {
+  background: linear-gradient(140deg, #f9fcff, #e3efff);
+}
+#guide .records .lot-record {
+  background: linear-gradient(120deg, #f1f7ff, #dfeeff);
+  margin: 0 0 14px;
+}
+#guide .lot-record h3 {
+  margin: 0 0 6px;
+  font-size: 1.35em;
+  letter-spacing: -0.045em;
+  font-weight: 520;
+}
+#guide .lot-record .pending {
+  margin: 0;
+}
+#guide .records a:not(.button) {
+  display: inline-block;
+  font-size: 0.93em;
+}
+
+#guide :is(.formula, .ritual, .ingredient-facts) h2 em,
+.matrix h2 em,
+.choose h2 em,
+.material-strip h2 em {
+  font:
+    italic 1.14em/0.94 Instrument,
+    serif;
+  letter-spacing: -0.035em;
+}
+/* Format comparison, shared by Shop and the comparison drawer */
+.comparison-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.comparison-links button {
+  background: #edf4ff;
+  color: #113cb9;
+  padding: 12px 20px;
+  border-radius: 32px;
+}
+.edit .matrix,
+.matrix,
+dialog:has(.choose) {
+  background: var(--wash);
+}
+.format-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 40px);
+}
+.format-cards article {
+  position: relative;
+  padding: clamp(20px, 2.5vw, 48px);
+  background:
+    radial-gradient(ellipse 58% 70% at 80% 0%, #c0dbff, transparent),
+    var(--frost);
+}
+.format-cards h3 {
+  margin: 0 0 1em;
+  font-size: clamp(32px, 3.5vw, 80px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.1;
+}
+.format-cards a svg {
+  width: 0.75em;
+  height: 0.75em;
+  color: var(--blue);
+}
+.format-cards a:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+}
+.format-cards a:hover {
+  color: var(--blue);
+}
+.format-cards dl {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 24px);
+}
+.format-cards dl div {
+  display: grid;
+  grid-template-columns: 20% 1fr;
+  padding: 14px 0;
+  border-top: 1px solid #123b7024;
+}
+.format-cards dt {
+  color: #375483;
+}
+.format-visual {
+  position: absolute;
+  top: -6%;
+  right: -2%;
+  height: 32%;
+  filter: drop-shadow(0 9px 9px #13367836);
+  pointer-events: none;
+}
+.format-visual img {
+  display: block;
+  height: 100%;
+  max-width: none;
+  width: auto;
+}
+.format-cards article:first-child img {
+  clip-path: polygon(
+    75% 2%,
+    78% 1.5%,
+    84% 3%,
+    89% 7%,
+    90.4% 10%,
+    85% 40%,
+    86% 42%,
+    77% 94%,
+    75% 97%,
+    68% 96%,
+    60% 92%,
+    57.5% 88%,
+    68% 32%,
+    69.7% 31%
+  );
+}
+.format-cards article:last-child img {
+  clip-path: polygon(
+    68% 12%,
+    72% 12%,
+    80% 18%,
+    85% 28%,
+    85% 36%,
+    82% 40%,
+    82% 51%,
+    66% 95%,
+    64% 97%,
+    57% 95%,
+    48% 86%,
+    45% 77%,
+    45% 73%,
+    63% 23%,
+    66% 21%
+  );
+}
+dialog:has(.choose) {
+  width: min(920px, 100%);
+  height: fit-content;
+  max-height: 100dvh;
+  margin: auto;
+  border-radius: 28px;
+}
+dialog .choose {
+  padding: 54px 4% 32px;
+}
+dialog .choose h2 {
+  font-size: clamp(34px, 5vw, 56px);
+  margin: 12px 0 34px;
+}
+dialog .format-cards article {
+  padding: 22px;
+}
+dialog .format-cards h3 {
+  font-size: 32px;
+}
+dialog .format-cards dl {
+  font-size: 15px;
+}
+dialog .format-visual {
+  height: 30%;
+}
+.material-strip {
+  background:
+    linear-gradient(90deg, #f4f9ff 2%, #eef6ffb3 35%, transparent 72%),
+    url(molecule-1920.webp) center/cover;
+}
+.material-strip .collection-print {
+  gap: 12px;
+}
+.material-strip .collection-print a {
+  display: block;
+  text-decoration: none;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+  font-size: clamp(14px, 1.1vw, 20px);
+  padding: 16px;
+  backdrop-filter: blur(18px);
+}
+.material-strip .collection-print a:hover {
+  background: white;
+  color: var(--blue);
+}
+.collection-print img {
+  height: clamp(75px, 8vw, 180px);
+  object-fit: contain;
+}
+.material-strip .plate-cap {
+  background: #f5faffeb;
+  border-radius: 14px;
+  padding: 8px 16px;
+}
+
+/* Research journal */
+.article.grid {
+  background: linear-gradient(110deg, #eff6ff, white 40%);
+}
+.article aside.chapters,
+.journal .chapters {
+  position: sticky;
+  top: calc(var(--nav) + 12px);
+  z-index: 3;
+  background: #f8fbffed;
+  backdrop-filter: blur(18px);
+  box-shadow: var(--lift);
+  padding: 12px;
+}
+.chapters ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.article .chapters .kicker {
+  margin: 12px 15px;
+}
+.chapters ol li a,
+.article .chapters ol li a {
+  display: block;
+  color: #243656;
+  text-decoration: none;
+  margin: 0;
+  border: none;
+  font-size: clamp(15px, 1.1vw, 20px);
+  padding: 12px 14px;
+  border-radius: 16px;
+  line-height: 1.4;
+}
+.chapters ol li a:is(:hover, [aria-current]),
+.article .chapters ol li a:is(:hover, [aria-current]) {
+  background: #e1eeff;
+  color: #103cc6;
+}
+.journal {
+  background: #f2f7ff;
+  padding-top: 12px;
+}
+.journal .chapters {
+  width: fit-content;
+  max-width: 94%;
+  margin: auto;
+  border-radius: 40px;
+  padding: 5px;
+}
+.journal .chapters ol {
+  display: flex;
+}
+.journal #lot-index {
+  border: none;
+}
+.journal .detail-row {
+  background: white;
+}
+#certificate-guide .checks-list > div:first-child {
+  border: 0;
+}
+#certificate-guide .checks-list dt {
+  font-size: 1.23em;
+  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+#certificate-guide .grid {
+  align-items: center;
+}
+#certificate-guide .anatomy {
+  background: var(--frost);
+  box-shadow: var(--lift);
+  padding: 16px;
+  border-radius: 24px;
+}
+.article .body .evidence-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #133aa1;
+  background: linear-gradient(120deg, #ebf5ff, #d5e8ff);
+  padding: 8px 14px;
+  border-radius: 20px;
+  box-shadow: inset 0 1px 3px #1146ac12;
+  font-size: 12px;
+}
+.article .body .evidence-tag:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #1544e9;
+}
+.article .body [data-class="human"].evidence-tag {
+  color: #6d351e;
+  background: #ffefe4;
+}
+.article .body [data-class="human"].evidence-tag:before {
+  background: #af5224;
+}
+.article .body .source {
+  display: block;
+  font-size: 0.92em;
+  margin: 0;
+  line-height: 1.55;
+}
+.article .body #color:before,
+.article .body #people:before {
+  content: "";
+  display: block;
+  height: clamp(120px, 14vw, 250px);
+  border-radius: 20px;
+  margin-bottom: 26px;
+  background: url(../06-serum-macro-b02-1280.webp) center 42% / cover;
+}
+.article .body #people:before {
+  background-image: url(lab-1080.webp);
+  background-position: center 52%;
+}
+@media (max-width: 760px) {
+  #guide .editorial-photo {
+    height: 65vw;
+    border-radius: 20px;
+    object-position: 50% 42%;
+  }
+  #guide .spec-list > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  #guide .kicker {
+    margin-top: 0;
+  }
+  .format-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .format-cards dl div {
+    padding: 10px 0;
+  }
+  .format-cards h3 {
+    margin-bottom: 26px;
+  }
+  .matrix h2 {
+    margin-bottom: 30px;
+  }
+  .format-visual,
+  dialog .format-visual {
+    height: min(30%, 23vw);
+    right: 0;
+  }
+  .material-strip {
+    background-image:
+      linear-gradient(#f4f9ff 5%, #eef6ff33 70%), url(molecule-1080.webp);
+    background-position: 70% center;
+  }
+  .material-strip .collection-print a {
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .article aside.chapters {
+    min-width: 0;
+    max-width: 100%;
+    padding: 5px;
+    border-radius: 30px;
+  }
+  .article .chapters .kicker {
+    display: none;
+  }
+  .article .chapters ol,
+  .journal .chapters ol {
+    display: flex;
+    overflow: auto;
+    border-radius: 24px;
+  }
+  .article .chapters ol li a,
+  .journal .chapters ol li a {
+    white-space: nowrap;
+    padding: 11px;
+    font-size: 14px;
+  }
+  .article .body .evidence-tag {
+    font-size: 11px;
+  }
+}

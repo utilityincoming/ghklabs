@@ -34,6 +34,15 @@ def storefront(route):
     return route.fulfill(path=file)
 
 
+def check_journal(page):
+    for route, chapter in [("/science", "#color"), ("/quality", "#certificate-guide")]:
+        page.goto(ORIGIN + route)
+        link = page.locator(f'.chapters a[href="{chapter}"]')
+        link.click()
+        expect(link).to_have_attribute("aria-current", "location")
+        expect(page.locator(".chapters [aria-current]")).to_have_count(1)
+
+
 def check_formats(page):
     page.goto(ORIGIN + "/")
     serum, powder = page.locator(".formats button").all()
@@ -43,11 +52,20 @@ def check_formats(page):
     expect(page.locator("#explore")).to_have_attribute("href", "/shop/powder")
     expect(page.locator("footer [data-alert]")).to_have_attribute("href", "/alerts?item=R1")
     page.click("#hero .compare")
-    expect(page.locator("dialog")).to_be_visible()
+    cards = page.locator("dialog .format-cards")
+    expect(cards).to_be_visible()
+    expect(cards.locator("a")).to_have_text(["Serum", "Powder"])
+    expect(cards).to_contain_text("Never apply directly to skin.")
     page.keyboard.press("Escape")
     serum.click()
     expect(powder).to_have_attribute("aria-pressed", "false")
     expect(page.locator("#explore")).to_have_attribute("href", "/shop/serum?source=home")
+    page.goto(ORIGIN + "/shop")
+    page.click('[data-show="compare"]')
+    expect(cards).to_be_visible()
+    expect(cards.locator("a").last).to_have_attribute("href", "/shop/powder")
+    expect(cards).to_have_text(page.locator(".matrix .format-cards").text_content())
+    page.keyboard.press("Escape")
     page.goto(ORIGIN + "/shop/powder?pack=R2")
     expect(page.locator(".pack-link:visible")).to_have_attribute("href", "#spec-R2")
     page.check(".pack-choice [value=R1]")
@@ -127,6 +145,7 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.route("**/*", storefront)
+            check_journal(page)
             check_formats(page)
             check_alerts(page)
             check_bag(page)

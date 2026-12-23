@@ -17,12 +17,21 @@ const revisions = new Map(["frame.css", "production.css", "ui.js"].map(name => {
   return [path, revision];
 }));
 
+// The homepage dialog uses the same accessible, static cards as the Shop.
+const cards = readFileSync("site/shop.html", "utf8").match(/<div class="format-cards">[\s\S]*?<\/div>\n(?=<\/section>)/);
+assert(cards, "Missing Shop comparison");
+
 for (const file of readdirSync("site", { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const original = readFileSync("site/" + file, "utf8");
   if (!original.includes("data-liquid")) continue;
   const route = original.match(/data-route="([^"]+)"/)[1];
   let html = original;
+  if (file === "index.html") {
+    const comparison = /<template id="comparison">[\s\S]*?<\/template>/;
+    assert.match(html, comparison);
+    html = html.replace(comparison, `<template id="comparison">\n${cards[0]}</template>`);
+  }
   for (const [path, revision] of revisions) {
     const attr = path.endsWith(".js") ? "src" : "href";
     const style = new RegExp(`${attr}="${path.replace(".", "\\.")}(?:\\?rev=[a-f0-9]+)?"`);
