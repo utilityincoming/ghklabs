@@ -1,0 +1,253 @@
+.daylight header {
+  background: #fafcff;
+}
+.edition {
+  position: relative;
+  min-height: clamp(665px, 100svh - var(--nav), 65vw);
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+}
+.edition h1 {
+  font-size: 5vw;
+  line-height: 1;
+  letter-spacing: -0.07em;
+  margin: 0.34em 0;
+  font-weight: 485;
+}
+.edition p {
+  font-size: clamp(16px, 1.21vw, 23px);
+  max-width: 26em;
+}
+.info .cta,
+.learn,
+.fill {
+  width: 100%;
+  justify-content: space-between;
+}
+.learn {
+  margin-top: 1.55vw;
+  padding: 1vw 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.learn:hover {
+  color: var(--blue);
+}
+.fill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: start;
+  margin-top: 2vw;
+  font-size: 15px;
+}
+.fill span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #37496a;
+}
+.edition fieldset {
+  margin: 1.6vw 0 0.6vw;
+}
+.edition label {
+  padding: 9px 22px;
+}
+.focus,
+.detail-shot {
+  overflow: hidden;
+  position: relative;
+}
+.visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.visual .pic-serum {
+  object-position: 94% center;
+}
+.visual .pic-powder {
+  object-position: 91% center;
+}
+.samples {
+  display: flex;
+  gap: 10px;
+  z-index: 1;
+  position: absolute;
+}
+.samples button {
+  width: clamp(56px, 5.1vw, 94px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 2px solid #ffffffa8;
+  background: #fff;
+}
+.samples button[aria-pressed="true"] {
+  border-color: white;
+  outline: 2px solid var(--blue);
+}
+.samples button:hover {
+  transform: translateY(-3px);
+}
+.detail {
+  grid-template-columns: 58% 42%;
+  padding: 2vw;
+  gap: 0;
+  background: white;
+}
+.detail .visual {
+  display: grid;
+  grid-template-columns: 2.15fr 1fr;
+  gap: 0.78vw;
+  height: clamp(600px, 100svh - var(--nav) - 4vw, 56vw);
+  position: relative;
+}
+.detail .focus,
+.detail .detail-shot {
+  border-radius: 1.3vw;
+}
+.detail .visual > div:not(.samples) img {
+  position: absolute;
+  inset: 0;
+}
+.detail .focus .pic-serum {
+  object-position: 84% center;
+}
+.detail .focus .pic-powder {
+  object-position: 82% center;
+}
+.detail-shot .pic-pipette {
+  object-position: 62% center;
+}
+.detail-shot :is(.pic-serum, .pic-powder) {
+  object-position: 74% center;
+}
+.detail .samples {
+  bottom: 2vw;
+  left: 2vw;
+}
+.detail .samples button {
+  width: 4.1vw;
+  border-radius: 12px;
+}
+.detail .info {
+  padding: 2vw 3.5vw 2vw 4.6vw;
+}
+.detail h1 {
+  font-size: 4.83vw;
+}
+.detail h1 em {
+  font:
+    italic 1.42em/0.93 Instrument,
+    serif;
+  letter-spacing: -0.045em;
+}
+.detail .cta {
+  background: #071530;
+}
+.detail .cta:hover {
+  background: var(--blue);
+}
+.detail .learn {
+  padding-top: 20px;
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  .detail .visual {
+    height: 55vw;
+    grid-template-columns: 2.35fr 1fr;
+  }
+  .detail .samples button {
+    width: 5vw;
+  }
+  .detail .info {
+    padding: 2vw 1.6vw 2vw 3vw;
+  }
+  .detail .focus .pic-powder {
+    object-position: 79% center;
+  }
+  .detail .focus .pic-serum {
+    object-position: 82% center;
+  }
+  .fill {
+    flex-wrap: wrap;
+  }
+  .fill span {
+    margin-left: 0;
+  }
+  .info .cta {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .edition {
+    display: block;
+    padding: 0;
+    min-height: 0;
+  }
+  .detail .visual {
+    position: relative;
+    height: clamp(260px, 38svh, 92vw);
+    max-height: 540px;
+  }
+  .detail .info {
+    width: auto;
+    padding: 7vw 6vw;
+  }
+  .edition h1 {
+    font-size: 11vw;
+  }
+  .edition fieldset,
+  .fill {
+    margin: 18px 0 8px;
+  }
+  .learn {
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+  .detail .visual {
+    margin: 3vw;
+    gap: 2vw;
+  }
+  .detail .focus,
+  .detail .detail-shot {
+    border-radius: 14px;
+  }
+  .detail .samples button {
+    width: 11vw;
+    border-radius: 9px;
+  }
+  .detail .samples {
+    gap: 6px;
+    left: 3vw;
+    bottom: 3vw;
+  }
+  .fill {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1200px) {
+  .edition .info .cta {
+    gap: 8px;
+  }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 3/4) {
+  .detail .visual {
+    height: 75vw;
+  }
+}
+.detail .samples button:focus-visible {
+  outline: 3px solid white;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+@media (max-width: 760px) and (max-aspect-ratio: 3/4) {
+  .detail.powder .visual {
+    height: clamp(240px, 35svh, 89vw);
+  }
+  .detail.powder .info {
+    padding-top: 5vw;
+  }
+}

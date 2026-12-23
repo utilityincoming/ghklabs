@@ -24,6 +24,7 @@ jobs:
             fi
           fi
           node scripts/lots.mjs
+          node scripts/layout.mjs
           node scripts/seller.mjs
           node scripts/evidence.mjs
           node scripts/checkout.mjs

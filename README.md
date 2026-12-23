@@ -46,7 +46,7 @@ Lot facts live only in `site/lots.json`, with each manufacturer certificate uned
 
 Update suggested or confirmed retail only in `site/pricebook.json`. The accepted pack ladder takes precedence over rounding a fresh model recommendation. `evaluatePrice` in `site/pricing.js` computes floor, target, rounding and the serum ceiling. Run it privately with verified costs, previous cost, previous check date and original retail when reviewing changes. Keep confidential wholesale out of public files. Record the new review date on sign-off. A null cost or review date means evidence is pending. Larger tiers and the conditional bundle are planning inputs only.
 
-Shared navigation lives in `site/layout.js`. When changing links, update the static header and footer in each HTML file too. The internal component reference is at `/styleguide`.
+Shared navigation lives in `site/layout.js`. Run `node scripts/layout.mjs --write` after editing it to refresh the static header and footer on public pages and copy the branded error page to the Vercel root. Run `node scripts/layout.mjs` to check for drift. The storefront uses the responsive images, fonts and shared styles under `site/media/glass/`. The Bag collects one-time ordering alerts in preview mode. A direct visit requires the visitor to select an item. The internal component reference is at `/styleguide`.
 
 Greenfield project set up for [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (EGM) design-driven development.
 

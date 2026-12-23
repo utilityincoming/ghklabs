@@ -1,23 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="tide">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Customer support · GHK Labs</title>
   <meta name="description" content="Get help with alerts, orders, returns and manufacturer documents.">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="mask-icon" href="/mask-icon.svg" color="#102FC4">
+  <link rel="icon" href="/media/glass/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/media/glass/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/media/glass/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="/media/glass/apple-touch-icon.png" sizes="180x180">
+  <link rel="mask-icon" href="/media/glass/mask-icon.svg" color="#102FC4">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#FAFCFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071332" media="(prefers-color-scheme: dark)">
-  <link rel="preload" href="/media/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-2zI.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="/media/fonts/jizHRFtNs2ka5fXjeivQ4LroWlx-6zATiw.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/media/glass/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/media/glass/style.css">
+  <link rel="stylesheet" href="/media/glass/concepts.css">
+  <link rel="stylesheet" href="/media/glass/site.css">
+  <link rel="stylesheet" href="/media/glass/studio.css">
+  <link rel="stylesheet" href="/media/glass/facets.css">
+  <link rel="stylesheet" href="/media/glass/frame.css">
+  <link rel="stylesheet" href="/media/glass/production.css">
   <script defer src="/config.js"></script>
-  <script defer src="/layout.js"></script>
+  <script defer src="/media/glass/ui.js"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/support">
   <meta property="og:type" content="website">
@@ -34,13 +39,30 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "GHK Labs", "url": "https://ghklabs.com/", "logo": "/brand/mark.svg", "image": "https://ghklabs.com/media/share-default.jpg"}</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body data-route="/support">
-  <a class="skip" href="#main">Skip to content</a>
-  <header data-site-header><a class="brand" href="/" aria-label="GHK Labs home"><svg class="brand-mark" width="21" height="21" aria-hidden="true"><use href="/brand/mark.svg#mark"/></svg>GHK<span>Labs</span></a><nav aria-label="Primary"><a href="/shop/serum">Serum</a>
-<a href="/shop/powder">Powder</a>
+<body id="page-start" class="document-page" data-liquid data-route="/support">
+<svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="liquid-mark" viewBox="0 0 32 32"><clipPath id="notch"><path d="M0 0H32V32H1.77L13.885 19.885L12.115 18.115L0 30.23Z"/></clipPath><g clip-path="url(#notch)"><path d="M16 2C13 7 5 12 5 18A11 11 0 0 0 27 18Q27 16 25 16H17A2.3 2.3 0 0 0 17 20.6H21.4A6 6 0 0 1 10 18Q10 16 16 10L20 14L23.5 10.5Z" fill="currentColor"/><path d="M16 2V10L20 14L23.5 10.5Z" fill="#C9784A"/></g></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top" data-site-header>
+<div class="bar" role="navigation" aria-label="Main">
+  <a href="/" class="identity" aria-label="GHK Labs home"><svg class="sig" aria-hidden="true"><use href="#liquid-mark"/></svg>GHK Labs</a>
+  <div class="direct"><button class="openShop" aria-expanded="false" aria-controls="lineup">Shop<svg aria-hidden="true"><use href="#chev"/></svg></button>
+  <a href="/materials">Materials</a>
 <a href="/science">Science</a>
-<a href="/quality">Quality</a></nav><a class="bag" href="/cart">Bag</a></header>
-  <main id="main" tabindex="-1">
+<a href="/quality">Quality</a>
+<a href="/about">About</a>
+<a href="/launch">Launch</a></div>
+  <a class="basket bag" aria-label="Bag" href="/cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l1 14H3l1-14ZM8.5 10V6a3.5 3.5 0 117 0v4" stroke-linejoin="round"/></svg><span>Bag</span></a>
+  <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><span class="hamb" aria-hidden="true"><b></b><b></b></span></button>
+  <div class="lineup" id="lineup" hidden><a href="/shop/serum" class="preview-product"><img src="/media/glass/serum-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/powder-640.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop">Shop all <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  <div class="panelnav" id="links" hidden><div class="menucards"><a href="/shop/serum" class="preview-product"><img src="/media/glass/serum-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/powder-640.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="large-links"><a href="/shop">Shop</a><a href="/materials">Materials</a>
+<a href="/science">Science</a>
+<a href="/quality">Quality</a>
+<a href="/about">About</a>
+<a href="/launch">Launch</a></div></div>
+</div>
+</header>
+<noscript><div class="fallback"><a href="/shop">Shop</a> · <a href="/materials">Materials</a> · <a href="/science">Science</a> · <a href="/quality">Quality</a> · <a href="/about">About</a> · <a href="/launch">Launch</a></div></noscript>
+<main id="main" tabindex="-1">
 <div class="policy grid">
   <nav class="policy-nav" aria-label="Support topics">
     <p class="kicker">Customer support</p>
@@ -84,14 +106,23 @@
     <p>Our support address is <a href="mailto:support@ghklabs.com">support@ghklabs.com</a>.</p>
   </article>
 </div>
+
   </main>
-  <footer data-site-footer><p class="footer-index">01 — Seller</p><div class="footer-cols"><div><a class="brand" href="/" aria-label="GHK Labs home"><svg class="brand-mark" width="21" height="21" aria-hidden="true"><use href="/brand/mark.svg#mark"/></svg>GHK<span>Labs</span></a><p>Copper Tripeptide-1 for the look and feel of skin</p></div><nav aria-label="Shop"><span class="footer-label" aria-hidden="true">Shop</span><a href="/shop/serum">Serum</a>
-<a href="/shop/powder">Powder</a>
-<a href="/quality">Quality</a></nav><nav aria-label="Policies"><span class="footer-label" aria-hidden="true">Policies</span><a href="/legal/shipping">Shipping</a>
-<a href="/legal/returns">Returns</a>
-<a href="/legal/cosmetic-disclaimer">Cosmetic disclaimer</a>
-<a href="/legal/privacy">Privacy</a>
-<a href="/legal/terms">Terms</a>
-<a href="/legal/raw-material-notice">Raw material notice</a></nav></div><p class="footer-close">© 2026 GHK Labs</p></footer>
+<footer class="halo" id="footer" data-site-footer>
+<section class="orb"><a href="/" class="identity" aria-label="GHK Labs home"><svg class="sig" aria-hidden="true"><use href="#liquid-mark"/></svg>GHK Labs</a><span class="sr-only">Copper Tripeptide-1 for the look and feel of skin</span></section>
+<section class="halo-info">
+  <section class="invite-row"><a class="headline" href="/launch">First to <em>know.</em></a><a class="fbutton" href="/cart">Get updates <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
+  <section class="orbgrid">
+    <section class="cluster"><h2>Collection</h2><a href="/shop">Shop</a><a href="/shop/serum">Serum</a><a href="/shop/powder">Powder</a><a href="/materials">Materials</a></section>
+    <section class="cluster"><h2>The lab</h2><a href="/science">Science</a><a href="/quality">Quality</a><a href="/about">About</a><a href="/#faq">FAQ</a></section>
+    <section class="cluster"><h2>Help</h2><a href="/launch">Launch</a><a href="/cart">Bag</a><a href="/support" aria-current="page">Support</a><a href="/legal/shipping">Shipping</a></section>
+  </section>
+</section>
+<section class="fineprint">
+  <a href="/legal/returns">Returns</a><a href="/legal/cosmetic-disclaimer">Cosmetic disclaimer</a><a href="/legal/raw-material-notice">Raw material notice</a>
+  <a href="/legal/privacy">Privacy</a><a href="/legal/terms">Terms</a>
+</section>
+<section class="fineprint"><span>© GHK Labs · Illustrative imagery</span><a href="#page-start" class="totop" aria-label="Back to top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
+</footer>
 </body>
 </html>
