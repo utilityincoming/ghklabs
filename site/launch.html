@@ -19,9 +19,9 @@
   <link rel="stylesheet" href="/media/glass/site.css">
   <link rel="stylesheet" href="/media/glass/studio.css">
   <link rel="stylesheet" href="/media/glass/facets.css">
-  <link rel="stylesheet" href="/media/glass/frame.css?rev=dbfc9ca4df3f">
+  <link rel="stylesheet" href="/media/glass/frame.css?rev=273e68002b04">
   <link rel="stylesheet" href="/media/glass/collection.css">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=e04a03022180">
+  <link rel="stylesheet" href="/media/glass/production.css?rev=ee4e238ddfd6">
   <script defer src="/config.js"></script>
   <script defer src="/media/glass/ui.js?rev=a8448b715d35"></script>
   <script type="module" src="/store.js"></script>
@@ -73,14 +73,21 @@
 <a class="textlink" href="/shop/serum">Discover the serum <svg><use href="#arrow"/></svg></a>
 </div>
 </section>
-<section id="science" class="split">
-<div class="art" aria-hidden="true"></div>
-<div class="explain"><div class="eyebrow"><i></i>Ingredient science</div>
-<h2>The science<br>of <em>blue.</em></h2>
-<p>Three amino acids form GHK. When GHK binds copper, the complex absorbs some orange-red light. That helps explain the blue you see.</p>
-<div class="key"><span>G</span>Glycine <span>H</span>Histidine <span>K</span>Lysine</div>
-<a class="textlink" href="/science">Read the research <svg class="diag"><use href="#arrow"/></svg></a>
-</div></section>
+<section id="science" class="blue-spectrum" aria-labelledby="spectrum-title">
+  <div class="spectrum-panel">
+    <div class="kicker">Visible light &nbsp; / &nbsp; Wavelength</div>
+    <div class="wavelength">606 <em>nm</em></div>
+    <p>Approximate initial absorption peak in a laboratory solution</p>
+    <div class="spectrum-band" aria-hidden="true"></div>
+    <div class="kicker spectrum-scale"><span>400 nm</span><span>700 nm</span></div>
+  </div>
+  <div>
+    <div class="kicker">Ingredient science</div>
+    <h2 id="spectrum-title">The science<br>of <em>blue.</em></h2>
+    <p>In a laboratory study of GHK-Cu in solution, an absorption band initially peaked near 606 nm. Absorbing some of that orange-red light helps explain why the solution looks blue.</p>
+    <a class="textlink" href="/science#color">Read the color study <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</section>
 <section class="nextlink"><h2>For formulators</h2><a href="/shop/powder">Explore powder <svg><use href="#arrow"/></svg></a></section>
   </main>
 <footer class="halo" id="footer" data-site-footer>

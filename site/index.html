@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/media/glass/site.css">
   <link rel="stylesheet" href="/media/glass/studio.css">
   <link rel="stylesheet" href="/media/glass/facets.css">
-  <link rel="stylesheet" href="/media/glass/frame.css?rev=dbfc9ca4df3f">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=e04a03022180">
+  <link rel="stylesheet" href="/media/glass/frame.css?rev=273e68002b04">
+  <link rel="stylesheet" href="/media/glass/production.css?rev=ee4e238ddfd6">
   <script defer src="/config.js"></script>
   <script defer src="/media/glass/ui.js?rev=a8448b715d35"></script>
   <script type="module" src="/store.js"></script>
@@ -80,14 +80,31 @@
 </div>
 <button class="compare" data-show="compare">Compare formats <svg><use href="#plus"/></svg></button>
 </section>
-<section class="nextlink">
-<h2>Choose your format.</h2><a href="/shop">View the shop <svg><use href="#arrow"/></svg></a>
-</section>
-<div class="pair"><a href="/shop/serum"><img src="/media/glass/portrait-1080.webp" srcset="/media/glass/portrait-640.webp 640w, /media/glass/portrait-1080.webp 1080w, /media/glass/portrait-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Serum held beside a face" aria-hidden="true" loading="lazy"><span><span class="eyebrow">Daily skincare</span><strong>Serum</strong></span><span class="round"><svg><use href="#arrow"/></svg></span></a><a href="/shop/powder"><img src="/media/glass/mineral-1080.webp" srcset="/media/glass/mineral-640.webp 640w, /media/glass/mineral-1080.webp 1080w, /media/glass/mineral-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Blue powder in a scoop" aria-hidden="true" loading="lazy"><span><span class="eyebrow">Cosmetic formulation</span><strong>Powder</strong></span><span class="round"><svg><use href="#arrow"/></svg></span></a>
-</div>
-<section class="link-strip comparison-links">
-  <button data-show="compare">Compare formats <svg><use href="#plus"/></svg></button>
-  <a href="/materials">Compare four copper peptides for formulation ↗</a>
+<section class="format-edit" aria-labelledby="format-title">
+  <div class="format-intro">
+    <h2 id="format-title">Choose your <em>format.</em></h2>
+    <a href="/shop">Shop all <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <div class="format-photos">
+    <a href="/shop/serum">
+      <img src="/media/glass/portrait-1080.webp" srcset="/media/glass/portrait-640.webp 640w, /media/glass/portrait-1080.webp 1080w, /media/glass/portrait-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Serum held beside a face" aria-hidden="true" loading="lazy">
+      <span class="format-label">
+        <span><small>Daily skincare</small><strong>Serum</strong></span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </span>
+    </a>
+    <a href="/shop/powder">
+      <img src="/media/glass/mineral-1080.webp" srcset="/media/glass/mineral-640.webp 640w, /media/glass/mineral-1080.webp 1080w, /media/glass/mineral-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Blue powder in a scoop" aria-hidden="true" loading="lazy">
+      <span class="format-label">
+        <span><small>Cosmetic formulation</small><strong>Powder</strong></span>
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </span>
+    </a>
+  </div>
+  <div class="comparison-links">
+    <button data-show="compare">Compare formats <svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <a href="/materials">Materials index <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
 </section>
 <section id="science" class="split">
 <div class="art" aria-hidden="true"></div>

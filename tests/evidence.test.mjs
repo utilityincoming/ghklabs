@@ -18,6 +18,15 @@ test("science notes match the reviewed data and all papers have a setting", () =
     assert.equal(page.split('id="' + id + '"').length, 2, id);
 });
 
+test("Launch identifies the initial peak as a solution measurement and links the study", () => {
+  const study = records.find(record => record.anchor === "color");
+  const launch = read("site/launch.html");
+  const [, peak] = study.result.match(/initial absorption band peaked near (\d+) nm/);
+  assert.ok(launch.includes(peak + " <em>nm</em>"));
+  assert.match(launch, /initial absorption peak in a laboratory solution/);
+  assert.match(launch, /href="\/science#color"/);
+});
+
 test("reject incomplete, overlapping or unsafe references", () => {
   const first = records[0];
   for (const edit of [{ setting: "product" }, { setting: "" }, { doi: "https://example.com" },

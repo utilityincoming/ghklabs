@@ -303,8 +303,7 @@ button:disabled {
     .material-strip,
     .material-notes,
     .material-notes-grid,
-    .status-page,
-    .link-strip
+    .status-page
   )
   a:not(.button) {
   display: inline;
@@ -350,9 +349,6 @@ button:disabled {
 .ledger td,
 .ledger th {
   padding-right: 10px;
-}
-.link-strip {
-  margin: 0 var(--g) 4vw;
 }
 figure {
   margin: 0;
@@ -1088,18 +1084,6 @@ dt {
   letter-spacing: -0.035em;
 }
 /* Format comparison, shared by Shop and the comparison drawer */
-.comparison-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-}
-.comparison-links button {
-  background: #edf4ff;
-  color: #113cb9;
-  padding: 12px 20px;
-  border-radius: 32px;
-}
 .edit .matrix,
 .matrix,
 dialog:has(.choose) {
@@ -1996,5 +1980,360 @@ dialog:has(.quick-view) #close {
   }
   .quick-view small {
     margin-top: 10px;
+  }
+}
+
+/* Format Edit, Blue Spectrum and Formulator Studio */
+.format-edit,
+.blue-spectrum,
+.pack-studio {
+  padding: 4.6vw var(--g);
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.5;
+}
+:is(.format-edit, .blue-spectrum, .pack-studio) h2 {
+  font-size: clamp(44px, 5vw, 90px);
+  letter-spacing: -0.075em;
+  line-height: 1.04;
+  margin: 0;
+}
+:is(.format-edit, .blue-spectrum, .pack-studio) em {
+  font:
+    italic 1.12em/0.98 Instrument,
+    serif;
+  letter-spacing: -0.035em;
+  color: var(--blue);
+}
+:is(.blue-spectrum, .pack-studio) p {
+  margin: 18px 0 26px;
+  max-width: 45ch;
+  font: inherit;
+}
+:is(.blue-spectrum, .pack-studio) .kicker {
+  margin: 0 0 22px;
+}
+:is(.blue-spectrum, .pack-studio) .textlink {
+  font-size: 16px;
+  gap: 15px;
+}
+.format-intro,
+.format-label,
+.comparison-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.format-intro {
+  margin-bottom: 2.6vw;
+}
+.format-intro a,
+.comparison-links a {
+  font-size: 16px;
+  white-space: nowrap;
+  gap: 6px;
+  min-height: 44px;
+}
+.format-intro a:hover,
+.comparison-links a:hover {
+  color: var(--blue);
+}
+.format-photos,
+.pack-links,
+.pack-studio,
+.blue-spectrum {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.format-photos a {
+  position: relative;
+  display: block;
+  border-radius: 26px;
+  overflow: hidden;
+  height: 29vw;
+}
+.format-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+}
+.format-label {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 16px 24px;
+  border-radius: 20px;
+  backdrop-filter: blur(24px);
+  border: 1px solid #fffd;
+  background: linear-gradient(115deg, #fffffff2, #eff6ffbf);
+}
+.format-label small {
+  display: block;
+  font:
+    12px/1.5 Mono,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.format-label strong {
+  display: block;
+  font-size: clamp(36px, 3.3vw, 70px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+}
+.format-label svg {
+  border-radius: 50%;
+  background: white;
+  width: 46px;
+  height: 46px;
+  padding: 13px;
+  color: var(--blue);
+}
+.format-photos a:is(:hover, :focus-visible) svg {
+  background: var(--blue);
+  color: white;
+}
+.comparison-links {
+  margin-top: 22px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+.comparison-links button {
+  padding: 13px 22px;
+  border-radius: 44px;
+  background: #eaf2ff;
+  color: #1039bc;
+}
+.comparison-links button:hover {
+  color: white;
+  background: var(--blue);
+}
+
+#science.blue-spectrum {
+  background: radial-gradient(
+    ellipse at 24% 44%,
+    #0d2e84,
+    #04091f 51%,
+    #020417
+  );
+  color: white;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 6vw;
+  align-items: center;
+}
+#science.blue-spectrum em {
+  color: #a6d6ff;
+}
+.spectrum-panel {
+  padding: clamp(22px, 2.2vw, 46px);
+  border: 1px solid #b0d3ff55;
+  background: linear-gradient(125deg, #8bb5ff24, #010c3255);
+  border-radius: 28px;
+  box-shadow: inset 1px 1px 5px #ffffff24;
+}
+.blue-spectrum .spectrum-panel p {
+  margin: 0;
+  color: #c5d8f6;
+  font-size: 16px;
+}
+.spectrum-panel .kicker {
+  color: #c2dcff;
+  margin: 0;
+}
+.wavelength {
+  font-size: clamp(60px, 6vw, 118px);
+  font-weight: 440;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  margin: 25px 0 12px;
+}
+#science .wavelength em {
+  font-size: 0.64em;
+}
+.spectrum-band {
+  /* Place the study marker on the illustrated 400–700 nm scale. */
+  --peak: calc((606 - 400) / (700 - 400) * 100%);
+  position: relative;
+  margin: 40px 0 14px;
+  height: clamp(64px, 7vw, 116px);
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(90deg, #ffffff29 0 1px, transparent 1px 5%),
+    linear-gradient(100deg, #ffffff40, transparent 45%),
+    linear-gradient(
+      90deg,
+      #5213f2,
+      #0054ff 18%,
+      #03c7ed 31%,
+      #42da75 45%,
+      #f5e446 59%,
+      #ff812b 68%,
+      #ee2823 80%,
+      #6e0d39
+    );
+  box-shadow:
+    inset 0 1px 7px #fff8,
+    0 6px 34px #318eff5c;
+}
+.spectrum-band::before,
+.spectrum-band::after {
+  content: "";
+  position: absolute;
+  left: var(--peak);
+  translate: -50% 0;
+  background: white;
+}
+.spectrum-band::before {
+  top: -13px;
+  bottom: -13px;
+  width: 2px;
+  box-shadow: 0 0 8px #34261a;
+}
+.spectrum-band::after {
+  top: -19px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.pack-studio {
+  background: linear-gradient(105deg, #f8fbff 28%, #e7f2ff);
+  gap: 5vw;
+  align-items: center;
+}
+.pack-studio > img {
+  width: 100%;
+  /* Follow the text column as the liquid ingredient note opens. */
+  height: 0;
+  min-height: max(370px, 100%);
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 28px;
+}
+.pack-studio h2 a {
+  display: inline;
+}
+.pack-links {
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.pack-links a {
+  padding: 20px;
+  background: #ffffffd9;
+  border: 1px solid white;
+  border-radius: 18px;
+  box-shadow: var(--lift);
+  justify-content: space-between;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+}
+.pack-links svg {
+  color: var(--blue);
+}
+.pack-links a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  border-color: currentColor;
+}
+.pack-studio details {
+  margin-top: 26px;
+  border-bottom: 0;
+  padding: 20px 0 0;
+  font-size: 16px;
+}
+.pack-studio summary {
+  font-size: 17px;
+}
+.pack-studio details p {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .format-edit,
+  #science.blue-spectrum,
+  .pack-studio {
+    padding: 32px var(--g);
+  }
+  :is(.format-edit, .blue-spectrum, .pack-studio) h2 {
+    font-size: clamp(35px, 10.25vw, 54px);
+  }
+  :is(.blue-spectrum, .pack-studio) .kicker {
+    font-size: 11px;
+    margin-bottom: 14px;
+  }
+  .format-intro {
+    margin: 0 0 18px;
+  }
+  .format-photos,
+  .pack-studio,
+  #science.blue-spectrum {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .format-photos a {
+    height: 48vw;
+    border-radius: 20px;
+  }
+  .format-photos img {
+    object-position: center 12%;
+  }
+  .format-label {
+    left: 9px;
+    right: 9px;
+    bottom: 9px;
+    padding: 9px 15px;
+    border-radius: 14px;
+  }
+  .format-label svg {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+  }
+  .format-label small {
+    font-size: 10px;
+  }
+  .format-label strong {
+    font-size: 28px;
+  }
+  .comparison-links {
+    margin-top: 16px;
+    gap: 6px;
+  }
+  .format-intro a,
+  .comparison-links a,
+  .comparison-links button {
+    font-size: 14px;
+  }
+  .comparison-links button {
+    padding: 11px 14px;
+  }
+  #science.blue-spectrum {
+    gap: 30px;
+  }
+  .spectrum-panel {
+    border-radius: 22px;
+  }
+  .spectrum-panel .kicker {
+    margin: 0;
+  }
+  .wavelength {
+    margin: 12px 0;
+  }
+  .pack-studio > img {
+    min-height: 0;
+    height: 42vw;
+    border-radius: 20px;
+  }
+  .pack-links a {
+    padding: 15px;
+    font-size: 26px;
+  }
+  .pack-studio details {
+    margin-top: 18px;
+    padding-top: 14px;
   }
 }
