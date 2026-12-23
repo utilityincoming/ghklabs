@@ -26,7 +26,7 @@ Trust is a fact the reader can check, in the same order each time. Marketplace l
 
 SEO titles and descriptions below obey the same five lines. A serum title names the INCI and the label percent. It does not bid on structure, disease, or a study result.
 
-**Size is split.** The **powder** pack weights (1 g, 5 g) are genuinely commercial — GHK Labs buys bulk and repacks — so they are resolved here. The **serum's 30 mL is a target, not a settled fact**: under dropship the finished bottle's net contents is the partner's label figure, so it is confirmed against the partner's actual fill before publish, the same way `{percent}` is shown as "target 1%." Treat every "30 mL" below as "target 30 mL, pending partner fill." The remaining label/COA braces (`{percent}`, `{lot}`, `{purity}`, `{method}`, `{pH}`, `{date}`, per-pack `{net weight}`) stay blank until the label and released COA supply them.
+**Size is split.** The **powder** pack weights (1 g, 5 g) are genuinely commercial — GHK Labs buys bulk and repacks — so they are resolved here. The **serum's 30 mL is a target, not a settled fact**: under dropship the finished bottle's net contents is the partner's label figure, so it is confirmed against the partner's actual fill before publish, the same way `{percent}` is shown as "target 1%." The target is now 3 × 7 mL with an applicator ([packaging-alignment.md](packaging-alignment.md)). Read every "30 mL" below as "target 3 × 7 mL, pending partner fill." The remaining label/COA braces (`{percent}`, `{lot}`, `{purity}`, `{method}`, `{pH}`, `{date}`, per-pack `{net weight}`) stay blank until the label and released COA supply them.
 
 ---
 

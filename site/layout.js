@@ -7,11 +7,10 @@ function layout(path) {
   const brand = (name, width, height) =>
     `<a href="/" class="identity" aria-label="GHK Labs home"><img src="/brand/${name}.svg" width="${width}" height="${height}" alt="GHK Labs"></a>`;
   const shop = path === "/shop" || path.startsWith("/shop/");
-  const photo = id => path === "/" ? `atelier-${id}-480` : `${id}-640`;
-  const product = (id, name) => link("/shop/" + id,
-    `<img src="/media/glass/${photo(id)}.webp" alt="Illustrative ${name.toLowerCase()} packaging" loading="lazy" aria-hidden="true"><span>${name}</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg>`,
+  const product = (id, name, photo) => link("/shop/" + id,
+    `<img src="/media/glass/${photo}.webp" alt="Illustrative ${name.toLowerCase()} packaging" loading="lazy" aria-hidden="true"><span>${name}</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg>`,
     "preview-product");
-  const cards = product("serum", "Serum") + product("powder", "Powder");
+  const cards = product("serum", "Serum", "set-bottle-640") + product("powder", "Powder", "atelier-powder-480");
   const links = [link("/materials", "Materials"), link("/science", "Science"), link("/quality", "Quality"), link("/about", "About"), link("/launch", "Launch")].join("\n");
   const audience = path.startsWith("/materials") || path === "/shop/powder"
     ? "Copper peptides for cosmetic formulators" : "Copper Tripeptide-1 for the look and feel of skin";
@@ -24,10 +23,9 @@ function layout(path) {
   <div class="lineup" id="lineup" hidden>${cards}${link("/shop", "Shop all " + arrow)}</div>
   <div class="panelnav" id="links" hidden><div class="menucards">${cards}</div><div class="large-links">${link("/shop", "Shop")}${links}</div></div>
 </div>`;
-  const footer = `<section class="orb">${brand("logo-light", 171, 40)}<span class="sr-only">${audience}</span></section>
-<section class="halo-info">
-  <section class="invite-row"><a class="headline" href="/launch">First to <em>know.</em></a><a class="fbutton" href="/alerts" data-alert>Get updates ${arrow}</a></section>
-  <section class="orbgrid">
+  const footer = `<section class="footer-grid">
+  <section class="colophon">${brand("logo-light", 171, 40)}<p>${audience}</p><a class="fbutton" href="/alerts" data-alert>Get updates ${arrow}</a></section>
+  <section class="footer-links">
     <section class="cluster"><h2>Collection</h2>${link("/shop","Shop")}${link("/shop/serum","Serum")}${link("/shop/powder","Powder")}${link("/materials","Materials")}</section>
     <section class="cluster"><h2>The lab</h2>${link("/science","Science")}${link("/quality","Quality")}${link("/about","About")}${link("/#faq","FAQ")}</section>
     <section class="cluster"><h2>Help</h2>${link("/launch","Launch")}${link("/support","Support")}${link("/legal/shipping","Shipping")}</section>
@@ -37,6 +35,6 @@ function layout(path) {
   ${link("/legal/returns","Returns")}${link("/legal/cosmetic-disclaimer","Cosmetic disclaimer")}${link("/legal/raw-material-notice","Raw material notice")}
   ${link("/legal/privacy","Privacy")}${link("/legal/terms","Terms")}
 </section>
-<section class="fineprint"><span>© GHK Labs · Illustrative imagery</span><a href="#page-start" class="totop" aria-label="Back to top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>`;
+<section class="fineprint"><span>© GHK Labs · Illustrative imagery</span><a href="#page-start" class="totop">Back to top ${arrow}</a></section>`;
   return {header, footer};
 }

@@ -52,17 +52,6 @@ html:not([data-mode="live"]) .live-only,
 [data-mode="live"] .live-only {
   display: inline;
 }
-#footer .fineprint {
-  flex-wrap: wrap;
-  gap: 12px 1.65vw;
-  padding-block: 1.15vw;
-}
-#footer .fineprint:last-child {
-  color: #d1d9ef;
-}
-#footer .halo-info {
-  padding-block: 3.6vw 2.6vw;
-}
 :focus-visible {
   outline: 3px solid #2851fa;
   outline-offset: 3px;
@@ -240,9 +229,6 @@ button:disabled {
 }
 .edition .order .pack-choice label {
   padding: 10px 15px;
-}
-#footer .totop {
-  min-height: 34px;
 }
 /* Register, research and specifications */
 .home-records,
@@ -614,8 +600,6 @@ dt {
   letter-spacing: -0.035em;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .panelnav:not([hidden]),
-  .lineup:not([hidden]),
   [role="status"][data-state]:not(:empty) {
     animation: arrive 0.26s ease-out;
   }
@@ -638,21 +622,11 @@ dt {
   .capture-row button {
     width: 100%;
   }
-  .orbgrid {
-    gap: 12px;
-  }
   .material-notes-grid h2 {
     font-size: 28px;
   }
 }
 @media (max-width: 760px) {
-  #footer .fineprint {
-    padding: 16px 0;
-    gap: 12px 18px;
-  }
-  .halo-info {
-    padding-top: 10px;
-  }
   .edition.detail .info {
     padding-block: 32px;
   }
@@ -1195,54 +1169,16 @@ dialog:has(.choose) {
 }
 .format-visual {
   position: absolute;
-  top: -6%;
-  right: -2%;
-  height: 32%;
-  filter: drop-shadow(0 9px 9px #13367836);
+  top: clamp(14px, 1.6vw, 28px);
+  right: clamp(14px, 1.6vw, 28px);
+  width: clamp(72px, 9vw, 150px);
   pointer-events: none;
 }
 .format-visual img {
   display: block;
-  height: 100%;
-  max-width: none;
-  width: auto;
-}
-.format-cards article:first-child img {
-  clip-path: polygon(
-    75% 2%,
-    78% 1.5%,
-    84% 3%,
-    89% 7%,
-    90.4% 10%,
-    85% 40%,
-    86% 42%,
-    77% 94%,
-    75% 97%,
-    68% 96%,
-    60% 92%,
-    57.5% 88%,
-    68% 32%,
-    69.7% 31%
-  );
-}
-.format-cards article:last-child img {
-  clip-path: polygon(
-    68% 12%,
-    72% 12%,
-    80% 18%,
-    85% 28%,
-    85% 36%,
-    82% 40%,
-    82% 51%,
-    66% 95%,
-    64% 97%,
-    57% 95%,
-    48% 86%,
-    45% 77%,
-    45% 73%,
-    63% 23%,
-    66% 21%
-  );
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
 }
 dialog:has(.choose) {
   width: min(920px, 100%);
@@ -1266,9 +1202,6 @@ dialog .format-cards h3 {
 }
 dialog .format-cards dl {
   font-size: 15px;
-}
-dialog .format-visual {
-  height: 30%;
 }
 .material-strip {
   background:
@@ -1752,11 +1685,6 @@ dialog .format-visual {
   }
   .matrix h2 {
     margin-bottom: 30px;
-  }
-  .format-visual,
-  dialog .format-visual {
-    height: min(30%, 23vw);
-    right: 0;
   }
   .material-strip {
     background-image:
@@ -2778,11 +2706,7 @@ dialog:has(.quick-view) #close {
     mask-image: linear-gradient(90deg, transparent 38%, #0001 59%, black 78%);
   }
 }
-#top :is(.direct a:not(.basket), .openShop, .large-links a):is(:hover, :focus-visible) {
-  color: var(--blue);
-}
 @media (prefers-reduced-motion: no-preference) {
-  #top :is(.direct a, .openShop, .large-links a),
   .page-preview svg {
     transition: color 200ms, background-color 200ms;
   }

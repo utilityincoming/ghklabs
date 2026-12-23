@@ -36,7 +36,7 @@ export function slots({ history, current }) {
   const latest = history.find(r => r.product === "serum");
   const pending = '<span class="pending">Awaiting release</span>';
   const status = serum ? "Released" : latest ? "Recalled" : pending;
-  const fill = label?.size ? field("Net contents", label.size) : field("Target fill", "30 mL, pending label confirmation");
+  const fill = label?.size ? field("Net contents", label.size) : field("Target fill", "3 × 7 mL, pending label confirmation");
   const representative = "Representative lot. Check the code on your unit to find its certificate.";
   const weights = { R1: "1 g", R2: "5 g" };
   const packLinks = [];
@@ -68,14 +68,14 @@ ${record ? `<p>${representative}</p>${specs(record, sku)}` :
 <tbody><tr><td data-label="Lot">${latest.lot}</td><td data-label="Status">${status}</td><td data-label="Certificate">${certificate(latest)}</td><td data-label="File hash"><a href="/quality#${latest.id}">View SHA-256</a></td></tr></tbody>
 </table>` : '<a class="release-guide" href="/quality#certificate-guide">How to read a certificate →</a>'
     },
-    "shop": { contents: `<p>${label?.size ? "Net contents · " + escape(label.size) : "Target net contents · 30 mL"}</p>` },
+    "shop": { contents: `<p>${label?.size ? "Net contents · " + escape(label.size) : "Target net contents · 3 × 7 mL"}</p>` },
     "shop/serum": {
       fill,
       formula: (label ? field("Copper Tripeptide-1", label.percent ?? "Pending label confirmation") + field("Full INCI", label.inci ?? "Pending label confirmation") + (label.pH ? field("pH", label.pH) : "") :
         field("Concentration and full INCI", "Pending label confirmation.")) + fill,
       certificate: serum ? `<div class="lot-record"><p>${representative}</p>${specs(serum)}</div>` :
         latest ? `<p><a href="/quality#${latest.id}">Lot ${latest.lot} recalled</a>. No current lot is available.</p>` :
-          "<p>Each bottle carries a lot code. The manufacturer’s certificate will be posted when the first lot is released.</p>"
+          "<p>Each set carries a lot code. The manufacturer’s certificate will be posted when the first lot is released.</p>"
     },
     "shop/powder": { packs, packLinks: packLinks.join("\n") }
   };
