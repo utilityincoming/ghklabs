@@ -35,8 +35,8 @@ function decodePng(buf) {
   }
   const raw = inflateSync(Buffer.concat(idat));
   assert.equal(buf[24], 8, "8-bit samples");
-  assert.equal(buf[25], 2, "opaque RGB favicon");
-  const stride = width * 3;
+  assert.equal(buf[25], 6, "RGBA favicon");
+  const stride = width * 4;
   const pixels = Buffer.alloc(stride * height);
   let prev = Buffer.alloc(stride);
   for (let y = 0; y < height; y++) {
@@ -44,9 +44,9 @@ function decodePng(buf) {
     const row = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
     assert.ok(filter <= 4);
     for (let i = 0; i < stride; i++) {
-      const left = row[i - 3] ?? 0;
+      const left = row[i - 4] ?? 0;
       const up = prev[i];
-      const corner = prev[i - 3] ?? 0;
+      const corner = prev[i - 4] ?? 0;
       if (filter === 1) row[i] += left;
       if (filter === 2) row[i] += up;
       if (filter === 3) row[i] += (left + up) >> 1;
@@ -62,8 +62,8 @@ function decodePng(buf) {
     prev = row;
   }
   return (x, y) => {
-    const offset = y * stride + x * 3;
-    return "#" + pixels.toString("hex", offset, offset + 3).toUpperCase();
+    const offset = y * stride + x * 4;
+    return [...pixels.subarray(offset, offset + 4)];
   };
 }
 
@@ -117,18 +117,27 @@ test("pages do not keep the retired touch icon or a cache-busted icon url", () =
 test("favicon is the optical size, not the page mark", () => {
   const source = readFileSync(join(site, "brand/favicon.svg"), "utf8");
   assert.equal(readFileSync(join(site, "favicon.svg"), "utf8"), source);
-  assert.doesNotMatch(source, /gradient/i);
-  assert.match(readFileSync(join(site, "brand/mark.svg"), "utf8"), /radialGradient/);
-  const [field, top, bottom, glint] = [...source.matchAll(/fill="(#[0-9A-F]+)"/g)].map(m => m[1]);
-  assert.deepEqual([field, top, bottom, glint], ["#F0F7FF", "#3476FF", "#0729D8", "#BAEEFF"]);
+  assert.notEqual(source, readFileSync(join(site, "brand/mark.svg"), "utf8"));
+  assert.match(source, /viewBox="0 0 32 32"/);
+  assert.match(source, /<linearGradient/);
+  assert.match(source, /<radialGradient/);
   for (const size of [16, 32]) {
     const png = readFileSync(join(site, `favicon-${size}.png`));
     assert.deepEqual(pngSize(png), [size, size]);
     const pixel = decodePng(png);
     const scale = size / 16;
-    assert.equal(pixel(0, 0), field);
-    assert.equal(pixel(7 * scale, 5 * scale), top);
-    assert.equal(pixel(11 * scale, 11 * scale), bottom);
+    for (const x of [0, size - 1]) {
+      for (const y of [0, size - 1]) assert.equal(pixel(x, y)[3], 0);
+    }
+    // Keep the bright wave legible between two opaque blue lobes at tab size.
+    assert.deepEqual(pixel(7 * scale, 9 * scale), [246, 253, 255, 255]);
+    const top = pixel(7 * scale, 5 * scale);
+    const bottom = pixel(11 * scale, 11 * scale);
+    for (const [red, green, blue, alpha] of [top, bottom]) {
+      assert.equal(alpha, 255);
+      assert.ok(blue > 210 && blue > green && green > red);
+    }
+    assert.ok(top[1] > bottom[1] + 40, "upper lobe stays lighter");
   }
 });
 

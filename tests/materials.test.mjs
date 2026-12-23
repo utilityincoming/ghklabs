@@ -67,7 +67,10 @@ test("catalog detail routes and consent stay specific to one identity", () => {
     assert.equal(heading.replaceAll(/<\/?em>/g, ""), m.name);
     const sheet = page.split('<article class="material-sheet"')[1].split("</article>")[0];
     const image = html.split(`href="${route}">`)[1].split(">")[0];
-    assert.ok(sheet.includes(image));
+    const detail = image.replace(/sizes="[^"]+"/, 'sizes="(max-width: 760px) 90vw, 45vw"');
+    assert.ok(sheet.includes(detail));
+    const thumbnail = image.match(/srcset="([^ ]+)/)[1];
+    assert.ok(sheet.includes(`src="${thumbnail}" width="52"`));
     assert.ok(sheet.includes(`href="${route}" aria-current="page"`));
     assert.equal(sheet.match(/aria-current="page"/g).length, 1);
     assert.ok(sheet.includes('href="/quality#lot-index"'));

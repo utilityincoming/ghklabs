@@ -1187,20 +1187,105 @@ dt {
     radial-gradient(ellipse at 90% 0%, #d6e9ff, transparent 60%),
     linear-gradient(135deg, #f6faff, #eaf4ff);
 }
-#guide .ritual,
-#guide .ingredient-facts {
+/* The guide is a single full-width scene. Keep the readable copy in flow. */
+#guide :is(.ritual, .ingredient-facts) {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 38vw);
   align-items: center;
-  background: var(--wash);
+  min-height: max(550px, 50vw);
+  padding: 4.6vw 5.5vw;
+  background: #eef6ff;
   border: 0;
 }
-#guide .editorial-photo {
-  width: 100%;
-  height: clamp(370px, 34vw, 640px);
-  object-fit: cover;
-  border-radius: 26px;
+.guide-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
 }
-#guide .ritual h2,
-#guide .ingredient-facts h2,
+.guide-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #eff6ff 10%, #eaf4ffed 28%, #e9f3ffaf 41%, transparent 55%);
+}
+.ingredient-facts .guide-art::after {
+  background: linear-gradient(90deg, #f2f8ff 7%, #edf6fff7 32%, #eff6ffdb 45%, transparent 62%);
+}
+.editorial-photo {
+  position: relative;
+  left: 9%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% center;
+}
+.ingredient-facts .editorial-photo {
+  left: 4%;
+  object-position: 70% center;
+}
+#guide .guide-copy h2 {
+  font-size: 6.45vw;
+  letter-spacing: -0.077em;
+  margin: 1.55vw 0 2.5vw;
+}
+#guide .ingredient-facts h2 {
+  font-size: 5.15vw;
+}
+.guide-copy .eyebrow {
+  font-size: clamp(11px, 0.89vw, 15px);
+  letter-spacing: 0.065em;
+}
+.expand-photo {
+  justify-content: center;
+  position: absolute;
+  bottom: 2.5vw;
+  right: 3vw;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid white;
+  color: var(--ink);
+  background: var(--frost);
+  box-shadow: var(--lift);
+  backdrop-filter: blur(16px);
+}
+.expand-photo:hover {
+  color: var(--blue);
+  background: white;
+}
+.photo-view {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: #040b1b;
+}
+.photo-view img {
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  #guide :is(.ritual, .ingredient-facts) {
+    grid-template-columns: minmax(0, 44vw);
+  }
+  .ritual .editorial-photo {
+    left: 11%;
+    object-position: 39% center;
+  }
+  .ingredient-facts .editorial-photo {
+    object-position: 54% center;
+  }
+  #guide .guide-art::after {
+    background: linear-gradient(90deg, #eff6ff 12%, #eaf4fff5 39%, #e9f3ffcc 48%, transparent 63%);
+  }
+  #guide .ingredient-facts h2 {
+    font-size: 5.75vw;
+  }
+}
 .material-strip h2 {
   font-size: clamp(38px, 4.1vw, 86px);
 }
@@ -1209,6 +1294,7 @@ dt {
   color: #1245c5;
 }
 #guide .steps {
+  margin: 0;
   list-style: none;
   counter-reset: step;
   padding: 0;
@@ -1235,14 +1321,15 @@ dt {
   box-shadow: var(--lift);
 }
 #guide .caution {
+  margin: max(14px, 1.5vw) 0 0;
+  text-wrap: pretty;
   font-size: max(15px, 0.95em);
   line-height: 1.6;
   color: #314463;
 }
 #guide .formula {
-  background: linear-gradient(#eaf4ff, white);
+  background: linear-gradient(#eef6ff, white);
   border: 0;
-  padding-top: 0;
 }
 #guide .spec-list,
 #guide .records > div:last-child,
@@ -1268,6 +1355,11 @@ dt {
   border-top: 1px solid #21456e22;
   margin-top: 16px;
   padding-top: 16px;
+}
+#guide .ingredient-facts .spec-list {
+  padding: clamp(16px, 1.55vw, 32px);
+  font-size: clamp(15px, 1.09vw, 22px);
+  backdrop-filter: blur(20px);
 }
 #guide .spec-list dd,
 .format-cards dd {
@@ -1857,10 +1949,43 @@ dialog .format-visual {
   background-position: center 52%;
 }
 @media (max-width: 760px) {
+  #guide :is(.ritual, .ingredient-facts) {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .guide-art {
+    position: relative;
+    height: clamp(265px, 83vw, 410px);
+  }
+  #guide .guide-art::after {
+    background: linear-gradient(transparent 82%, #eef6ff);
+  }
   #guide .editorial-photo {
-    height: 65vw;
-    border-radius: 20px;
-    object-position: 50% 42%;
+    left: 0;
+    object-position: 90% center;
+  }
+  #guide .ingredient-facts .editorial-photo {
+    object-position: 95% center;
+  }
+  .guide-copy {
+    padding: 2vw 6vw 8vw;
+  }
+  #guide .formula {
+    padding-top: 0;
+  }
+  #guide .guide-copy h2 {
+    margin: 13px 0 23px;
+    font-size: clamp(52px, 13vw, 80px);
+  }
+  #guide .ingredient-facts h2 {
+    font-size: 11vw;
+  }
+  .expand-photo {
+    top: 4vw;
+    right: 4vw;
+    width: 44px;
+    height: 44px;
   }
   #guide .spec-list > div {
     grid-template-columns: 1fr;
@@ -1956,11 +2081,6 @@ dialog .format-visual {
   width: 100%;
   height: clamp(480px, 39vw, 740px);
   border-radius: 30px;
-}
-[data-route="/materials/ghk-cu-hydrochloride"] .specimen-photo img,
-[data-route="/materials/ahk-cu"] .specimen-photo img,
-.material-sheet nav img {
-  object-position: 73% center;
 }
 .specimen-photo figcaption {
   margin: 0;

@@ -68,7 +68,7 @@ Laboratory Silver is a divider color only (1.5:1 on white). It never carries tex
 
 One blue does the work. No gradients, glows or neon. Photography stays as shot. Blue marks what you can act on and what identifies the brand; the rest is white, midnight and silver.
 
-Copper is not a second accent. It appears once per graphic, as that graphic's subject, under the rules in [brand-system.md](brand-system.md). Silver Ink is the favicon's light facet only.
+Copper is not a second accent. It appears once per graphic, as that graphic's subject, under the rules in [brand-system.md](brand-system.md). The Liquid Lens favicon uses a pale wave between blue gradients on a transparent field.
 
 ## Icon and browser chrome
 

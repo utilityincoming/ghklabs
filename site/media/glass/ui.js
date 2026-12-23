@@ -145,6 +145,20 @@
         show(b.dataset.show);
       }),
   );
+  const expand = document.querySelector(".expand-photo");
+  if (expand && dialog?.classList.contains("photo-view") && dialog.showModal) {
+    expand.hidden = false;
+    expand.onclick = () => {
+      if (!dialog.querySelector("img")) {
+        const photo = document.querySelector(".editorial-photo").cloneNode();
+        photo.removeAttribute("class");
+        photo.loading = "eager";
+        photo.sizes = "100vw";
+        dialog.append(photo);
+      }
+      dialog.showModal();
+    };
+  }
   if (dialog) get("close").onclick = () => dialog.close();
   if (dialog)
     dialog.onclick = (e) => {
