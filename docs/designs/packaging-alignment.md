@@ -6,7 +6,7 @@ The serum is moving to an ivory and cobalt carton. This change brings back the l
 
 ## Decided
 
-- **Format.** The serum target is **3 × 7 mL with an applicator**, pending label confirmation. It replaces the 30 mL dropper bottle on every page and in the price book's size field. Any older "30 mL" in an accepted design now reads "3 × 7 mL target, pending partner fill".
+- **Format.** The serum target is **3 × 7 mL with an applicator**, pending label confirmation. It replaces the 30 mL target in page copy and in the price book. Two older pages still show the earlier bottle (see below). Any older "30 mL" in an accepted design now reads "3 × 7 mL target, pending partner fill".
 - **Name.** The public name stays GHK Labs. The supply-partner rule in [label-truth-up.md](label-truth-up.md) §2.2 covers images and alt text as well as copy.
 - **Scope.** Home, serum, header, menus and footer. The other pages keep their layout under the new shell.
 
