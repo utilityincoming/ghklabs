@@ -39,7 +39,7 @@ test("storefront pages have distinct share cards, canonical links and local asse
   assert.equal(cards.size, mainPages.length);
   for (const [route, html] of pages) {
     for (const [, path] of html.matchAll(
-      /(?:href|src)="(\/[^"]+\.(?:svg|js|jpg|png|webp|css|woff2|webmanifest))"/g,
+      /(?:href|src)="(\/[^"]+\.(?:svg|js|jpg|png|webp|css|woff2|webmanifest))(?:\?rev=[a-f0-9]+)?"/g,
     )) {
       if (path.startsWith("/_vercel/")) continue;
       assert.ok(
