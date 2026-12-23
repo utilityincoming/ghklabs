@@ -24,6 +24,9 @@ export function bindNotify(form) {
     const fields = material ? { material, source } : { sku, source };
     track("notify_submit", fields);
     button.disabled = true;
+    // Keep the submitted selection and email stable until the request settles.
+    const controls = [...form.querySelectorAll('input:enabled, select:enabled')];
+    for (const control of controls) control.disabled = true;
     form.setAttribute("aria-busy", "true");
     status.dataset.state = "pending";
     status.textContent = "Saving your request…";
@@ -46,12 +49,14 @@ export function bindNotify(form) {
       status.dataset.state = "success";
       status.textContent = item + " — " + success;
       form.elements.email.value = "";
+      form.dispatchEvent(new CustomEvent("notify-success", { detail: { item } }));
       track("notify_success", fields);
     } catch {
       status.dataset.state = "error";
       status.textContent = failure();
     } finally {
       form.removeAttribute("aria-busy");
+      for (const control of controls) control.disabled = false;
       button.disabled = false;
     }
   });

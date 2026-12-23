@@ -95,7 +95,7 @@
       get("num").textContent = "0" + (i + 1);
 
       get("explore").href = i ? "/shop/powder" : "/shop/serum?source=home";
-      updateBagLinks(i ? "R1" : "P1");
+      updateAlertLinks(i ? "R1" : "P1");
     }
     get("prev").onclick = get("next").onclick = () => select(1 - index);
     let start;
@@ -113,9 +113,8 @@
       start = null;
     });
   }
-  function updateBagLinks(item) {
-    if (window.storefront.mode !== "preview") return;
-    all('a[href^="/cart"]').forEach((a) => (a.href = "/cart?item=" + item));
+  function updateAlertLinks(item) {
+    all('a[data-alert]').forEach((a) => (a.href = "/alerts?item=" + item));
   }
 
   const comparison = `<table><thead><tr><th>Format</th><th>Serum</th><th>Powder</th></tr></thead><tbody><tr><th>For</th><td>Daily skincare</td><td>Cosmetic formulators</td></tr><tr><th>Use</th><td>Apply to unbroken skin after patch testing.</td><td>Formulation only. Never apply directly to skin.</td></tr><tr><th>Size</th><td>30 mL target, pending confirmation</td><td>1 g or 5 g</td></tr></tbody></table>`;
@@ -175,21 +174,21 @@
   });
 
   if (document.body.dataset.route === "/cart") {
-    const closeBag = document.querySelector(".dismiss");
+    const dismiss = document.querySelector(".dismiss");
     if (document.referrer) {
       const from = new URL(document.referrer);
 
-      if (from.origin === location.origin && !from.pathname.endsWith("/cart")) {
-        closeBag.href = from.href;
+      if (from.origin === location.origin && from.pathname !== location.pathname) {
+        dismiss.href = from.href;
         if (history.length > 1)
-          closeBag.addEventListener("click", (event) => {
+          dismiss.addEventListener("click", (event) => {
             event.preventDefault();
             history.back();
           });
       }
     }
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !event.defaultPrevented) closeBag.click();
+      if (event.key === "Escape" && !event.defaultPrevented) dismiss.click();
     });
   }
 })();

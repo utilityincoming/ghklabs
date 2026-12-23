@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { inflateSync } from "node:zlib";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { rasterize } from "../scripts/icons.mjs";
 
 const root = join(import.meta.dirname, "..");
 const site = join(root, "site");
@@ -35,23 +34,37 @@ function decodePng(buf) {
     offset += 12 + length;
   }
   const raw = inflateSync(Buffer.concat(idat));
-  const pixels = Buffer.alloc(width * height * 4);
-  const stride = width * 4;
+  assert.equal(buf[24], 8, "8-bit samples");
+  assert.equal(buf[25], 2, "opaque RGB favicon");
+  const stride = width * 3;
+  const pixels = Buffer.alloc(stride * height);
   let prev = Buffer.alloc(stride);
   for (let y = 0; y < height; y++) {
     const filter = raw[y * (stride + 1)];
     const row = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
-    if (filter === 1) {
-      for (let i = 4; i < stride; i++) row[i] = (row[i] + row[i - 4]) & 255;
-    } else if (filter === 2) {
-      for (let i = 0; i < stride; i++) row[i] = (row[i] + prev[i]) & 255;
-    } else if (filter !== 0) {
-      throw new Error(`unsupported png filter ${filter}`);
+    assert.ok(filter <= 4);
+    for (let i = 0; i < stride; i++) {
+      const left = row[i - 3] ?? 0;
+      const up = prev[i];
+      const corner = prev[i - 3] ?? 0;
+      if (filter === 1) row[i] += left;
+      if (filter === 2) row[i] += up;
+      if (filter === 3) row[i] += (left + up) >> 1;
+      if (filter === 4) {
+        // PNG Paeth predictor
+        const a = Math.abs(up - corner);
+        const b = Math.abs(left - corner);
+        const c = Math.abs(left + up - 2 * corner);
+        row[i] += a <= b && a <= c ? left : b <= c ? up : corner;
+      }
     }
     row.copy(pixels, y * stride);
     prev = row;
   }
-  return pixels;
+  return (x, y) => {
+    const offset = y * stride + x * 3;
+    return "#" + pixels.toString("hex", offset, offset + 3).toUpperCase();
+  };
 }
 
 const iconSvgs = [
@@ -104,13 +117,37 @@ test("pages do not keep the retired touch icon or a cache-busted icon url", () =
 test("favicon is the optical size, not the page mark", () => {
   const source = readFileSync(join(site, "brand/favicon.svg"), "utf8");
   assert.equal(readFileSync(join(site, "favicon.svg"), "utf8"), source);
-  assert.match(source, /#7D8B9C/);
-  assert.match(source, /#E8A87C/);
-  assert.match(source, /stroke-width="4"/);
-  assert.doesNotMatch(source, /#C5CFDA/);
-  const png16 = decodePng(readFileSync(join(site, "favicon-16.png")));
-  const png32 = decodePng(readFileSync(join(site, "favicon-32.png")));
-  assert.deepEqual(png16, rasterize(source, 16));
-  assert.deepEqual(png32, rasterize(source, 32));
-  assert.notDeepEqual(png16, rasterize(readFileSync(join(site, "brand/mark.svg"), "utf8"), 16));
+  assert.doesNotMatch(source, /gradient/i);
+  assert.match(readFileSync(join(site, "brand/mark.svg"), "utf8"), /radialGradient/);
+  const [field, top, bottom, glint] = [...source.matchAll(/fill="(#[0-9A-F]+)"/g)].map(m => m[1]);
+  assert.deepEqual([field, top, bottom, glint], ["#F0F7FF", "#3476FF", "#0729D8", "#BAEEFF"]);
+  for (const size of [16, 32]) {
+    const png = readFileSync(join(site, `favicon-${size}.png`));
+    assert.deepEqual(pngSize(png), [size, size]);
+    const pixel = decodePng(png);
+    const scale = size / 16;
+    assert.equal(pixel(0, 0), field);
+    assert.equal(pixel(7 * scale, 5 * scale), top);
+    assert.equal(pixel(11 * scale, 11 * scale), bottom);
+  }
+});
+
+test("legacy and storefront icons match", () => {
+  const icons = ["mask-icon.svg", "apple-touch-icon.png", "favicon-16.png", "favicon-32.png",
+    "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+  for (const icon of icons) {
+    assert.deepEqual(readFileSync(join(site, "media/glass", icon)), readFileSync(join(site, icon)), icon);
+  }
+});
+
+test("each storefront page uses compact and reverse wordmarks with a separate tab icon", () => {
+  for (const file of walk(site).filter(name => name.endsWith(".html"))) {
+    const html = readFileSync(file, "utf8");
+    if (!html.includes("data-liquid")) continue;
+    assert.match(html, /<link rel="icon" href="\/favicon\.svg"/, file);
+    for (const [tag, logo] of [["header", "logo-small"], ["footer", "logo-light"]]) {
+      const section = html.split(`<${tag} `)[1]?.split(`</${tag}>`)[0];
+      assert.ok(section?.includes(`src="/brand/${logo}.svg"`), file);
+    }
+  }
 });

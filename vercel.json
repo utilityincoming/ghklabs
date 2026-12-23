@@ -92,6 +92,10 @@
       "destination": "/api"
     },
     {
+      "source": "/alerts",
+      "destination": "/site/cart"
+    },
+    {
       "source": "/raw",
       "destination": "/site/shop/powder"
     },
