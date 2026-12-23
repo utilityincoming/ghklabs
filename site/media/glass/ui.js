@@ -5,13 +5,15 @@
     {
       title: "Copper Peptide <em>Serum.</em>",
       label: "serum",
+      photo: "set-bottle-928",
       for: "Daily skincare",
-      note: "Finished cosmetic. Patch-test before use. Apply a few drops to clean, unbroken skin.",
-      size: "30 mL target, pending confirmation",
+      note: "Finished cosmetic. For external use only. Patch-test before use. Apply a few drops to clean, unbroken skin.",
+      size: "3 × 7 mL target, pending confirmation",
     },
     {
       title: "GHK-Cu <em>Powder.</em>",
       label: "powder",
+      photo: "atelier-powder-800",
       for: "Cosmetic formulators",
       note: "For formulation only. Do not use directly on skin, swallow or inject. Check the manufacturer’s certificate for the supplied form.",
       size: "1 g or 5 g",
@@ -134,7 +136,7 @@
       get("panel").innerHTML = `
         <div class="quick-view" data-format="${o.label}">
           <div class="quick-image">
-            <img src="/media/glass/atelier-${o.label}-800.webp" alt="Concept packaging for the ${o.label}">
+            <img src="/media/glass/${o.photo}.webp" alt="Concept packaging for the ${o.label}">
           </div>
           <div class="body">
             <div class="eyebrow"><i></i>${o.for}</div>

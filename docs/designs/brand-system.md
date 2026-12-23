@@ -18,7 +18,7 @@ Copper appears once when it is the subject of an illustration, such as the fill 
 
 A diagram with no copper subject uses no copper. The exploded bottle has no fill line, so it has no copper element.
 
-The visible-spectrum scale (`--spec-1` … `--spec-8`) is data, the same eight hardcoded chart colors, not a brand accent. The Liquid Lens gradients are reserved for the logo and favicon.
+The visible-spectrum scale (`--spec-1` … `--spec-8`) is data, the same eight hardcoded chart colors, not a brand accent. The Liquid Lens gradients are reserved for the favicon, app icons and standalone mark.
 
 ## One copper per graphic
 
@@ -26,13 +26,13 @@ Count copper on elements, not on CSS rules that recolor the same element for dar
 
 The mobile legend tick (below) is a list marker in CSS, not an element inside the diagram SVG. The diagram still has one copper element: the fill line.
 
-## Liquid Lens (03C)
+## Wordmark and Liquid Lens (03C)
 
-The outlined wordmarks in `site/brand/` pair the cobalt drop with upright GHK and italic Labs. Use `logo-small.svg` in Tide navigation, `logo.svg` for larger light surfaces and `logo-light.svg` in the dark Halo footer. The outlines use Inter and Instrument Serif. Both licenses are in `site/media/glass/`.
+The outlined wordmarks in `site/brand/` pair a flat one-color drop with upright GHK and italic Labs, both in Instrument Serif. Use `logo-small.svg` in the header, `logo.svg` for larger light surfaces and `logo-light.svg` in the Midnight footer. The Liquid Lens gradients belong to the favicon, app icons and standalone mark. The font license is in `site/media/fonts/`. See [packaging-alignment.md](packaging-alignment.md).
 
 Use `mark.svg` for the standalone glass drop and `mask-icon.svg` for a pinned tab. Keep a quarter of the standalone mark’s height clear on each side.
 
-The Tide and Halo wordmarks use display dimensions in both the SVG and HTML. Keep the full artwork coordinates in the SVG viewBox. The header falls back to 120 × 28 px and the footer to 171 × 40 px when responsive sizing is unavailable. Run `node scripts/layout.mjs --write` after changes to the shared layout or its stylesheets.
+The header and footer wordmarks use display dimensions in both the SVG and HTML. Keep the full artwork coordinates in the SVG viewBox. The header falls back to 120 × 28 px and the footer to 171 × 40 px when responsive sizing is unavailable. Run `node scripts/layout.mjs --write` after changes to the shared layout or its stylesheets.
 
 ### Favicon
 

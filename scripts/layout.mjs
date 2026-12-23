@@ -8,7 +8,7 @@ const layout = runInNewContext(
   readFileSync("site/layout.js", "utf8") + "\nlayout",
 );
 // The CDN caches CSS independently of HTML. Keep each shell paired with its styles.
-const revisions = new Map(["facets.css", "frame.css", "production.css", "porcelain.css", "products.css", "ui.js"].map(name => {
+const revisions = new Map(["facets.css", "frame.css", "production.css", "notebook.css", "products.css", "ui.js"].map(name => {
   const path = `/media/glass/${name}`;
   const revision = createHash("sha256")
     .update(readFileSync("site" + path))
@@ -30,11 +30,13 @@ for (const file of readdirSync("site", { recursive: true })) {
   if (file === "index.html") {
     const comparison = /<template id="comparison">[\s\S]*?<\/template>/;
     assert.match(html, comparison);
-    const homeCards = cards[0].replace(/(serum|powder)-640\.webp/g, "atelier-$1-480.webp");
-    html = html.replace(comparison, `<template id="comparison">\n${homeCards}</template>`);
+    html = html.replace(comparison, `<template id="comparison">\n${cards[0]}</template>`);
   }
   for (const [path, revision] of revisions) {
-    if (path.endsWith("/porcelain.css") && route !== "/") continue;
+    // Home and serum use the notebook sheet in place of the glass stack.
+    const notebook = route === "/" || route === "/shop/serum";
+    if (path.endsWith("/notebook.css") && !notebook) continue;
+    if (/\/(facets|production|products)\.css$/.test(path) && notebook) continue;
     if (path.endsWith("/facets.css") && route === "/cart") continue;
     if (path.endsWith("/products.css") && !route.startsWith("/shop/")) continue;
     const attr = path.endsWith(".js") ? "src" : "href";

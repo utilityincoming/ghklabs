@@ -1,4 +1,4 @@
-"""Check Tide and Halo with current, stale and unavailable navigation assets."""
+"""Check the header and footer wordmarks with current, stale and unavailable navigation assets."""
 import re
 import shutil
 
@@ -15,10 +15,10 @@ def check_layout(page, scenario, width, with_bag):
         basket.querySelector(".bag-count").textContent = "99+";
         const rect = sel => document.querySelector(sel).getBoundingClientRect();
         const controls = [".direct", ".basket", "#menu"].map(rect).filter(r => r.width);
-        return [rect(".bar"), rect("#top .identity img"), rect(".orb"),
+        return [rect(".bar"), rect("#top .identity img"), rect(".colophon"),
                 rect("#footer .identity img"), controls, document.documentElement.scrollWidth];
     }""", with_bag)
-    bar, logo, orb, footer, controls, scroll_width = boxes
+    bar, logo, colophon, footer, controls, scroll_width = boxes
     case = (scenario, width, with_bag, boxes)
     assert 0 < logo["height"] <= 44 and logo["width"] <= 190, case
     assert bar["top"] <= logo["top"] and logo["bottom"] <= bar["bottom"], case
@@ -26,7 +26,7 @@ def check_layout(page, scenario, width, with_bag):
     for left, right in zip([logo, *controls], controls):
         assert left["right"] <= right["left"], case
     assert controls[-1]["right"] <= bar["right"], case
-    assert 0 < footer["width"] <= orb["width"] + 1, case
+    assert 0 < footer["width"] <= colophon["width"] + 1, case
 
 
 if __name__ == "__main__":

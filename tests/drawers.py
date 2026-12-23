@@ -117,8 +117,24 @@ def check_small_hero(page):
     page.set_viewport_size(viewport)
 
 
+def check_serum_set(page):
+    page.goto(ORIGIN + "/shop/serum")
+    captions = page.locator(".plate-cap")
+    expect(captions).to_have_count(4)
+    for i, tag in enumerate(("Illustrative", "Illustrative", "Illustrative", "Not to scale")):
+        expect(captions.nth(i)).to_contain_text(f"Fig. 0{i + 1}")
+        expect(captions.nth(i)).to_contain_text(tag)
+    for image in page.locator(".plate img").all():
+        image.scroll_into_view_if_needed()
+        expect(image).to_have_js_property("complete", True)
+        assert image.evaluate("image => image.naturalWidth") > 0
+    expect(page.locator(".buy .facts")).to_contain_text("3 × 7 mL, pending label confirmation")
+    expect(page.locator(".notice")).to_contain_text("For external use only")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def check_galleries(page):
-    for product, views in (("serum", 5), ("powder", 4)):
+    for product, views in (("powder", 4),):
         page.goto(ORIGIN + "/shop/" + product)
         expand = page.locator(".expand-photo")
         photo = page.locator(".editorial-photo")
@@ -334,7 +350,7 @@ def check_bag(page):
     lots = {}
     for product in book["products"]:
         product.update(status="confirmed", checkedOn="2025-05-01")
-        lots[product["sku"]] = {"hash": "fixture", "size": product.get("size") or "30 mL"}
+        lots[product["sku"]] = {"hash": "fixture", "size": product.get("size") or "3 × 7 mL"}
     config = (SITE / "config.js").read_text().replace('"preview"', '"live"')
     page.route("**/config.js", lambda r: r.fulfill(body=config, content_type="text/javascript"))
     page.route("**/pricebook.json", lambda r: r.fulfill(json=book))
@@ -380,6 +396,7 @@ if __name__ == "__main__":
             check_explainers(page)
             if width == 390:
                 check_small_hero(page)
+            check_serum_set(page)
             check_galleries(page)
             check_page_links(page)
             check_collection(page)
