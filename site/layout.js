@@ -7,8 +7,9 @@ function layout(path) {
   const brand = (name, width, height) =>
     `<a href="/" class="identity" aria-label="GHK Labs home"><img src="/brand/${name}.svg" width="${width}" height="${height}" alt="GHK Labs"></a>`;
   const shop = path === "/shop" || path.startsWith("/shop/");
+  const photo = id => path === "/" ? `atelier-${id}-480` : `${id}-640`;
   const product = (id, name) => link("/shop/" + id,
-    `<img src="/media/glass/${id}-640.webp" alt="Illustrative ${name.toLowerCase()} packaging" loading="lazy" aria-hidden="true"><span>${name}</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg>`,
+    `<img src="/media/glass/${photo(id)}.webp" alt="Illustrative ${name.toLowerCase()} packaging" loading="lazy" aria-hidden="true"><span>${name}</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg>`,
     "preview-product");
   const cards = product("serum", "Serum") + product("powder", "Powder");
   const links = [link("/materials", "Materials"), link("/science", "Science"), link("/quality", "Quality"), link("/about", "About"), link("/launch", "Launch")].join("\n");

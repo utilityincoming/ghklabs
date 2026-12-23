@@ -225,7 +225,26 @@ def check_home_overlays(page):
     expect(panel).to_be_hidden()
     expect(page).to_have_url(ORIGIN + "/")
 
+    # Product photos, captions and keyboard focus follow the selected format.
+    serum, powder = page.locator(".formats button").all()
+    for button, key, target, name in (
+        (serum, "ArrowRight", powder, "powder"),
+        (powder, "ArrowLeft", serum, "serum"),
+    ):
+        button.press(key)
+        expect(target).to_be_focused()
+        expect(page.locator(".product-notes:visible")).to_have_attribute("data-format", name)
+        for enlarge in page.locator('[data-show="detail-photo"]').all():
+            enlarge.press("Enter")
+            photo = page.locator("dialog .enlargement img")
+            expect(photo).to_be_visible()
+            expect(photo).to_have_attribute("data-format", name)
+            expect(page.locator("dialog #heading")).to_have_text(photo.get_attribute("alt"))
+            page.keyboard.press("Escape")
+            expect(enlarge).to_be_focused()
+
     hotspot = page.locator("#point")
+    expect(hotspot.locator("svg")).to_have_css("opacity", "1")
     for i, product in enumerate(("serum", "powder")):
         page.locator(".formats button").nth(i).click()
         hotspot.press("Enter")

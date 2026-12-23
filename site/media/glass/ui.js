@@ -77,11 +77,12 @@
       index = i;
       menus();
       const o = options[i];
-      // Keep the inactive copy in the grid so neither control moves on a switch.
-      for (const pair of all("#hero .lens-stage, #hero [aria-live] > *")) {
-        [...pair.children].forEach((element, j) => {
-          element.setAttribute("aria-hidden", String(i !== j));
-        });
+      for (const element of all("#hero [data-format]")) {
+        const inactive = element.dataset.format !== o.label;
+        // Reserve the space for both headlines and descriptions on a switch.
+        if (element.matches("img, h1 > span, p > span"))
+          element.setAttribute("aria-hidden", String(inactive));
+        else element.hidden = inactive;
       }
       get("action").textContent = "Explore " + o.label;
       formats.forEach((button, j) => button.setAttribute("aria-pressed", String(i === j)));
@@ -89,7 +90,15 @@
       get("explore").href = i ? "/shop/powder" : "/shop/serum?source=home";
       updateAlertLinks(i ? "R1" : "P1");
     }
-    formats.forEach((button, i) => button.onclick = () => select(i));
+    formats.forEach((button, i) => {
+      button.onclick = () => select(i);
+      button.onkeydown = (event) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        select(1 - i);
+        formats[index].focus({ preventScroll: true });
+      };
+    });
     let start;
     get("hero").addEventListener("touchstart", (e) => (start = e.touches[0]), {
       passive: true,
@@ -109,13 +118,23 @@
     all('a[data-alert]').forEach((a) => (a.href = "/alerts?item=" + item));
   }
 
-  function show(mode) {
+  function show(button) {
+    const mode = button.dataset.show;
     const o = options[index];
-    if (mode === "details") {
+    if (mode === "detail-photo") {
+      const image = button.parentElement.querySelector('img[data-format="' + o.label + '"]').cloneNode();
+      const detail = document.createElement("div");
+      detail.className = "enlargement";
+      const title = document.createElement("h2");
+      title.id = "heading";
+      title.textContent = image.alt;
+      detail.append(image, title);
+      get("panel").replaceChildren(detail);
+    } else if (mode === "details") {
       get("panel").innerHTML = `
         <div class="quick-view" data-format="${o.label}">
           <div class="quick-image">
-            <img src="/media/glass/${o.label}-1080.webp" alt="Concept packaging for the ${o.label}">
+            <img src="/media/glass/atelier-${o.label}-800.webp" alt="Concept packaging for the ${o.label}">
           </div>
           <div class="body">
             <div class="eyebrow"><i></i>${o.for}</div>
@@ -142,7 +161,7 @@
     (b) =>
       (b.onclick = () => {
         menus();
-        show(b.dataset.show);
+        show(b);
       }),
   );
   const expand = document.querySelector(".expand-photo");
