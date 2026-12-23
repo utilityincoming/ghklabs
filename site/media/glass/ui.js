@@ -118,7 +118,6 @@
     all('a[data-alert]').forEach((a) => (a.href = "/alerts?item=" + item));
   }
 
-  const comparison = `<table><thead><tr><th>Format</th><th>Serum</th><th>Powder</th></tr></thead><tbody><tr><th>For</th><td>Daily skincare</td><td>Cosmetic formulators</td></tr><tr><th>Use</th><td>Apply to unbroken skin after patch testing.</td><td>Formulation only. Never apply directly to skin.</td></tr><tr><th>Size</th><td>30 mL target, pending confirmation</td><td>1 g or 5 g</td></tr></tbody></table>`;
   function show(mode) {
     const o = options[index];
     const pic = (item) =>
@@ -128,14 +127,9 @@
         `<div class="photo">${pic(o)}</div><div class="body"><div class="eyebrow"><i></i>${o.for}</div><h2 id="heading">${o.title}</h2><p>${o.note}</p><div class="row">Size <strong>${o.size}</strong></div><div class="row">Ordering <strong>Coming soon</strong></div><a class="cta" href="/shop/${o.label}">Explore ${o.label} ${arrow}</a><small>Concept packaging · Final details pending.</small></div>`;
     } else {
       get("panel").innerHTML =
-        `<div class="body choose"><div class="eyebrow"><i></i>GHK Labs</div><h2 id="heading">Compare formats</h2>${comparison}` +
-        options
-          .map(
-            (item) =>
-              `<a class="pick" href="/shop/${item.label}">${pic(item)}<div><strong>${item.title}</strong><br>${item.for}</div>${arrow}</a>`,
-          )
-          .join("") +
-        "</div>";
+        '<div class="body choose"><div class="eyebrow"><i></i>GHK Labs</div><h2 id="heading">Compare <em>formats.</em></h2></div>';
+      const cards = get("comparison")?.content ?? document.querySelector(".matrix .format-cards");
+      dialog.querySelector(".choose").append(cards.cloneNode(true));
     }
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -152,6 +146,38 @@
     dialog.onclick = (e) => {
       if (e.target === dialog) dialog.close();
     };
+  // Keep the current chapter in view without moving the document or keyboard focus.
+  const chapters = document.querySelector(".chapters ol");
+  if (chapters) {
+    const links = [...chapters.querySelectorAll("a")];
+    const targets = links.map((link) => get(link.hash.slice(1)));
+    let current;
+    let threshold;
+    function measureChapters() {
+      // Match native fragment navigation, including fractional scroll offsets.
+      threshold = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+        + parseFloat(getComputedStyle(targets[0]).scrollMarginTop) + 1;
+      markChapter();
+    }
+    function markChapter() {
+      const index = targets.findLastIndex(
+        (target) => target.getBoundingClientRect().top <= threshold,
+      );
+      const link = links[Math.max(0, index)];
+      if (link === current) return;
+      current?.removeAttribute("aria-current");
+      current = link;
+      link.setAttribute("aria-current", "location");
+      if (chapters.scrollWidth > chapters.clientWidth && !chapters.matches(":focus-within")) {
+        const delta = link.getBoundingClientRect().left - chapters.getBoundingClientRect().left;
+        chapters.scrollLeft += delta - (chapters.clientWidth - link.offsetWidth) / 2;
+      }
+    }
+    measureChapters();
+    window.addEventListener("scroll", markChapter, { passive: true });
+    window.addEventListener("resize", measureChapters);
+  }
+
   const thumbnails = [...document.querySelectorAll("[data-image]")];
   const mainPhoto = document.querySelector(".focus");
   const closeUp = document.querySelector(".detail-shot");
