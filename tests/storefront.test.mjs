@@ -64,7 +64,8 @@ test("storefront links, fragment targets and accessible control references resol
       );
       const { pathname, hash, origin: host } = new URL(href, origin + route);
       if (host !== origin || pathname.startsWith("/coa/")) continue;
-      const target = pages.get(pathname === "/raw" ? "/shop/powder" : pathname);
+      const aliases = { "/raw": "/shop/powder", "/alerts": "/cart" };
+      const target = pages.get(aliases[pathname] ?? pathname);
       assert.ok(target, route + " links to " + href);
       if (hash)
         assert.ok(
@@ -89,4 +90,17 @@ test("ordering alerts keep native form submission and explicit choices", () => {
     ["", "P1", "R1", "R2"],
   );
   assert.doesNotMatch(cart, /<option value="[^"]+"[^>]* selected/);
+});
+
+test("bag starts hidden and launch alerts have a separate entry point", () => {
+  const { rewrites } = JSON.parse(readFileSync("vercel.json", "utf8"));
+  assert.ok(rewrites.some(route => route.source === "/alerts" && route.destination === "/site/cart"));
+  for (const [route, html] of pages) {
+    const basket = html.match(/<a [^>]*href="\/cart"[^>]*>/g);
+    assert.equal(basket?.length, 1, route);
+    assert.match(basket[0], /\shidden\b/, route);
+    assert.match(html, /<footer [\s\S]*href="\/alerts" data-alert>Get updates/, route);
+  }
+  assert.match(pages.get("/cart"), /<h1>Launch <em>alerts\.<\/em><\/h1>/);
+  assert.match(pages.get("/launch"), /href="\/alerts\?item=P1"/);
 });

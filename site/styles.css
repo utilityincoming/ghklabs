@@ -77,7 +77,7 @@
   --brand-deep: #0B1E6B;
   --brand-midnight: #071332;
   --brand-silver: #C5CFDA;
-  --brand-silver-ink: #7D8B9C; /* light facet of the favicon, where the page is not behind the mark */
+  --brand-silver-ink: #7D8B9C;
   --brand-tint: #E6EDFF;
   --brand-white: #FAFCFF;
   --brand-copper: #C9784A;   /* Cu(II), bound copper, 606 nm band */
@@ -234,11 +234,8 @@ header nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom
 header nav a:hover { color: var(--accent); }
 header nav a:hover::after, header nav a[aria-current="page"]::after { transform: scaleX(1); }
 header nav a[aria-current="page"] { color: var(--accent); }
-.brand { display: inline-flex; align-items: center; gap: 8px; font: 1.9rem/1 var(--serif); letter-spacing: -.045em; }
-.brand span { font-style: italic; }
-.brand-mark { flex: none; width: 21px; height: 21px; border-radius: 4px; overflow: hidden; }
-.brand-mark use { width: 21px; height: 21px; }
-header .brand:hover { color: var(--accent); }
+.brand { display: inline-flex; align-items: center; }
+.brand img { display: block; }
 .bag { border: 1px solid var(--line); border-radius: var(--r1); padding-inline: var(--s3); font-size: .95rem; transition: border-color var(--fast) var(--ease); }
 .bag:hover, .bag[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 footer { --accent: #9DB1FF; --line: #2E4180; display: block; background: var(--inverse-bg); color: var(--inverse-text); padding: var(--s6) var(--gutter) var(--s4); margin-top: 0; border-top: 1px solid var(--brand-silver); }

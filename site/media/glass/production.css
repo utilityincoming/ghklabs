@@ -28,12 +28,6 @@ html:not([data-mode="live"]) .live-only,
 #footer .halo-info {
   padding-block: 3.6vw 2.6vw;
 }
-#top .identity .sig {
-  color: var(--blue);
-}
-#footer .identity .sig {
-  color: white;
-}
 :focus-visible {
   outline: 3px solid #2851fa;
   outline-offset: 3px;
@@ -128,8 +122,7 @@ button:disabled {
 }
 .order :is(.price, .notice, .pack-link),
 .merchant-details,
-.more-materials,
-.sheet a[href="/support"] {
+.more-materials {
   font-size: 14px;
   line-height: 1.45;
 }
@@ -159,8 +152,7 @@ button:disabled {
   white-space: nowrap;
 }
 .pack-link,
-.more-materials,
-.sheet a[href="/support"] {
+.more-materials {
   margin: 6px 12px 0 0;
   color: #083bb7;
   text-decoration: underline;
@@ -184,49 +176,7 @@ button:disabled {
 .order .notice {
   margin: 12px 0;
 }
-.sheet .picks {
-  min-width: 0;
-  border: none;
-  padding: 0;
-}
-.picks input {
-  margin-left: auto;
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-.sheet .picks label {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  border-radius: 16px;
-  background: #ffffff91;
-  margin: 0;
-  padding: 7px 16px 7px 8px;
-  gap: 12px;
-  border: 1px solid #fffc;
-  letter-spacing: -0.035em;
-}
-.sheet .picks label:has(:checked) {
-  border-color: var(--blue);
-  background: white;
-  color: var(--blue);
-}
-.sheet .picks label:hover {
-  border-color: #7bafff;
-}
-#cart .cta {
-  justify-content: space-between;
-  width: 100%;
-  margin: 14px 0 0;
-}
-#cart h2 {
-  font-size: 30px;
-}
-#cart select {
-  margin-bottom: 14px;
-}
-#cart .actions,
+
 .actions {
   display: flex;
   gap: 12px;
@@ -583,20 +533,114 @@ dt {
   min-height: clamp(460px, 62vh, 800px);
   padding: 6vw var(--g);
 }
-.status-page {
-  background:
-    linear-gradient(90deg, #e6f1ff 20%, transparent 88%),
-    url(lab-1080.webp) center/cover;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
+.support-page {
+  background: radial-gradient(ellipse 78% 560px at 7% 0%, #d7eaff, transparent), #fafcff;
 }
-.status-page p {
-  margin-bottom: 1em;
-  max-width: 35ch;
+.support-page .policy-nav,
+.status-card {
+  border-radius: 28px;
+  border: 1px solid #fff;
+  background: linear-gradient(130deg, #ffffffec, #f2f8ffb8);
+  box-shadow: 0 18px 54px #0b357319, inset 0 1px 5px white;
+  backdrop-filter: blur(22px) saturate(135%);
+}
+.support-page .policy-nav {
+  padding: clamp(18px, 1.9vw, 32px);
+  align-self: start;
+}
+.support-page .policy-nav .kicker {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  margin: 0 0 8px;
+  gap: 10px;
+}
+.support-page .kicker::before {
+  content: "";
+  background: url(/brand/mark.svg) center/contain no-repeat;
+  width: 28px;
+  height: 32px;
+  flex: none;
+}
+.support-page .policy-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(15px, 1.12vw, 20px);
+  line-height: 1.35;
+  text-decoration: none;
+}
+.support-page .policy-nav a:is(:hover, .support-mail) {
+  color: #103bbd;
+  text-decoration: underline;
+}
+.support-page .policy-nav li:last-child a {
+  border: 0;
+  padding-bottom: 0;
+}
+.support-page .policy-body h1 em,
+.status-card h1 em {
+  font: italic 1.14em/.94 Instrument, serif;
+  color: var(--blue);
+  letter-spacing: -.04em;
+}
+.status-page {
+  background: #deedff image-set(url(lab-1080.webp) 1x, url(lab-1920.webp) 2x) center / cover;
+}
+.status-card {
+  width: min(100%, 620px);
+  padding: clamp(24px, 3.35vw, 54px);
+}
+.status-card h1 {
+  font-size: clamp(40px, 4.6vw, 70px);
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+.status-card p {
+  max-width: 40ch;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.status-card p a:not(.button) {
+  margin-right: 0;
+}
+.status-card .actions {
+  margin-top: 26px;
+  gap: 16px 22px;
+}
+.lens-check {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  color: white;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 9%, #7fbfff, #183ff0 48%, #07179b 76%, #75dfff);
+  box-shadow: inset 0 1px 4px #fff, 0 7px 20px #204ffc3b;
+}
+.lens-check svg {
+  width: 34px;
+  height: 34px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lens-check:not(.retry) path {
+    stroke-dasharray: 1;
+    animation: draw-check .42s .1s ease-out backwards;
+  }
+  @keyframes draw-check {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
 }
 .missing {
-  background: #010213 url(orb-1920.webp) left center/110% auto no-repeat;
+  background:
+    url(/brand/mark.svg) 22% 47% / 10vw auto no-repeat,
+    #010213 url(orb-1920.webp) left center/110% auto no-repeat;
   color: white;
   padding-left: 51%;
 }
@@ -648,15 +692,6 @@ dt {
   }
   .halo-info {
     padding-top: 10px;
-  }
-  .sheet .picks label {
-    padding: 6px 10px;
-    gap: 8px;
-    font-size: 15px;
-  }
-  .sheet .picks input {
-    width: 15px;
-    height: 15px;
   }
   .edition.detail .info {
     padding-block: 32px;
@@ -714,16 +749,33 @@ dt {
   .material-sheet nav a {
     font-size: 16px;
   }
+  .support-page .policy-nav ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .support-page .policy-nav li a {
+    background: #e7f0ff;
+    border: 0;
+    border-radius: 22px;
+    padding: 9px 12px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .support-page .policy-nav li:last-child a {
+    padding-bottom: 9px;
+  }
   .missing {
-    background-position: 4% top;
-    background-size: auto 55vw;
+    background-position: center 18.5vw, 16.5vw top;
+    background-size: 14vw auto, auto 55vw;
     padding: 58vw var(--g) 44px;
   }
   .missing h1 {
     font-size: 14vw;
   }
   .status-page {
-    background: #e5f3ff;
+    background-image: url(lab-640.webp);
   }
 }
 

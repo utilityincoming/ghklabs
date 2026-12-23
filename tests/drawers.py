@@ -1,0 +1,122 @@
+"""Offline browser regression checks. Requires Playwright and Chromium."""
+import json
+import shutil
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+SITE = Path(__file__).resolve().parents[1] / "site"
+ORIGIN = "https://storefront.test"
+
+
+def storefront(route):
+    """Fulfill everything locally, including extensionless routes and the signup API."""
+    url = urlsplit(route.request.url)
+    if url.hostname != "storefront.test":
+        return route.abort()
+    path = url.path.removeprefix("/site/").lstrip("/")
+    if path == "_vercel/insights/script.js":
+        return route.fulfill(body="", content_type="text/javascript")
+    if path == "api/notify":
+        if "application/x-www-form-urlencoded" in route.request.headers["content-type"]:
+            fields = parse_qs(route.request.post_data)
+            assert fields["sku"] == ["R2"]
+            return route.fulfill(status=303, headers={"Location": ORIGIN + "/thank-you"})
+        fields = route.request.post_data_json
+        assert fields["sku"] == "R2"
+        return route.fulfill(json={"ok": fields["email"] == "success@example.invalid"})
+    path = {"": "index", "alerts": "cart"}.get(path, path)
+    if not Path(path).suffix:
+        path += ".html"
+    file = (SITE / path).resolve()
+    assert file.is_relative_to(SITE) and file.is_file(), path
+    return route.fulfill(path=file)
+
+
+def check_alerts(page):
+    page.goto(ORIGIN + "/shop")
+    page.click("footer [data-alert]")
+    expect(page.locator(".drawer")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(page).to_have_url(ORIGIN + "/shop")
+    page.goto(ORIGIN + "/alerts")
+    expect(page.locator(".basket")).to_be_hidden()
+    expect(page.locator(".picks :checked")).to_have_count(0)
+    page.check(".picks [value=R2]")
+    page.fill("#email", "retry@example.invalid")
+    page.click("button[type=submit]")
+    expect(page.locator('[role=status]')).to_contain_text("did not save")
+    expect(page.locator("#email")).to_have_value("retry@example.invalid")
+    expect(page.locator(".alert-confirmation")).to_be_hidden()
+    page.fill("#email", "success@example.invalid")
+    page.click("button[type=submit]")
+    expect(page.locator("#confirmed-title")).to_be_focused()
+    expect(page.locator("#alert-receipt")).to_contain_text("Powder · 5 g")
+    expect(page.locator(".order")).to_be_hidden()
+    page.click(".alert-confirmation button")
+    expect(page.locator("#email")).to_have_value("")
+    expect(page.locator(".picks :checked")).to_have_count(0)
+    expect(page.locator(".picks input").first).to_be_focused()
+
+
+def check_bag(page):
+    book = json.loads((SITE / "pricebook.json").read_text())
+    lots = {}
+    for product in book["products"]:
+        product.update(status="confirmed", checkedOn="2025-05-01")
+        lots[product["sku"]] = {"hash": "fixture", "size": product.get("size") or "30 mL"}
+    config = (SITE / "config.js").read_text().replace('"preview"', '"live"')
+    page.route("**/config.js", lambda r: r.fulfill(body=config, content_type="text/javascript"))
+    page.route("**/pricebook.json", lambda r: r.fulfill(json=book))
+    page.route("**/current-lots.js", lambda r: r.fulfill(
+        body="export const currentLots = " + json.dumps(lots), content_type="text/javascript"
+    ))
+    page.goto(ORIGIN + "/shop/serum")
+    expect(page.locator(".basket")).to_be_hidden()
+    page.click(".order button")
+    expect(page.locator(".bag-count")).to_have_text("1")
+    page.goto(ORIGIN + "/shop/powder?pack=R2")
+    page.check("[data-ack]")
+    page.click(".order button")
+    expect(page.locator(".bag-count")).to_have_text("2")
+    page.goto(ORIGIN + "/alerts?item=P1")
+    expect(page.locator(".picks [value=P1]")).to_be_checked()
+    page.click(".basket")
+    page.click(".bag-summary summary")
+    page.check("[name=cosmetic]")
+    page.check("[name=raw]")
+    page.click("#bag-P1-more")
+    expect(page.locator(".bag-count")).to_have_text("3")
+    expect(page.locator("details :checked")).to_have_count(2)
+    expect(page.locator(".bag-summary button")).to_be_disabled()
+    page.click("#bag-R2-remove")
+    expect(page.locator("[name=raw]")).to_have_count(0)
+    expect(page.locator("[name=cosmetic]")).to_be_checked()
+    page.click("#bag-P1-remove")
+    expect(page.locator(".empty-bag a")).to_be_focused()
+    expect(page.locator(".basket")).to_be_hidden()
+
+
+if __name__ == "__main__":
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+        for width, motion in [(390, "reduce"), (1440, "no-preference")]:
+            page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion=motion)
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.route("**/*", storefront)
+            check_alerts(page)
+            check_bag(page)
+            assert not errors, errors
+            page.close()
+            print(f"Passed at {width}px with motion preference {motion}")
+        page = browser.new_page(java_script_enabled=False)
+        page.route("**/*", storefront)
+        page.goto(ORIGIN + "/alerts")
+        page.select_option("select[name=sku]", "R2")
+        page.fill("#email", "native@example.invalid")
+        page.click("button[type=submit]")
+        expect(page).to_have_url(ORIGIN + "/thank-you")
+        print("Passed native signup without JavaScript")
+        browser.close()

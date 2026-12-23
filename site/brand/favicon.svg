@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <path d="M32 0V32H0Z" fill="#7D8B9C"/>
-  <path d="M0 0H32L0 32Z" fill="#102FC4"/>
-  <path d="M0 32 32 0" stroke="#E8A87C" stroke-width="4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="GHK Labs"><path fill="#F0F7FF" d="M0 0H128V128H0Z"/><path fill="#3476FF" d="M64 0C48 24 9 44 9 76Q9 85 13 96C32 58 77 83 97 35Q77 15 64 0Z"/><path fill="#0729D8" d="M107 47C86 97 42 66 21 107C31 119 46 126 64 126C95 126 119 104 119 76Q119 61 107 47Z"/><path fill="#BAEEFF" d="M37 52Q51 34 64 19Q58 34 37 52Z"/></svg>

@@ -46,7 +46,13 @@ Lot facts live only in `site/lots.json`, with each manufacturer certificate uned
 
 Update suggested or confirmed retail only in `site/pricebook.json`. The accepted pack ladder takes precedence over rounding a fresh model recommendation. `evaluatePrice` in `site/pricing.js` computes floor, target, rounding and the serum ceiling. Run it privately with verified costs, previous cost, previous check date and original retail when reviewing changes. Keep confidential wholesale out of public files. Record the new review date on sign-off. A null cost or review date means evidence is pending. Larger tiers and the conditional bundle are planning inputs only.
 
-Shared navigation lives in `site/layout.js`. Run `node scripts/layout.mjs --write` after editing it to refresh the static header and footer on public pages and copy the branded error page to the Vercel root. Run `node scripts/layout.mjs` to check for drift. The storefront uses the responsive images, fonts and shared styles under `site/media/glass/`. The Bag collects one-time ordering alerts in preview mode. A direct visit requires the visitor to select an item. The internal component reference is at `/styleguide`.
+Shared navigation lives in `site/layout.js`. Run `node scripts/layout.mjs --write` after editing it to refresh the static header and footer on public pages and copy the branded error page to the Vercel root. Run `node scripts/layout.mjs` to check for drift. The storefront uses the responsive images, fonts and shared styles under `site/media/glass/`. `/alerts` collects one-time launch alerts. The shared drawer at `/cart` also accepts legacy alert links in preview mode. The header bag stays hidden until live mode has at least one valid item. A direct visit requires the visitor to select an item. The internal component reference is at `/styleguide`.
+
+### Storefront checks
+
+- Run `node --test tests/*.test.mjs` and `node scripts/layout.mjs` to check the site and generated navigation.
+- With Python Playwright and Chromium installed, run `python3 tests/drawers.py`. It serves local files in the browser, simulates inventory and notification responses, and never contacts the signup service. It checks repeat signups, keyboard focus, quantity changes, product notices and the empty bag.
+- To regenerate the committed Liquid Lens icons, install Python 3 and CairoSVG, then run `node scripts/icons.mjs`. The optical favicon and full glass mark are separate SVGs in `site/brand/`. The site serves the committed files directly.
 
 Greenfield project set up for [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (EGM) design-driven development.
 

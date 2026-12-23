@@ -30,17 +30,15 @@
   font-weight: 510;
 }
 .identity {
-  font-size: clamp(28px, 2.35vw, 58px);
-  font-weight: 685;
-  letter-spacing: -0.067em;
-  line-height: 1;
-  gap: 0.16em;
-  white-space: nowrap;
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
-.identity .sig {
-  color: var(--blue);
-  width: 1em;
-  height: 1.15em;
+.identity img {
+  display: block;
+  width: auto;
+  height: clamp(30px, 2.9vw, 44px);
 }
 .direct {
   display: flex;
@@ -136,8 +134,7 @@
   right: 0;
 }
 .lineup {
-  left: 50%;
-  transform: translateX(-50%);
+  right: 0;
   width: min(590px, 75vw);
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -235,19 +232,45 @@
   box-shadow:
     inset 0 1px 6px #fff,
     0 7px 30px #234a8515;
-  padding: 0 0.9vw 0 2vw;
+  padding: 0 2.3vw;
 }
 .tide .basket {
-  background: var(--blue);
-  color: white;
+  background: #ffffffad;
+  color: #0b36c6;
+  border: 1px solid #ffffffef;
+  box-shadow: inset 0 1px 3px white, 0 3px 14px #0e42b512;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
 }
 .tide .basket:hover {
-  background: #061538;
+  background: white;
+}
+.bag-count {
+  background: var(--blue);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  min-width: 24px;
+  border-radius: 20px;
+  padding: 0 6px;
+  text-align: center;
 }
 .tide .direct {
-  position: absolute;
-  left: 51%;
-  transform: translateX(-50%);
+  margin-left: auto;
+}
+.tide .direct a[href="/launch"] {
+  color: #113fc9;
+  gap: 0.55em;
+}
+.tide .direct a[href="/launch"]:before {
+  content: "";
+  width: 0.43em;
+  height: 0.43em;
+  border-radius: 50%;
+  background: currentColor;
 }
 .tide .openShop {
   gap: 6px;
@@ -332,11 +355,16 @@
   mask-image: linear-gradient(90deg, black 86%, transparent);
 }
 #footer.halo .identity {
-  top: 45.5%;
-  font-size: 4vw;
+  position: absolute;
+  top: 46%;
+  left: 47.5%;
+  transform: translate(-50%, -50%);
+}
+#footer.halo .identity img {
+  height: 5vw;
 }
 #footer.halo .identity:hover {
-  color: #daeaff;
+  filter: brightness(1.12);
 }
 .halo-info {
   margin-left: 40vw;
@@ -386,17 +414,15 @@
   .tide .direct {
     gap: 1.85vw;
   }
-  .tide .identity {
-    font-size: 24px;
+  .tide .identity img {
+    height: 30px;
   }
   .bar {
     font-size: 14px;
   }
-  .basket {
-    padding-inline: 1em;
-  }
-  #footer.halo .identity {
-    font-size: 3.7vw;
+
+  #footer.halo .identity img {
+    height: 4.7vw;
   }
   .halo .fbutton {
     font-size: 14px;
@@ -417,11 +443,11 @@
   .tide .openShop {
     display: none;
   }
-  #top .identity {
-    font-size: clamp(22px, 4.4vw, 29px);
+  #top .identity img {
+    height: clamp(27px, 5vw, 34px);
   }
   #top .basket {
-    min-height: 38px;
+    min-height: 44px;
     font-size: 14px;
     gap: 6px;
     padding: 0 14px;
@@ -476,6 +502,9 @@
   }
   .halo-info {
     margin-left: 34vw;
+  }
+  #footer.halo .identity img {
+    height: 4.35vw;
   }
   .halo .orb {
     width: 38%;
@@ -538,7 +567,10 @@
     mask-image: linear-gradient(180deg, black 86%, transparent);
   }
   #footer.halo .identity {
-    font-size: min(8vw, 38px);
+    left: 50%;
+  }
+  #footer.halo .identity img {
+    height: min(9vw, 43px);
   }
   .halo-info,
   .halo .fineprint {
@@ -573,14 +605,12 @@
   }
 }
 @media (max-width: 365px) {
-  .tide #top .basket span {
-    display: none;
-  }
   .tide #top .basket {
-    width: 36px;
-    min-height: 36px;
-    justify-content: center;
-    padding: 0;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  .tide .bar {
+    gap: 7px;
   }
   .halo .fbutton svg {
     display: none;
@@ -603,14 +633,6 @@
   }
 }
 
-#footer .identity {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-#footer .identity .sig {
-  color: white;
-}
 #footer .fbutton:hover {
   color: var(--ink);
 }
@@ -637,7 +659,7 @@
 @media (max-width: 900px) {
   #top #menu {
     justify-content: center;
-    min-width: 38px;
+    min-width: 44px;
     margin: 0 -7px;
   }
 }
