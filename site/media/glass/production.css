@@ -621,8 +621,7 @@ dt {
 @media (prefers-reduced-motion: no-preference) {
   .panelnav:not([hidden]),
   .lineup:not([hidden]),
-  [role="status"][data-state]:not(:empty),
-  .focus img {
+  [role="status"][data-state]:not(:empty) {
     animation: arrive 0.26s ease-out;
   }
   @keyframes arrive {
@@ -2335,5 +2334,106 @@ dialog:has(.quick-view) #close {
   .pack-studio details {
     margin-top: 18px;
     padding-top: 14px;
+  }
+}
+
+/* Editorial links borrow the destination page's opening image. */
+.page-bridge {
+  padding: clamp(28px, 4vw, 80px) var(--g);
+}
+.launch .page-bridge {
+  background: #020417;
+}
+.page-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4.5vw;
+  min-height: clamp(190px, 23vw, 445px);
+  background: #e5f1fe;
+  border-radius: clamp(18px, 2vw, 38px);
+  color: var(--ink);
+}
+.page-preview.night {
+  background: #000319;
+  color: white;
+}
+.page-preview img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 80%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 54%;
+  mask-image: linear-gradient(90deg, transparent 5%, black 57%);
+}
+.page-preview span {
+  font: clamp(11px, 0.95vw, 16px)/1.5 Mono, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.page-preview h2 {
+  margin: 14px 0 0;
+  font-size: clamp(36px, 5.2vw, 98px);
+  font-weight: 485;
+  line-height: 1.08;
+  letter-spacing: -0.07em;
+}
+.page-bridge .page-preview h2 em {
+  font: italic 1.18em/1 Instrument, serif;
+  color: var(--blue);
+  letter-spacing: -0.045em;
+}
+.page-preview.night h2 em {
+  color: #a3d5ff;
+}
+.page-preview svg {
+  width: clamp(46px, 4.4vw, 76px);
+  height: clamp(46px, 4.4vw, 76px);
+  padding: clamp(12px, 1.2vw, 21px);
+  background: white;
+  color: var(--blue);
+  border-radius: 50%;
+}
+.page-preview:is(:hover, :focus-visible) svg {
+  color: white;
+  background: var(--blue);
+}
+@media (max-width: 760px) {
+  .page-preview {
+    min-height: clamp(142px, 38vw, 256px);
+    padding: 5vw;
+  }
+  .page-preview h2 {
+    margin-top: 6px;
+    font-size: clamp(25px, 7.5vw, 46px);
+  }
+  .page-preview span {
+    font-size: 10px;
+  }
+  .page-preview img {
+    width: 100%;
+    mask-image: linear-gradient(90deg, transparent 38%, #0001 59%, black 78%);
+  }
+}
+#top :is(.direct a:not(.basket), .openShop, .large-links a):is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #top :is(.direct a, .openShop, .large-links a),
+  .page-preview svg {
+    transition: color 200ms, background-color 200ms;
+  }
+  .format-photos img,
+  .catalog .frame img,
+  .page-preview img {
+    transition: transform 360ms ease, opacity 320ms ease;
+  }
+  :is(.format-photos a, .catalog .frame, .page-preview):is(:hover, :focus-visible) img {
+    transform: scale(1.025);
   }
 }

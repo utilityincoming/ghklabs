@@ -72,6 +72,56 @@ def check_journal(page):
         expect(page.locator(".chapters [aria-current]")).to_have_count(1)
 
 
+def check_galleries(page):
+    for product, views in (("serum", 5), ("powder", 4)):
+        page.goto(ORIGIN + "/shop/" + product)
+        tray = page.locator(".samples")
+        buttons = tray.get_by_role("button")
+        expect(buttons).to_have_count(views)
+        expect(buttons.first).to_have_attribute("aria-pressed", "true")
+        expect(tray).to_be_in_viewport(ratio=1)
+        main = page.locator(".focus img")
+        detail = page.locator(".detail-shot img")
+        for i in range(1, views):
+            buttons.nth(i - 1).press("ArrowRight")
+            expect(buttons.nth(i)).to_be_focused()
+            expect(buttons.nth(i)).to_have_attribute("aria-pressed", "true")
+            expect(tray.locator('[aria-pressed="true"]')).to_have_count(1)
+            expect(page.locator(".photo-count")).to_contain_text(f"0{i + 1} / 0{views}")
+            expect(main).to_have_count(1)
+            expect(detail).to_have_count(1)
+            expect(main).to_have_attribute("alt", buttons.nth(i).get_attribute("aria-label"))
+            assert main.get_attribute("src") != detail.get_attribute("src")
+
+        # A horizontal gesture wraps to the first view. Vertical scrolling stays native.
+        def swipe(dx, dy):
+            page.locator(".visual").evaluate("""(gallery, [dx, dy]) => {
+                const point = (x, y) => new Touch({identifier: 1, target: gallery, clientX: x, clientY: y});
+                gallery.dispatchEvent(new TouchEvent("touchstart", {touches: [point(140, 140)]}));
+                gallery.dispatchEvent(new TouchEvent("touchend", {changedTouches: [point(140 + dx, 140 + dy)]}));
+            }""", [dx, dy])
+
+        swipe(-110, 4)
+        expect(buttons.first).to_have_attribute("aria-pressed", "true")
+        swipe(60, 110)
+        swipe(110, 4)
+        expect(buttons.last).to_have_attribute("aria-pressed", "true")
+        buttons.first.click()
+        expect(buttons.first).to_have_attribute("aria-pressed", "true")
+        expect(detail).to_have_count(1)
+        expect(detail).to_have_attribute("alt", f"Illustrative {product} texture")
+
+
+def check_page_links(page):
+    for source, destination in (("shop", "launch"), ("launch", "shop/powder"),
+                                ("science", "quality"), ("quality", "science")):
+        page.goto(ORIGIN + "/" + source)
+        link = page.locator(".page-preview")
+        expect(link).to_have_attribute("href", "/" + destination)
+        link.press("Enter")
+        expect(page).to_have_url(ORIGIN + "/" + destination)
+
+
 def check_collection(page):
     page.goto(ORIGIN + "/")
     serum, powder = page.locator(".format-photos a").all()
@@ -249,6 +299,8 @@ if __name__ == "__main__":
             page.route("**/*", storefront)
             check_editorial(page)
             check_journal(page)
+            check_galleries(page)
+            check_page_links(page)
             check_collection(page)
             check_home_overlays(page)
             check_formats(page)
@@ -259,6 +311,10 @@ if __name__ == "__main__":
             print(f"Passed at {width}px with motion preference {motion}")
         page = browser.new_page(java_script_enabled=False)
         page.route("**/*", storefront)
+        page.goto(ORIGIN + "/shop/powder")
+        expect(page.locator(".samples")).to_be_hidden()
+        expect(page.locator(".focus img")).to_be_visible()
+        expect(page.locator(".detail-shot img")).to_be_visible()
         page.goto(ORIGIN + "/support")
         page.locator("#lots summary").click()
         expect(page.locator("#lots p")).to_be_visible()

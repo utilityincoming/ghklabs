@@ -70,26 +70,46 @@
 .visual .pic-powder {
   object-position: 91% center;
 }
-.samples {
-  display: flex;
-  gap: 10px;
-  z-index: 1;
+.visual .samples,
+.photo-count {
   position: absolute;
+  left: clamp(10px, 1.3vw, 22px);
+  z-index: 1;
+  border: 1px solid #ffffffd6;
+  background: linear-gradient(130deg, #ffffffef, #f8fbffbf);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 7px 30px #082d7210;
+}
+.photo-count {
+  top: clamp(10px, 1.3vw, 22px);
+  padding: 8px 14px;
+  border-radius: 40px;
+  font: clamp(10px, 0.85vw, 14px)/1.5 Mono, monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.visual .samples {
+  display: flex;
+  gap: 8px;
+  bottom: clamp(10px, 1.3vw, 22px);
+  padding: 8px;
+  border-radius: 20px;
 }
 .samples button {
-  width: clamp(56px, 5.1vw, 94px);
+  width: clamp(44px, 4.1vw, 68px);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 16px;
-  border: 2px solid #ffffffa8;
+  border-radius: 12px;
   background: #fff;
 }
 .samples button[aria-pressed="true"] {
-  border-color: white;
   outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
-.samples button:hover {
-  transform: translateY(-3px);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .samples button:hover {
+    transform: translateY(-2px);
+  }
 }
 .detail {
   grid-template-columns: 58% 42%;
@@ -98,10 +118,12 @@
   background: white;
 }
 .detail .visual {
+  align-self: start;
   display: grid;
   grid-template-columns: 2.15fr 1fr;
+  touch-action: pan-y pinch-zoom;
   gap: 0.78vw;
-  height: clamp(600px, 100svh - var(--nav) - 4vw, 56vw);
+  height: clamp(420px, 100svh - var(--nav) - 4vw, 56vw);
   position: relative;
 }
 .detail .focus,
@@ -123,14 +145,6 @@
 }
 .detail-shot :is(.pic-serum, .pic-powder) {
   object-position: 74% center;
-}
-.detail .samples {
-  bottom: 2vw;
-  left: 2vw;
-}
-.detail .samples button {
-  width: 4.1vw;
-  border-radius: 12px;
 }
 .detail .info {
   padding: 2vw 3.5vw 2vw 4.6vw;
@@ -158,9 +172,6 @@
     height: 55vw;
     grid-template-columns: 2.35fr 1fr;
   }
-  .detail .samples button {
-    width: 5vw;
-  }
   .detail .info {
     padding: 2vw 1.6vw 2vw 3vw;
   }
@@ -181,6 +192,14 @@
   }
 }
 @media (max-width: 760px) {
+  .visual .samples {
+    padding: 7px;
+    gap: 7px;
+    border-radius: 17px;
+  }
+  .photo-count {
+    padding: 6px 11px;
+  }
   .edition {
     display: block;
     padding: 0;
@@ -213,15 +232,6 @@
   .detail .focus,
   .detail .detail-shot {
     border-radius: 14px;
-  }
-  .detail .samples button {
-    width: 11vw;
-    border-radius: 9px;
-  }
-  .detail .samples {
-    gap: 6px;
-    left: 3vw;
-    bottom: 3vw;
   }
   .fill {
     flex-wrap: wrap;

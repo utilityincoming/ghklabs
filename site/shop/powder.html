@@ -20,10 +20,10 @@
   <link rel="stylesheet" href="/media/glass/studio.css">
   <link rel="stylesheet" href="/media/glass/facets.css">
   <link rel="stylesheet" href="/media/glass/frame.css?rev=273e68002b04">
-  <link rel="stylesheet" href="/media/glass/products.css">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=ee4e238ddfd6">
+  <link rel="stylesheet" href="/media/glass/products.css?rev=9a772bb2b6d9">
+  <link rel="stylesheet" href="/media/glass/production.css?rev=622e7dc74193">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=a8448b715d35"></script>
+  <script defer src="/media/glass/ui.js?rev=d641e5032850"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/shop/powder">
   <meta property="og:type" content="website">
@@ -64,12 +64,17 @@
 </header>
 <noscript><div class="fallback"><a href="/shop">Shop</a> · <a href="/materials">Materials</a> · <a href="/science">Science</a> · <a href="/quality">Quality</a> · <a href="/about">About</a> · <a href="/launch">Launch</a></div></noscript>
 <main tabindex="-1" id="main"><section class="edition detail powder">
-  <div class="visual"><div class="focus"><img src="/media/glass/powder-1080.webp" srcset="/media/glass/powder-640.webp 640w, /media/glass/powder-1080.webp 1080w, /media/glass/powder-1920.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Powder vial" class="pic-powder"></div>
-  <div class="samples" role="group" aria-label="Product images">
-<button data-image="0" aria-label="Powder vial" aria-pressed="true"><img src="/media/glass/powder-1080.webp" srcset="/media/glass/powder-640.webp 640w, /media/glass/powder-1080.webp 1080w, /media/glass/powder-1920.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Powder vial" class="pic-powder"></button>
-<button data-image="1" aria-label="Powder texture" aria-pressed="false"><img src="/media/glass/mineral-1080.webp" srcset="/media/glass/mineral-640.webp 640w, /media/glass/mineral-1080.webp 1080w, /media/glass/mineral-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Powder texture" class="pic-mineral"></button>
-</div>
-  <div class="detail-shot"><img src="/media/glass/mineral-1080.webp" srcset="/media/glass/mineral-640.webp 640w, /media/glass/mineral-1080.webp 1080w, /media/glass/mineral-1920.webp 1122w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async" alt="Powder texture" class="pic-mineral"></div></div>
+  <div class="visual">
+    <div class="focus"><img class="pic-powder" src="/media/glass/powder-1080.webp" srcset="/media/glass/powder-640.webp 640w, /media/glass/powder-1080.webp 1080w, /media/glass/powder-1920.webp 1672w" sizes="(max-width: 760px) 94vw, 50vw" decoding="async" alt="Powder vial"></div>
+    <div class="detail-shot" aria-hidden="true"><img class="pic-powder-texture" src="/media/glass/powder-texture-887.webp" srcset="/media/glass/powder-texture-480.webp 480w, /media/glass/powder-texture-887.webp 887w" sizes="(max-width: 760px) 40vw, 25vw" decoding="async" alt="Illustrative powder texture"></div>
+    <span class="photo-count" aria-live="polite" aria-atomic="true">01 / 04 · Illustrative</span>
+    <div class="samples" role="group" aria-label="Product images" hidden>
+      <button type="button" data-image="0" data-detail="1" aria-label="Powder vial" aria-pressed="true"><img class="pic-powder" src="/media/glass/powder-1080.webp" srcset="/media/glass/powder-640.webp 640w, /media/glass/powder-1080.webp 1080w, /media/glass/powder-1920.webp 1672w" sizes="(max-width: 760px) 94vw, 50vw" decoding="async" alt="Powder vial"></button>
+      <button type="button" data-image="1" data-detail="2" aria-label="Illustrative powder texture" aria-pressed="false"><img class="pic-powder-texture" src="/media/glass/powder-texture-887.webp" srcset="/media/glass/powder-texture-480.webp 480w, /media/glass/powder-texture-887.webp 887w" sizes="(max-width: 760px) 40vw, 25vw" decoding="async" alt="Illustrative powder texture"></button>
+      <button type="button" data-image="2" data-detail="1" aria-label="Powder scoop" aria-pressed="false"><img class="pic-mineral" src="/media/glass/mineral-144.webp" srcset="/media/glass/mineral-144.webp 144w, /media/glass/mineral-640.webp 640w, /media/glass/mineral-1080.webp 1080w, /media/glass/mineral-1920.webp 1122w" sizes="(max-width: 760px) 44px, 70px" decoding="async" alt="Powder scoop"></button>
+      <button type="button" data-image="3" data-detail="1" aria-label="Glass dish" aria-pressed="false"><img class="pic-dish" src="/media/glass/dish-144.webp" srcset="/media/glass/dish-144.webp 144w, /media/glass/dish-640.webp 640w, /media/glass/dish-1080.webp 1080w, /media/glass/dish-1920.webp 1254w" sizes="(max-width: 760px) 44px, 70px" decoding="async" alt="Glass dish"></button>
+    </div>
+  </div>
   <div class="info"><div class="eyebrow"><i></i>For formulators</div>
   <h1>GHK-Cu<br><em>Powder.</em></h1>
   <p>A copper peptide ingredient for cosmetic formulation. Do not apply directly to skin, swallow or inject.</p><form class="order" action="/api/notify" method="post">

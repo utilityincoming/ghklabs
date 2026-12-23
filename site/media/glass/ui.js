@@ -205,27 +205,95 @@
     window.addEventListener("resize", measureChapters);
   }
 
-  const thumbnails = [...document.querySelectorAll("[data-image]")];
-  const mainPhoto = document.querySelector(".focus");
-  const closeUp = document.querySelector(".detail-shot");
+  const gallery = document.querySelector(".detail .visual");
+  if (gallery) {
+    const tray = gallery.querySelector(".samples");
+    const buttons = [...tray.querySelectorAll("[data-image]")];
+    const count = gallery.querySelector(".photo-count");
+    const panels = [gallery.querySelector(".focus"), gallery.querySelector(".detail-shot")];
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    let selected = 0;
+    let request = 0;
 
-  function selectPhoto(index) {
-    // Keep the packaging and texture side by side when the close-up is selected.
-    const secondary = index === 1 ? 0 : 1;
-    mainPhoto.replaceChildren(
-      thumbnails[index].querySelector("img").cloneNode(),
-    );
-    closeUp.replaceChildren(
-      thumbnails[secondary].querySelector("img").cloneNode(),
-    );
-    thumbnails.forEach((button, i) => {
-      button.setAttribute("aria-pressed", String(i === index));
+    function prepare(button, panel) {
+      const source = button.querySelector("img");
+      if (panel.lastElementChild.src === source.src) return null;
+      const photo = new Image();
+      photo.className = source.className;
+      photo.alt = source.alt;
+      photo.sizes = panel.lastElementChild.sizes;
+      photo.srcset = source.srcset;
+      photo.src = source.src;
+      return photo;
+    }
+
+    function reveal(panel, photo) {
+      if (!photo) return;
+      const previous = panel.lastElementChild;
+      if (!motion.matches || !photo.animate) {
+        panel.replaceChildren(photo);
+        return;
+      }
+      // Keep the old image fully opaque until the new one covers it.
+      previous.getAnimations().forEach((animation) => animation.cancel());
+      previous.setAttribute("aria-hidden", "true");
+      panel.replaceChildren(previous, photo);
+      const fade = photo.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 320,
+        easing: "cubic-bezier(.24,.6,.24,1)",
+      });
+      fade.onfinish = () => previous.remove();
+    }
+
+    async function selectPhoto(index) {
+      const ticket = ++request;
+      selected = (index + buttons.length) % buttons.length;
+      const primary = buttons[selected];
+      const secondary = buttons[primary.dataset.detail];
+      const photos = [prepare(primary, panels[0]), prepare(secondary, panels[1])];
+      // Decode both before painting. A newer swipe takes precedence on slow connections.
+      try {
+        await Promise.all(photos.map((photo) => photo?.decode()));
+      } catch {
+        if (ticket !== request) return;
+        selected = buttons.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+        count.textContent = "Image unavailable";
+        return;
+      }
+      if (ticket !== request) return;
+      panels.forEach((panel, i) => reveal(panel, photos[i]));
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === selected)));
+      const number = (n) => String(n).padStart(2, "0");
+      count.textContent = number(selected + 1) + " / " + number(buttons.length) + " · Illustrative";
+    }
+
+    buttons.forEach((button, i) => {
+      button.addEventListener("click", () => selectPhoto(i));
+      button.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        selectPhoto(i + (event.key === "ArrowRight" ? 1 : -1));
+        buttons[selected].focus({ preventScroll: true });
+      });
     });
-  }
 
-  thumbnails.forEach((button, index) => {
-    button.addEventListener("click", () => selectPhoto(index));
-  });
+    let start;
+    gallery.addEventListener("touchstart", (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    gallery.addEventListener("touchcancel", () => { start = null; });
+    gallery.addEventListener("touchend", (event) => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) {
+        selectPhoto(selected + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+    tray.hidden = false;
+  }
 
   if (document.body.dataset.route === "/cart") {
     const dismiss = document.querySelector(".dismiss");

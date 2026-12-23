@@ -8,7 +8,7 @@ const layout = runInNewContext(
   readFileSync("site/layout.js", "utf8") + "\nlayout",
 );
 // The CDN caches CSS independently of HTML. Keep each shell paired with its styles.
-const revisions = new Map(["frame.css", "production.css", "ui.js"].map(name => {
+const revisions = new Map(["frame.css", "production.css", "products.css", "ui.js"].map(name => {
   const path = `/media/glass/${name}`;
   const revision = createHash("sha256")
     .update(readFileSync("site" + path))
@@ -33,6 +33,7 @@ for (const file of readdirSync("site", { recursive: true })) {
     html = html.replace(comparison, `<template id="comparison">\n${cards[0]}</template>`);
   }
   for (const [path, revision] of revisions) {
+    if (path.endsWith("/products.css") && !route.startsWith("/shop/")) continue;
     const attr = path.endsWith(".js") ? "src" : "href";
     const style = new RegExp(`${attr}="${path.replace(".", "\\.")}(?:\\?rev=[a-f0-9]+)?"`);
     assert.match(html, style, "Missing " + path + " in " + file);
