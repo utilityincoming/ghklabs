@@ -60,7 +60,7 @@ ${record ? `<p>${representative}</p>${specs(record, sku)}` :
       intro: latest ? `<h2 id="lot-title">Serum lots</h2>
 <p>${serum ? representative : "No current serum lot is available."}</p>
 <a href="/quality">All lots and certificate guide</a>` :
-        `<span class="kicker">First serum lot</span><h2 id="lot-title">Awaiting <em>release.</em></h2>
+        `<span class="kicker">First serum lot</span><h2 id="lot-title">Awaiting release</h2>
 <p>We’ll post the lot code and manufacturer’s certificate when the first batch is released.</p>`,
       rows: latest ? `<table class="ledger">
 <caption class="kicker">Lot register</caption>

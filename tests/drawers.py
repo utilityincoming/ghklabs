@@ -120,8 +120,8 @@ def check_small_hero(page):
 def check_serum_set(page):
     page.goto(ORIGIN + "/shop/serum")
     captions = page.locator(".plate-cap")
-    expect(captions).to_have_count(4)
-    for i, tag in enumerate(("Illustrative", "Illustrative", "Illustrative", "Not to scale")):
+    expect(captions).to_have_count(5)
+    for i, tag in enumerate(("Illustrative", "Illustrative", "Illustrative", "Not to scale", "Illustrative")):
         expect(captions.nth(i)).to_contain_text(f"Fig. 0{i + 1}")
         expect(captions.nth(i)).to_contain_text(tag)
     for image in page.locator(".plate img").all():

@@ -1,9 +1,9 @@
 /* Laboratory notebook: home and serum. Loads with frame.css only.
-   Square plates, hairlines and figure captions on the ivory of the carton. */
+   Square plates, hairlines and figure captions. Home is white, serum is ivory. */
 @layer navigation-fallback {
   /* Keep the home link and controls usable if frame.css fails to load. */
   :root {
-    --paper: #f7f7ef; --stone: #ece8dc; --rule: #c3cad6; --muted: #4a5670; --midnight: #071332; --cobalt: #102fc4;
+    --paper: #fbfcff; --stone: #eaf0f8; --rule: #c3cad6; --muted: #4a5670; --midnight: #071332; --cobalt: #102fc4;
     --serif: Georgia, serif; --sans: system-ui, sans-serif; --mono: ui-monospace, monospace;
     --small: 13px; --gutter: 20px;
   }
@@ -23,12 +23,13 @@
 * { box-sizing: border-box; }
 :root {
   --copper: #c9784a;
-  --lining: #14307c;
   --lift: #fff;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --spec-1: #6A3CC8; --spec-2: #2E5BFF; --spec-3: #1AA3C4; --spec-4: #3DAA4A;
   --spec-5: #D8C93A; --spec-6: #EE9A2E; --spec-7: #DD472E; --spec-8: #7E1F24;
 }
+/* The serum page keeps its ivory ground. */
+html:has(.pdp) { --paper: #f7f7ef; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -73,7 +74,7 @@ p { margin: 0 0 16px; max-width: 60ch; text-wrap: pretty; }
 .inci { font-weight: 400; white-space: nowrap; }
 main a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 0.28em; }
 main a:hover { color: var(--cobalt-hover); text-decoration-thickness: 2px; }
-main svg:not(.spectrum), dialog svg {
+main svg:not(.spectrum, .overlay), dialog svg {
   flex: none;
   width: 18px;
   height: 18px;
@@ -135,6 +136,15 @@ figure { margin: 0; min-width: 0; }
   padding-top: 8px;
   color: var(--muted);
 }
+/* Measurements drawn over the product, as on the original home page. */
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1; pointer-events: none; }
+.overlay path { vector-effect: non-scaling-stroke; }
+.overlay text { fill: currentColor; stroke: none; font: 22px var(--mono); text-anchor: middle; }
+.specimen-sheet { aspect-ratio: 1070/510; }
+.mark, .measure { position: absolute; transform: translate(-50%, -50%); font: 12px/22px var(--mono); }
+.mark { top: 12.9%; width: 22px; border-radius: 50%; text-align: center; background: var(--midnight); color: #fafcff; }
+.m1 { left: 20.9%; } .m2 { left: 61.8%; } .m3 { left: 90.7%; }
+.measure { left: 78.4%; top: 50.2%; transform: translateY(-50%); white-space: nowrap; }
 .plate-cap b { font-weight: 400; color: var(--cobalt); }
 .facts { display: grid; margin: 0; border-top: 1px solid var(--midnight); }
 .facts > div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
@@ -173,12 +183,12 @@ dd { margin: 4px 0 0; }
 .specimen-grid figure:first-child .plate { flex: 1; aspect-ratio: auto; min-height: clamp(380px, 34.5vw, 660px); }
 .specimen-grid .plate img { position: absolute; inset: 0; }
 .specimen-grid .plate img[aria-hidden="true"] { opacity: 0; }
-.specimen-grid figure:first-child img[data-format="serum"] { object-position: 50% 60%; }
+.specimen-grid figure:first-child img[data-format="serum"] { object-position: 50% 50%; }
 .specimen-grid [data-show="detail-photo"] { position: absolute; inset: 0; width: 100%; height: 100%; cursor: zoom-in; outline-offset: -4px; }
 #point {
   position: absolute;
   right: 14px;
-  bottom: 14px;
+  top: 14px;
   display: grid;
   place-items: center;
   width: 44px;
@@ -201,6 +211,15 @@ dd { margin: 4px 0 0; }
 }
 .legend li::before { content: counter(n); font: var(--small)/1.9 var(--mono); color: var(--cobalt); }
 
+.set > h2 { margin-bottom: 28px; }
+.set > .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
+.set > .opened { grid-column: 1/-1; margin-top: 16px; }
+.opened .plate { aspect-ratio: 16/10; }
+.molecule { grid-template-columns: 7fr 5fr; align-items: center; }
+.molecule .plate { aspect-ratio: 3/2; background: var(--stone); }
+.molecule img { mix-blend-mode: multiply; }
+.molecule h2 { margin-bottom: 20px; }
+
 .format-photos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 32px); }
 main .format-photos a { display: block; color: inherit; text-decoration: none; }
 .format-photos .plate { display: block; aspect-ratio: 3/2; }
@@ -212,16 +231,16 @@ main .format-photos a { display: block; color: inherit; text-decoration: none; }
 .format-intro { margin-bottom: 28px; }
 .comparison-links { margin-top: 16px; }
 
-/* The carton opens: one full-width field in the lining blue. */
+/* One dark field for the color study. */
 .band {
   margin: clamp(64px, 8vw, 136px) calc(-1 * var(--gutter)) 0;
   padding: 20px var(--gutter) clamp(48px, 6vw, 104px);
-  background: var(--lining);
+  background: var(--midnight);
   color: #fafcff;
   --cobalt: #b9c8ff;
   --cobalt-hover: #dbe3ff;
   --muted: #c5cfda;
-  --rule: #4a63a8;
+  --rule: #33436e;
 }
 .band .plate { color: #fafcff; }
 .key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0; }
@@ -229,6 +248,8 @@ main .format-photos a { display: block; color: inherit; text-decoration: none; }
 .key b { margin-right: 6px; color: var(--cobalt); font-weight: 400; }
 .band h2 { margin-bottom: 28px; }
 .band .plate-diagram { aspect-ratio: 16/10; }
+.strip { margin-top: clamp(40px, 5vw, 80px); }
+.strip .plate { aspect-ratio: 98/40; }
 .spectrum { font: 14px var(--mono); padding: 3%; }
 .spectrum .axis { stroke: currentColor; opacity: 0.55; }
 .spectrum .tick { fill: #c5cfda; }
@@ -264,15 +285,17 @@ details p { margin-bottom: 8px; }
 #faq details > :last-child { margin-bottom: 16px; }
 #faq h2 { margin-bottom: 16px; }
 
-.teaser { margin: clamp(64px, 8vw, 136px) calc(-1 * var(--gutter)) 0; }
-.teaser img { display: block; width: 100%; height: clamp(400px, 46vw, 800px); object-fit: cover; object-position: 50% 78%; background: var(--stone); }
-.teaser > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; padding: 28px var(--gutter) 40px; }
+.teaser { position: relative; margin: clamp(64px, 8vw, 136px) calc(-1 * var(--gutter)) 0; background: var(--stone); }
+.teaser img { display: block; width: 100%; height: auto; }
+.teaser > div { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-50%); }
+.teaser h2 { margin-bottom: 16px; font-size: clamp(3rem, 6.4vw, 7rem); }
 
 /* ───────── Serum ───────── */
 .pdp { display: grid; grid-template-columns: 7fr 5fr; gap: 0 clamp(32px, 6vw, 112px); align-items: start; padding-top: clamp(20px, 2.4vw, 40px); }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .gallery figure:first-child { grid-column: 1/-1; }
-.gallery figure:first-child .plate { aspect-ratio: 5/4; }
+.gallery figure:first-child .plate { aspect-ratio: 3/2; }
+.gallery .plate { aspect-ratio: 3/2; }
 .buy { position: sticky; top: calc(var(--nav) + 20px); padding-top: 12px; }
 .buy h1 { font-size: clamp(2.9rem, 4.6vw, 5rem); }
 .lede { margin: 20px 0 28px; font-size: clamp(1.13rem, 1rem + 0.45vw, 1.37rem); line-height: 1.45; }
@@ -362,10 +385,10 @@ dialog:has(.enlargement) { width: min(92vw, 640px); }
   .capture-row label { flex: none; }
 }
 @media (max-width: 860px) {
-  #hero, .columns, .pdp { grid-template-columns: minmax(0, 1fr); }
+  #hero, .columns, .molecule, .pdp { grid-template-columns: minmax(0, 1fr); }
   .specimen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; margin-top: 28px; gap: 14px; }
   .specimen-grid figure:first-child { grid-area: auto/1/auto/-1; }
-  .specimen-grid figure:first-child .plate { min-height: 0; aspect-ratio: 5/4; }
+  .specimen-grid figure:first-child .plate { min-height: 0; aspect-ratio: 1; }
   .hero-lede { margin: 16px 0 20px; max-width: none; }
   .lens-actions { margin-top: 16px; }
   .buy { position: static; order: -1; margin-bottom: 32px; }
@@ -380,7 +403,12 @@ dialog:has(.enlargement) { width: min(92vw, 640px); }
   .quick-view .body { padding: 20px 20px 16px; }
   .quick-view h2 { font-size: 2rem; }
   .format-cards .format-visual img { aspect-ratio: 5/2; }
-  .teaser img { height: 96vw; object-position: 72% 80%; }
+  .teaser img { aspect-ratio: 1; object-fit: cover; object-position: 100% 50%; }
+  .teaser > div { position: static; transform: none; padding: 28px var(--gutter) 40px; background: var(--paper); }
+  .set > .legend { grid-template-columns: 1fr; }
+  .mark { width: 18px; font-size: 10px; line-height: 18px; }
+  .measure { left: 75%; top: 87%; transform: translate(-50%, -50%); font-size: 10px; }
+  .overlay text { font-size: 28px; }
   .ledger thead { display: none; }
   .ledger td { display: grid; grid-template-columns: 12ch 1fr; }
   .ledger td::before { content: attr(data-label); font: var(--small)/1.8 var(--mono); color: var(--muted); }

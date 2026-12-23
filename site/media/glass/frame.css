@@ -40,8 +40,8 @@
   size-adjust: 104.02%; ascent-override: 94.21%; descent-override: 25%; line-gap-override: 0%;
 }
 :root {
-  --paper: #f7f7ef;
-  --stone: #ece8dc;
+  --paper: #fbfcff;
+  --stone: #eaf0f8;
   --rule: #c3cad6;
   --muted: #4a5670;
   --midnight: #071332;
