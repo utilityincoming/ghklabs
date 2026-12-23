@@ -4,10 +4,6 @@
   const options = [
     {
       title: "Copper Peptide <em>Serum.</em>",
-      heading: "Copper <br>Peptide<br><em>Serum.</em>",
-      tag: "GHK-Cu &nbsp; / &nbsp; Daily skincare",
-      intro:
-        "A daily copper peptide serum for softer-looking texture and skin that feels moisturized.",
       label: "serum",
       for: "Daily skincare",
       note: "Finished cosmetic. Patch-test before use. Apply a few drops to clean, unbroken skin.",
@@ -15,10 +11,6 @@
     },
     {
       title: "GHK-Cu <em>Powder.</em>",
-      heading: "GHK-Cu<br><em>Powder.</em>",
-      tag: "Ingredient &nbsp; / &nbsp; Cosmetic formulation",
-      intro:
-        "A raw copper peptide ingredient for cosmetic formulators, available in two pack sizes.",
       label: "powder",
       for: "Cosmetic formulators",
       note: "For formulation only. Do not use directly on skin, swallow or inject. Check the manufacturer’s certificate for the supplied form.",
@@ -85,13 +77,12 @@
       index = i;
       menus();
       const o = options[i];
-      get("hero").classList.toggle("powder", !!i);
-      all(".photos img").forEach((img, j) =>
-        img.setAttribute("aria-hidden", String(i !== j)),
-      );
-      get("tag").innerHTML = o.tag;
-      get("title").innerHTML = o.heading;
-      get("intro").textContent = o.intro;
+      // Keep the inactive copy in the grid so neither control moves on a switch.
+      for (const pair of all("#hero .lens-stage, #hero [aria-live] > *")) {
+        [...pair.children].forEach((element, j) => {
+          element.setAttribute("aria-hidden", String(i !== j));
+        });
+      }
       get("action").textContent = "Explore " + o.label;
       formats.forEach((button, j) => button.setAttribute("aria-pressed", String(i === j)));
 
@@ -173,22 +164,66 @@
     window.addEventListener("hashchange", revealTopic);
   }
 
+  // Build controls from the complete, readable guide already in the page.
+  for (const guide of all(".explainer")) {
+    const keys = guide.querySelector(".reading-keys");
+    const entries = [...guide.querySelectorAll("dl > div")];
+    const marks = [".hl", ".num", ".num-t"].map((s) => guide.querySelectorAll(s));
+
+    function choose(index) {
+      entries.forEach((entry, i) => {
+        keys.children[i].setAttribute("aria-pressed", String(i === index));
+        entry.setAttribute("aria-hidden", String(i !== index));
+        for (const group of marks) group[i]?.classList.toggle("selected", i === index);
+      });
+    }
+
+    entries.forEach((entry, i) => {
+      const button = document.createElement("button");
+      const name = entry.querySelector("dt").textContent;
+      const symbol = entry.dataset.symbol;
+      button.type = "button";
+      if (symbol) {
+        button.textContent = symbol;
+        button.setAttribute("aria-label", symbol + " · " + name);
+      } else {
+        const number = document.createElement("span");
+        number.textContent = String(i + 1).padStart(2, "0");
+        button.append(number, name);
+      }
+      button.onclick = () => choose(i);
+      button.onkeydown = (event) => {
+        if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+        event.preventDefault();
+        const step = event.key === "ArrowRight" ? 1 : -1;
+        const next = (i + step + entries.length) % entries.length;
+        choose(next);
+        keys.children[next].focus();
+      };
+      keys.append(button);
+    });
+    choose(0);
+    keys.hidden = false;
+  }
+
   // Keep the current chapter in view without moving the document or keyboard focus.
   const chapters = document.querySelector(".chapters ol");
   if (chapters) {
     const links = [...chapters.querySelectorAll("a")];
     const targets = links.map((link) => get(link.hash.slice(1)));
     let current;
-    let threshold;
+    let thresholds;
     function measureChapters() {
       // Match native fragment navigation, including fractional scroll offsets.
-      threshold = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
-        + parseFloat(getComputedStyle(targets[0]).scrollMarginTop) + 1;
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      thresholds = targets.map(
+        (target) => padding + parseFloat(getComputedStyle(target).scrollMarginTop) + 1,
+      );
       markChapter();
     }
     function markChapter() {
       const index = targets.findLastIndex(
-        (target) => target.getBoundingClientRect().top <= threshold,
+        (target, i) => target.getBoundingClientRect().top <= thresholds[i],
       );
       const link = links[Math.max(0, index)];
       if (link === current) return;

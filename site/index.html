@@ -20,9 +20,9 @@
   <link rel="stylesheet" href="/media/glass/studio.css">
   <link rel="stylesheet" href="/media/glass/facets.css">
   <link rel="stylesheet" href="/media/glass/frame.css?rev=273e68002b04">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=622e7dc74193">
+  <link rel="stylesheet" href="/media/glass/production.css?rev=6ce5d8de79f8">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=d641e5032850"></script>
+  <script defer src="/media/glass/ui.js?rev=d9db2a86374b"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/">
   <meta property="og:type" content="website">
@@ -64,21 +64,32 @@
 <noscript><div class="fallback"><a href="/shop">Shop</a> · <a href="/materials">Materials</a> · <a href="/science">Science</a> · <a href="/quality">Quality</a> · <a href="/about">About</a> · <a href="/launch">Launch</a></div></noscript>
 <main tabindex="-1" id="main">
 
-<section id="hero" aria-label="Featured products" aria-roledescription="carousel">
-<div class="photos"><img src="/media/glass/serum-1080.webp" srcset="/media/glass/serum-640.webp 640w, /media/glass/serum-1080.webp 1080w, /media/glass/serum-1920.webp 1672w" sizes="100vw" decoding="async" alt="Concept rendering of the serum bottle in a wave of clear gel" fetchpriority="high"><img src="/media/glass/powder-1080.webp" srcset="/media/glass/powder-640.webp 640w, /media/glass/powder-1080.webp 1080w, /media/glass/powder-1920.webp 1672w" sizes="100vw" fetchpriority="low" decoding="async" alt="Concept rendering of a glass vial of cobalt powder" aria-hidden="true">
-</div>
-<div class="copy" aria-live="polite">
-<div class="eyebrow"><i></i><span id="tag">GHK-Cu &nbsp; / &nbsp; Daily skincare</span></div>
-<h1 id="title">Copper <br>Peptide<br><em>Serum.</em></h1>
-<p id="intro">A daily copper peptide serum for softer-looking texture and skin that feels moisturized.</p>
-<a class="cta" data-hero-cta id="explore" href="/shop/serum?source=home"><span id="action">Explore serum</span><svg><use href="#arrow"/></svg></a>
-</div>
-<button id="point" data-show="details" aria-label="View featured product details"><svg><use href="#plus"/></svg></button>
-<div class="controls formats" role="group" aria-label="Featured format">
-<button type="button" aria-pressed="true">Serum</button>
-<button type="button" aria-pressed="false">Powder</button>
-</div>
-<button class="compare" data-show="compare">Compare formats <svg><use href="#plus"/></svg></button>
+<section id="hero" class="lens" aria-label="Featured products" aria-roledescription="carousel">
+  <div class="lens-stage">
+    <img src="/media/glass/lens-serum-1080.webp" srcset="/media/glass/lens-serum-720.webp 720w, /media/glass/lens-serum-1080.webp 1080w, /media/glass/lens-serum-1672.webp 1672w" sizes="(max-width: 760px) 145vw, 100vw" decoding="async" fetchpriority="high" alt="Illustration of the serum bottle on glass above rippling water">
+    <img src="/media/glass/lens-powder-1080.webp" srcset="/media/glass/lens-powder-720.webp 720w, /media/glass/lens-powder-1080.webp 1080w, /media/glass/lens-powder-1672.webp 1672w" sizes="(max-width: 760px) 145vw, 100vw" decoding="async" fetchpriority="low" alt="Illustration of a glass vial of cobalt blue powder" aria-hidden="true">
+  </div>
+  <div class="lens-copy">
+    <div aria-live="polite" aria-atomic="true">
+      <h1>
+        <span><small class="lens-label">GHK-Cu &nbsp; / &nbsp; Daily skincare</small>Copper <br>Peptide<br><em>Serum.</em></span>
+        <span aria-hidden="true"><small class="lens-label">Ingredient &nbsp; / &nbsp; Cosmetic formulation</small>GHK-Cu<br><em>Powder.</em></span>
+      </h1>
+      <p>
+        <span>A daily copper peptide serum for softer-looking texture and skin that feels moisturized.</span>
+        <span aria-hidden="true">A raw copper peptide ingredient for cosmetic formulators, available in two pack sizes.</span>
+      </p>
+    </div>
+    <a class="cta" data-hero-cta id="explore" href="/shop/serum?source=home"><span id="action">Explore serum</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div class="lens-actions">
+      <div class="formats" role="group" aria-label="Featured format">
+        <button type="button" aria-pressed="true">Serum</button>
+        <button type="button" aria-pressed="false">Powder</button>
+      </div>
+      <button class="compare" data-show="compare">Compare formats <svg aria-hidden="true"><use href="#plus"/></svg></button>
+    </div>
+  </div>
+  <button id="point" data-show="details" aria-label="View featured product details"><svg aria-hidden="true"><use href="#plus"/></svg></button>
 </section>
 <section class="format-edit" aria-labelledby="format-title">
   <div class="format-intro">

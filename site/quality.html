@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="/media/glass/facets.css">
   <link rel="stylesheet" href="/media/glass/frame.css?rev=273e68002b04">
   <link rel="stylesheet" href="/media/glass/lab.css">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=622e7dc74193">
+  <link rel="stylesheet" href="/media/glass/production.css?rev=6ce5d8de79f8">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=d641e5032850"></script>
+  <script defer src="/media/glass/ui.js?rev=d9db2a86374b"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/quality">
   <meta property="og:type" content="website">
@@ -116,11 +116,15 @@
 <!-- register:ledger -->
 <section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The lot code and manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>
 <!-- end-register -->
-</section><section id="certificate-guide" class="section" aria-labelledby="check-title">
-  <p class="index"><span>01 — What to check</span><span>Four places on the file</span></p>
-  <div class="grid">
-    <figure class="anatomy plate-figure">
-      <div class="plate plate-diagram"><svg class="cert" viewBox="0 0 320 420" role="img" aria-labelledby="cert-t cert-d"><title id="cert-t">Where to look on a lot certificate</title><desc id="cert-d">A blank certificate layout with four marked areas: 1, the lot code near the top; 2, the identity test and its method; 3, the purity result beside its method; 4, the file reference at the foot. Placeholder bars only, no data.</desc>
+</section>
+<section id="certificate-guide" class="explainer" aria-labelledby="check-title">
+  <div class="topic">
+    <span class="lens-label">Quality &nbsp; / &nbsp; Reading a certificate</span>
+    <h2 id="check-title">Four <em>checks.</em></h2>
+    <p>Use this sample layout to find the four fields to check on a manufacturer’s certificate.</p>
+  </div>
+  <figure class="plate-figure">
+    <div class="certificate-sheet"><svg class="cert" viewBox="0 0 320 420" role="img" aria-labelledby="cert-t cert-d"><title id="cert-t">Where to look on a lot certificate</title><desc id="cert-d">A blank certificate layout with four marked areas: 1, the lot code near the top; 2, the identity test and its method; 3, the purity result beside its method; 4, the file reference at the foot. Placeholder bars only, no data.</desc>
 <rect class="cert-sheet" x="20" y="10" width="280" height="400"/>
 <rect class="cert-bar" x="44" y="38" width="120" height="10"/><rect class="cert-bar" x="44" y="56" width="80" height="6"/>
 <rect class="cert-bar" x="208" y="38" width="68" height="8"/><rect class="hl" x="200" y="30" width="84" height="24"/><circle class="num" cx="296" cy="30" r="11"/><text class="num-t" x="296" y="34" text-anchor="middle">1</text>
@@ -137,17 +141,17 @@
 <rect class="cert-bar" x="44" y="322" width="150" height="5"/><rect class="cert-bar" x="44" y="336" width="110" height="5"/>
 <rect class="cert-bar" x="44" y="372" width="190" height="6"/><rect class="hl" x="36" y="364" width="206" height="22"/><circle class="num" cx="254" cy="364" r="11"/><text class="num-t" x="254" y="368" text-anchor="middle">4</text>
 </svg></div>
-      <figcaption class="plate-cap"><span><b>Fig. 01</b> Diagram</span><span>Not to scale. Layout guide, not a certificate</span></figcaption>
-    </figure>
-    <div class="checks">
-      <h2 id="check-title" class="visually-hidden">What to check</h2>
-      <dl class="checks-list">
-<div><dt>Lot code</dt><dd>Match the code to the unit. A certificate marked representative describes the current released batch.</dd></div>
-<div><dt>Identity</dt><dd>Look for the method the manufacturer used to identify the material.</dd></div>
-<div><dt>Purity</dt><dd>Read the result alongside its test method. We reproduce the figure as it appears on the certificate.</dd></div>
-<div><dt>File history</dt><dd>GHK Labs records a hash for each file. A replacement file has a different hash. A recalled lot remains listed with its recall notice.</dd></div>
-      </dl>
-    </div>
+    <figcaption class="plate-cap"><span>Layout guide</span><span>Illustrative · No test results</span></figcaption>
+  </figure>
+  <div class="guide-key">
+    <div class="reading-keys" role="group" aria-label="Certificate checks" hidden></div>
+    <dl aria-live="polite" aria-atomic="true">
+      <div><dt>Lot code</dt><dd>Match the code to the unit. A certificate marked representative describes the current released batch.</dd></div>
+      <div><dt>Identity</dt><dd>Look for the method the manufacturer used to identify the material.</dd></div>
+      <div><dt>Purity</dt><dd>Read the result alongside its test method. We reproduce the figure as it appears on the certificate.</dd></div>
+      <div><dt>File history</dt><dd>GHK Labs records a hash for each file. A replacement file has a different hash. A recalled lot remains listed with its recall notice.</dd></div>
+    </dl>
+    <a class="reading-link" href="#lot-index">View the lot index <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </section>
 <section id="pricing" class="detail-row">
