@@ -3,7 +3,7 @@
     all = (s) => document.querySelectorAll(s);
   const options = [
     {
-      title: "Copper Peptide Serum",
+      title: "Copper Peptide <em>Serum.</em>",
       heading: "Copper <br>Peptide<br><em>Serum.</em>",
       tag: "GHK-Cu &nbsp; / &nbsp; Daily skincare",
       intro:
@@ -14,7 +14,7 @@
       size: "30 mL target, pending confirmation",
     },
     {
-      title: "GHK-Cu Powder",
+      title: "GHK-Cu <em>Powder.</em>",
       heading: "GHK-Cu<br><em>Powder.</em>",
       tag: "Ingredient &nbsp; / &nbsp; Cosmetic formulation",
       intro:
@@ -120,11 +120,24 @@
 
   function show(mode) {
     const o = options[index];
-    const pic = (item) =>
-      '<img src="/media/glass/' + item.label + '-640.webp" alt="">';
     if (mode === "details") {
-      get("panel").innerHTML =
-        `<div class="photo">${pic(o)}</div><div class="body"><div class="eyebrow"><i></i>${o.for}</div><h2 id="heading">${o.title}</h2><p>${o.note}</p><div class="row">Size <strong>${o.size}</strong></div><div class="row">Ordering <strong>Coming soon</strong></div><a class="cta" href="/shop/${o.label}">Explore ${o.label} ${arrow}</a><small>Concept packaging · Final details pending.</small></div>`;
+      get("panel").innerHTML = `
+        <div class="quick-view" data-format="${o.label}">
+          <div class="quick-image">
+            <img src="/media/glass/${o.label}-1080.webp" alt="Concept packaging for the ${o.label}">
+          </div>
+          <div class="body">
+            <div class="eyebrow"><i></i>${o.for}</div>
+            <h2 id="heading">${o.title}</h2>
+            <p>${o.note}</p>
+            <dl>
+              <div><dt>Size</dt><dd>${o.size}</dd></div>
+              <div><dt>Ordering</dt><dd>Coming soon</dd></div>
+            </dl>
+            <a class="cta" href="/shop/${o.label}">Explore ${o.label} ${arrow}</a>
+            <small>Concept packaging · Final details pending.</small>
+          </div>
+        </div>`;
     } else {
       get("panel").innerHTML =
         '<div class="body choose"><div class="eyebrow"><i></i>GHK Labs</div><h2 id="heading">Compare <em>formats.</em></h2></div>';
