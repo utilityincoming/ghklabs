@@ -13,17 +13,12 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#FAFCFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071332" media="(prefers-color-scheme: dark)">
-  <link rel="preload" href="/media/glass/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/media/glass/style.css">
-  <link rel="stylesheet" href="/media/glass/concepts.css">
-  <link rel="stylesheet" href="/media/glass/site.css">
-  <link rel="stylesheet" href="/media/glass/studio.css">
-  <link rel="stylesheet" href="/media/glass/facets.css?rev=a9344b9ff506">
+  <link rel="preload" href="/media/fonts/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/media/glass/frame.css?rev=d27c043c6b44">
-  <link rel="stylesheet" href="/media/glass/lab.css">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=2d70e0a93cd1">
+  <link rel="stylesheet" href="/media/glass/notebook.css?rev=6623a26f753b">
+  <link rel="stylesheet" href="/media/glass/pages.css?rev=c1be97329535">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=df42820990a0"></script>
+  <script defer src="/media/glass/ui.js?rev=8ccc4971f6e4"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/quality">
   <meta property="og:type" content="website">
@@ -40,7 +35,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "GHK Labs", "url": "https://ghklabs.com/", "logo": "https://ghklabs.com/brand/mark.svg", "image": "https://ghklabs.com/media/glass/share-quality.jpg"}</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body id="page-start" class="home" data-liquid data-route="/quality">
+<body id="page-start" data-liquid data-route="/quality">
 <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header id="top" data-site-header>
@@ -54,8 +49,8 @@
 <a href="/launch">Launch</a></div>
   <a class="basket" hidden aria-label="Bag" href="/cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l1 14H3l1-14ZM8.5 10V6a3.5 3.5 0 117 0v4" stroke-linejoin="round"/></svg><span class="bag-count"></span></a>
   <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><span class="hamb" aria-hidden="true"><b></b><b></b></span></button>
-  <div class="lineup" id="lineup" hidden><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/atelier-powder-480.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop">Shop all <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-  <div class="panelnav" id="links" hidden><div class="menucards"><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/atelier-powder-480.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="large-links"><a href="/shop">Shop</a><a href="/materials">Materials</a>
+  <div class="lineup" id="lineup" hidden><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/lab-powder-thumb-640.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop">Shop all <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  <div class="panelnav" id="links" hidden><div class="menucards"><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/lab-powder-thumb-640.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="large-links"><a href="/shop">Shop</a><a href="/materials">Materials</a>
 <a href="/science">Science</a>
 <a href="/quality" aria-current="page">Quality</a>
 <a href="/about">About</a>
@@ -63,12 +58,14 @@
 </div>
 </header>
 <noscript><div class="fallback"><a href="/shop">Shop</a> · <a href="/materials">Materials</a> · <a href="/science">Science</a> · <a href="/quality">Quality</a> · <a href="/about">About</a> · <a href="/launch">Launch</a></div></noscript>
-<main tabindex="-1" id="main" class="index quality">
-<section class="reader">
-<div class="figure"><img alt="Sample vials on a glass platform" aria-hidden="true" src="/media/glass/vials-1080.webp" srcset="/media/glass/vials-640.webp 640w, /media/glass/vials-1080.webp 1080w, /media/glass/vials-1920.webp 1672w" sizes="(max-width: 760px) 100vw, 50vw" decoding="async"><span class="caption">Fig. 02 &nbsp; / &nbsp; Sample vials</span>
-</div>
+<main tabindex="-1" id="main" class="quality">
+<section class="reader columns">
+<figure>
+    <div class="plate"><img fetchpriority="high" src="/media/glass/lab-vials-1200.webp" srcset="/media/glass/lab-vials-640.webp 640w, /media/glass/lab-vials-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 46vw" width="1200" height="896" alt="Four clear sample tubes of blue liquid in a row"></div>
+    <figcaption class="plate-cap"><span><b>Fig. 01</b> Sample tubes</span><span>Illustrative</span></figcaption>
+  </figure>
 <div class="readerCopy">
-<div class="eyebrow"><i></i>Quality control</div>
+<p class="kicker">Quality control</p>
 <h1>Lot <em>records.</em></h1>
 <p>Each lot code connects a package to its release status and the manufacturer’s certificate.</p>
 <a class="cta" href="#lot-index">Open lot index <svg><use href="#arrow"/></svg></a>
@@ -104,7 +101,7 @@
     <li><a href="#pricing">Pricing</a></li>
   </ol>
 </aside>
-<section id="lot-index" class="record-list">
+<section id="lot-index" class="section record-list">
 <h2>Lot index</h2><a href="/support#lots">Missing a code?</a>
 <form id="lot-lookup" hidden role="search" aria-label="Lot index">
   <div class="capture-row">
@@ -117,14 +114,14 @@
 <section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The lot code and manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>
 <!-- end-register -->
 </section>
-<section id="certificate-guide" class="explainer" aria-labelledby="check-title">
+<section id="certificate-guide" class="section explainer" aria-labelledby="check-title">
   <div class="topic">
-    <span class="lens-label">Quality &nbsp; / &nbsp; Reading a certificate</span>
-    <h2 id="check-title">Four <em>checks.</em></h2>
+    <p class="kicker">Reading a certificate</p>
+    <h2 id="check-title">Four checks.</h2>
     <p>Use this sample layout to find the four fields to check on a manufacturer’s certificate.</p>
   </div>
-  <figure class="plate-figure">
-    <div class="certificate-sheet"><svg class="cert" viewBox="0 0 320 420" role="img" aria-labelledby="cert-t cert-d"><title id="cert-t">Where to look on a lot certificate</title><desc id="cert-d">A blank certificate layout with four marked areas: 1, the lot code near the top; 2, the identity test and its method; 3, the purity result beside its method; 4, the file reference at the foot. Placeholder bars only, no data.</desc>
+  <figure class="layout-figure">
+    <div class="plate certificate-sheet"><svg class="cert" viewBox="0 0 320 420" role="img" aria-labelledby="cert-t cert-d"><title id="cert-t">Where to look on a lot certificate</title><desc id="cert-d">A blank certificate layout with four marked areas: 1, the lot code near the top; 2, the identity test and its method; 3, the purity result beside its method; 4, the file reference at the foot. Placeholder bars only, no data.</desc>
 <rect class="cert-sheet" x="20" y="10" width="280" height="400"/>
 <rect class="cert-bar" x="44" y="38" width="120" height="10"/><rect class="cert-bar" x="44" y="56" width="80" height="6"/>
 <rect class="cert-bar" x="208" y="38" width="68" height="8"/><rect class="hl" x="200" y="30" width="84" height="24"/><circle class="num" cx="296" cy="30" r="11"/><text class="num-t" x="296" y="34" text-anchor="middle">1</text>
@@ -141,7 +138,7 @@
 <rect class="cert-bar" x="44" y="322" width="150" height="5"/><rect class="cert-bar" x="44" y="336" width="110" height="5"/>
 <rect class="cert-bar" x="44" y="372" width="190" height="6"/><rect class="hl" x="36" y="364" width="206" height="22"/><circle class="num" cx="254" cy="364" r="11"/><text class="num-t" x="254" y="368" text-anchor="middle">4</text>
 </svg></div>
-    <figcaption class="plate-cap"><span>Layout guide</span><span>Illustrative · No test results</span></figcaption>
+    <figcaption class="plate-cap"><span><b>Fig. 02</b> Layout guide</span><span>Illustrative · No test results</span></figcaption>
   </figure>
   <div class="guide-key">
     <div class="reading-keys" role="group" aria-label="Certificate checks" hidden></div>
@@ -154,7 +151,7 @@
     <a class="reading-link" href="#lot-index">View the lot index <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
 </section>
-<section id="pricing" class="detail-row">
+<section id="pricing" class="section columns">
   <h2>How we price</h2>
   <div>
 <p>Serum pricing starts with the finished bottle at wholesale.</p><p>Powder pricing includes landed raw material and repacking.</p><p>The larger pack costs less per gram.</p><p>Suggested prices are marked “launch price.”</p></div>
@@ -162,12 +159,8 @@
   </div>
 <section class="page-bridge">
   <a class="page-preview" href="/science">
-    <img loading="lazy" src="/media/glass/molecule-1080.webp" srcset="/media/glass/molecule-640.webp 640w, /media/glass/molecule-1080.webp 1080w, /media/glass/molecule-1920.webp 1672w" sizes="100vw" decoding="async" alt="Blue and copper molecular illustration" aria-hidden="true">
-    <div>
-      <span>Quality &nbsp; / &nbsp; Science</span>
-      <h2>Inside <em>GHK-Cu.</em></h2>
-    </div>
-    <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg>
+    <span class="plate"><img src="/media/04-ghk-cu-illustration-b02.webp" srcset="/media/04-ghk-cu-illustration-b02-768.webp 768w, /media/04-ghk-cu-illustration-b02.webp 1536w" sizes="(max-width: 860px) 92vw, 52vw" width="1536" height="1024" loading="lazy" alt="Structural drawing of GHK-Cu: glycine, histidine and lysine, with copper held by three nitrogen atoms"></span>
+    <span class="format-label"><span><small>Science</small><strong>Inside GHK-Cu</strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
   </a>
 </section>
   </main>

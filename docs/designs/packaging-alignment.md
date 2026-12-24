@@ -2,13 +2,13 @@
 
 Status: draft
 
-The serum is moving to a pale carton with a cobalt lining. This change brings back the laboratory notebook (square plates, hairlines, figure captions) on the home page, the serum page and the shared header and footer.
+The serum is moving to a pale carton with a cobalt lining. This change brings back the laboratory notebook (square plates, hairlines, figure captions) on every storefront page.
 
 ## Decided
 
-- **Format.** The serum target is **3 × 7 mL with an applicator**, pending label confirmation. It replaces the 30 mL target in page copy and in the price book. Two older pages still show the earlier bottle (see below). Any older "30 mL" in an accepted design now reads "3 × 7 mL target, pending partner fill".
+- **Format.** The serum target is **3 × 7 mL with an applicator**, pending label confirmation. It replaces the 30 mL target in page copy, renderings and the price book. Any older "30 mL" in an accepted design now reads "3 × 7 mL target, pending partner fill".
 - **Name.** The public name stays GHK Labs. The supply-partner rule in [label-truth-up.md](label-truth-up.md) §2.2 covers images and alt text as well as copy.
-- **Scope.** Home, serum, header, menus and footer. The other pages keep their layout under the new shell.
+- **Scope.** Every storefront page, including launch, alerts, the bag, policies and error pages. Copy, prices and signup behavior are unchanged.
 
 ## The idea
 
@@ -27,7 +27,8 @@ Type is Instrument Serif, Schibsted Grotesk and IBM Plex Mono, as in [brand-syst
 ## Files
 
 - `site/media/glass/frame.css` holds the tokens, fonts, header, menus and footer for every storefront page.
-- `site/media/glass/notebook.css` holds home and serum. Those two pages load only these two sheets.
+- `site/media/glass/notebook.css` holds the shared notebook components, plus home and serum. Those two pages load only these two sheets.
+- `site/media/glass/pages.css` holds everything the other pages add: full-width openings, galleries, reading guides, policies, alerts and the bag. The earlier glass stylesheets are gone.
 - `site/media/set-diagram.svg` is the open-carton diagram. Its fill line is its one copper element.
 - `site/media/glass/lab-*.webp` are generated renderings, except `lab-waterline`, which is cropped from the earlier serum band. They are captioned as illustrative and are not photographs of the finished product.
 - Measurements over a rendering are inline SVG (`.overlay` in `notebook.css`), so they stay sharp and follow the one-copper-element rule.
@@ -40,4 +41,4 @@ Type is Instrument Serif, Schibsted Grotesk and IBM Plex Mono, as in [brand-syst
 3. **Closure.** Confirm the cap and collar, then match the renderings and diagram to them.
 4. **Lot code.** Confirm whether the code is on the carton, on each bottle or both.
 5. **Photography.** Replace the renderings once a labeled unit exists.
-6. **Remaining pages.** Launch and the alerts page still show the earlier serum bottle.
+6. **Powder jar.** The rendering borrows the serum’s cap and collar. Confirm the real jar before release.

@@ -10,7 +10,7 @@ function layout(path) {
   const product = (id, name, photo) => link("/shop/" + id,
     `<img src="/media/glass/${photo}.webp" alt="Illustrative ${name.toLowerCase()} packaging" loading="lazy" aria-hidden="true"><span>${name}</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg>`,
     "preview-product");
-  const cards = product("serum", "Serum", "lab-thumb-640") + product("powder", "Powder", "atelier-powder-480");
+  const cards = product("serum", "Serum", "lab-thumb-640") + product("powder", "Powder", "lab-powder-thumb-640");
   const links = [link("/materials", "Materials"), link("/science", "Science"), link("/quality", "Quality"), link("/about", "About"), link("/launch", "Launch")].join("\n");
   const audience = path.startsWith("/materials") || path === "/shop/powder"
     ? "Copper peptides for cosmetic formulators" : "Copper Tripeptide-1 for the look and feel of skin";

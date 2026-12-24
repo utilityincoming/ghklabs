@@ -45,7 +45,7 @@ def check_editorial(page):
         expect(page).to_have_url(ORIGIN + route)
         expect(page.locator("h1")).to_have_text(name)
         expect(switcher.locator("[aria-current]")).to_have_text(name)
-        expect(page.locator(".specimen-photo figcaption img")).to_have_attribute(
+        expect(page.locator(".specimen-photo figure img")).to_have_attribute(
             "src", "/media/index-" + route.split("/")[-1] + ".svg"
         )
         expect(page.locator("#ordering")).to_contain_text(name)
