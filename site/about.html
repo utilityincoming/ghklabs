@@ -13,16 +13,12 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#FAFCFF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#071332" media="(prefers-color-scheme: dark)">
-  <link rel="preload" href="/media/glass/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/media/glass/style.css">
-  <link rel="stylesheet" href="/media/glass/concepts.css">
-  <link rel="stylesheet" href="/media/glass/site.css">
-  <link rel="stylesheet" href="/media/glass/studio.css">
-  <link rel="stylesheet" href="/media/glass/facets.css?rev=a9344b9ff506">
+  <link rel="preload" href="/media/fonts/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/media/glass/frame.css?rev=d27c043c6b44">
-  <link rel="stylesheet" href="/media/glass/production.css?rev=2d70e0a93cd1">
+  <link rel="stylesheet" href="/media/glass/notebook.css?rev=6623a26f753b">
+  <link rel="stylesheet" href="/media/glass/pages.css?rev=c1be97329535">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=df42820990a0"></script>
+  <script defer src="/media/glass/ui.js?rev=8ccc4971f6e4"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/about">
   <meta property="og:type" content="website">
@@ -39,7 +35,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "GHK Labs", "url": "https://ghklabs.com/", "logo": "https://ghklabs.com/brand/mark.svg", "image": "https://ghklabs.com/media/glass/share-about.jpg"}</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body id="page-start" class="porcelain" data-liquid data-route="/about">
+<body id="page-start" data-liquid data-route="/about">
 <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header id="top" data-site-header>
@@ -53,8 +49,8 @@
 <a href="/launch">Launch</a></div>
   <a class="basket" hidden aria-label="Bag" href="/cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l1 14H3l1-14ZM8.5 10V6a3.5 3.5 0 117 0v4" stroke-linejoin="round"/></svg><span class="bag-count"></span></a>
   <button id="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"><span class="hamb" aria-hidden="true"><b></b><b></b></span></button>
-  <div class="lineup" id="lineup" hidden><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/atelier-powder-480.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop">Shop all <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-  <div class="panelnav" id="links" hidden><div class="menucards"><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/atelier-powder-480.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="large-links"><a href="/shop">Shop</a><a href="/materials">Materials</a>
+  <div class="lineup" id="lineup" hidden><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/lab-powder-thumb-640.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop">Shop all <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  <div class="panelnav" id="links" hidden><div class="menucards"><a href="/shop/serum" class="preview-product"><img src="/media/glass/lab-thumb-640.webp" alt="Illustrative serum packaging" loading="lazy" aria-hidden="true"><span>Serum</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a><a href="/shop/powder" class="preview-product"><img src="/media/glass/lab-powder-thumb-640.webp" alt="Illustrative powder packaging" loading="lazy" aria-hidden="true"><span>Powder</span><svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a></div><div class="large-links"><a href="/shop">Shop</a><a href="/materials">Materials</a>
 <a href="/science">Science</a>
 <a href="/quality">Quality</a>
 <a href="/about" aria-current="page">About</a>
@@ -62,39 +58,39 @@
 </div>
 </header>
 <noscript><div class="fallback"><a href="/shop">Shop</a> · <a href="/materials">Materials</a> · <a href="/science">Science</a> · <a href="/quality">Quality</a> · <a href="/about">About</a> · <a href="/launch">Launch</a></div></noscript>
-<main tabindex="-1" class="new about" id="main">
-<section class="origin"><img fetchpriority="high" src="/media/glass/lab-sample-1080.webp" srcset="/media/glass/lab-sample-720.webp 720w, /media/glass/lab-sample-1080.webp 1080w, /media/glass/lab-sample-1774.webp 1774w" sizes="(max-width: 760px) 190vw, 100vw" width="1774" height="887" alt="A gloved hand holding a vial of blue liquid to the light" decoding="async">
-<div class="intro">
-<div class="eyebrow"><i></i>About us</div>
-<h1>Inside<br> GHK <em>Labs.</em></h1>
-<p>We focus on copper peptides, from the ingredients formulators work with to the serum you use at home.</p><a href="#approach" class="cta">Our approach<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-</div>
-<div class="rail"><a href="/science" class="">01 &nbsp; Science<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/quality" class="">02 &nbsp; Quality<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/materials" class="">03 &nbsp; Materials<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-</div>
+<main tabindex="-1" id="main" class="about">
+<section class="stage origin">
+  <img fetchpriority="high" src="/media/glass/lab-hand-1376.webp" srcset="/media/glass/lab-hand-720.webp 720w, /media/glass/lab-hand-1376.webp 1376w" sizes="100vw" width="1376" height="768" alt="A white-gloved hand holding a clear vial of blue liquid to the light">
+  <div class="front">
+    <p class="kicker">About us</p>
+    <h1>Inside GHK <em>Labs.</em></h1>
+    <p class="lede">We focus on copper peptides, from the ingredients formulators work with to the serum you use at home.</p>
+    <a class="cta" href="#approach">Our approach <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
 </section>
-<section class="story" id="approach">
-<div>
-<div class="eyebrow"><i></i>Our approach</div>
-<h2>What’s in a <em>name?</em></h2>
-</div>
-<div>
+<nav class="rail" aria-label="Explore GHK Labs"><a href="/science"><span>01</span>Science <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/quality"><span>02</span>Quality <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="/materials"><span>03</span>Materials <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav>
+<section class="section story" id="approach">
+  <div class="columns">
+    <div><p class="kicker">Our approach</p><h2>What’s in a name?</h2></div>
+    <div>
   <p>Glycine, histidine and lysine form a short chain called GHK. When it binds copper, you get GHK-Cu. On a cosmetic label, look for Copper Tripeptide-1.</p>
   <p>Our serum is a finished skincare product. Our powder is a raw ingredient for formulators. Each package has a lot code that links it to its <a href="/quality#lot-index">quality record</a>.</p>
-</div>
-<div class="story-links">
+    </div>
+  </div>
+  <div class="story-links format-photos">
   <a href="/science#molecule">
-    <img src="/media/glass/molecule-1080.webp" srcset="/media/glass/molecule-640.webp 640w, /media/glass/molecule-1080.webp 1080w" sizes="(max-width: 760px) 92vw, 32vw" loading="lazy" decoding="async" alt="Conceptual copper peptide model">
-    <span><small>01 &nbsp; / &nbsp; The science</small><strong>Meet the molecule <svg aria-hidden="true" class="diag"><use href="#arrow"/></svg></strong></span>
+    <span class="plate lineart-plate"><img src="/media/04-ghk-cu-illustration-b02.webp" srcset="/media/04-ghk-cu-illustration-b02-768.webp 768w, /media/04-ghk-cu-illustration-b02.webp 1536w" sizes="(max-width: 860px) 92vw, 52vw" width="1536" height="1024" loading="lazy" alt="Structural drawing of GHK-Cu: glycine, histidine and lysine, with copper held by three nitrogen atoms"></span>
+    <span class="format-label"><span><small>01 · The science</small><strong>The molecule</strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
   </a>
   <a href="/shop/serum">
-    <img src="/media/glass/portrait-1080.webp" srcset="/media/glass/portrait-640.webp 640w, /media/glass/portrait-1080.webp 1080w" sizes="(max-width: 760px) 92vw, 32vw" loading="lazy" decoding="async" alt="Serum held beside a face">
-    <span><small>02 &nbsp; / &nbsp; Daily skincare</small><strong>Explore serum <svg aria-hidden="true" class="diag"><use href="#arrow"/></svg></strong></span>
+    <span class="plate"><img loading="lazy" decoding="async" src="/media/glass/lab-bottle-900.webp" srcset="/media/glass/lab-bottle-640.webp 640w, /media/glass/lab-bottle-900.webp 900w" sizes="(max-width: 600px) 92vw, 30vw" width="900" height="600" alt="A clear 7 mL bottle of blue serum"></span>
+    <span class="format-label"><span><small>02 · Daily skincare</small><strong>Serum</strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
   </a>
   <a href="/shop/powder">
-    <img src="/media/glass/mineral-1080.webp" srcset="/media/glass/mineral-640.webp 640w, /media/glass/mineral-1080.webp 1080w" sizes="(max-width: 760px) 92vw, 32vw" loading="lazy" decoding="async" alt="Blue powder in a scoop">
-    <span><small>03 &nbsp; / &nbsp; For formulators</small><strong>Explore powder <svg aria-hidden="true" class="diag"><use href="#arrow"/></svg></strong></span>
+    <span class="plate"><img loading="lazy" decoding="async" src="/media/glass/lab-powder-1000.webp" srcset="/media/glass/lab-powder-640.webp 640w, /media/glass/lab-powder-1000.webp 1000w" sizes="(max-width: 600px) 92vw, 30vw" width="1000" height="667" alt="A clear jar of blue GHK-Cu powder with a white cap beside a small mound of powder"></span>
+    <span class="format-label"><span><small>03 · For formulators</small><strong>Powder</strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
   </a>
-</div>
+  </div>
 </section>
   </main>
 <footer id="footer" data-site-footer>

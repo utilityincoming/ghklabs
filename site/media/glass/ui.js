@@ -13,7 +13,7 @@
     {
       title: "GHK-Cu <em>Powder.</em>",
       label: "powder",
-      photo: "atelier-powder-800",
+      photo: "lab-powder-1000",
       for: "Cosmetic formulators",
       note: "For formulation only. Do not use directly on skin, swallow or inject. Check the manufacturer’s certificate for the supplied form.",
       size: "1 g or 5 g",
@@ -139,7 +139,7 @@
             <img src="/media/glass/${o.photo}.webp" alt="Concept packaging for the ${o.label}">
           </div>
           <div class="body">
-            <div class="eyebrow"><i></i>${o.for}</div>
+            <div class="eyebrow">${o.for}</div>
             <h2 id="heading">${o.title}</h2>
             <p>${o.note}</p>
             <dl>
@@ -152,7 +152,7 @@
         </div>`;
     } else {
       get("panel").innerHTML =
-        '<div class="body choose"><div class="eyebrow"><i></i>GHK Labs</div><h2 id="heading">Compare <em>formats.</em></h2></div>';
+        '<div class="body choose"><div class="eyebrow">GHK Labs</div><h2 id="heading">Compare formats</h2></div>';
       const cards = get("comparison")?.content ?? document.querySelector(".matrix .format-cards");
       dialog.querySelector(".choose").append(cards.cloneNode(true));
     }

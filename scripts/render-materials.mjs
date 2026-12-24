@@ -69,20 +69,20 @@ export function materialPages(index, state) {
     const page = `${head}<article class="material-sheet" data-claim-class="identity_only">
   <p class="index"><a href="/materials#${id}">← All materials</a><span>0${i + 1} / 04 · Preview</span></p>
   <div class="material-body">
-    <figure class="specimen-photo plate">
-      ${gallery.get(id).photo}
-      <figcaption class="plate-cap">
-        <div><span>0${i + 1} · Index illustration</span><br><span>Not to scale</span></div>
-        <img src="/media/index-${id}.svg" width="400" height="300" alt="Line drawing of ${name}. Not to scale.">
-      </figcaption>
-    </figure>
+    <div class="specimen-photo">
+      <div class="plate">${gallery.get(id).photo}</div>
+      <figure>
+        <div class="plate plate-diagram"><img src="/media/index-${id}.svg" width="400" height="300" alt="Line drawing of ${name}. Not to scale."></div>
+        <figcaption class="plate-cap"><span>0${i + 1} · Index illustration</span><span>Not to scale</span></figcaption>
+      </figure>
+    </div>
     <div>
-      <div class="eyebrow"><i></i>Cosmetic ingredient</div>
+      <p class="kicker">Cosmetic ingredient</p>
       <h1>${heading}</h1>
       ${alias ? `<p class="lede">${alias}</p>\n      ` : ""}<p>${alias ? "Include both names when requesting documentation so the manufacturer can confirm the identity." : note}</p>
       <div class="specimen-actions">
         <a class="button" href="#ordering">Ordering alert <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="${inquiry}">Ask about documentation or quantities ↗</a>
+        <a href="${inquiry}">Ask about documentation or quantities</a>
       </div>
       <section class="material-document">
         <h2>Manufacturer’s certificate</h2>
@@ -92,9 +92,9 @@ export function materialPages(index, state) {
     </div>
   </div>
   <nav aria-label="Compare materials">${nav}</nav>
-  <section class="material-alert" id="ordering">
+  <section class="section columns material-alert" id="ordering">
     <div>
-      <h2>Ordering <em>alert</em></h2>
+      <h2>Ordering alert</h2>
       <p>Request one email when ordering opens for ${name}. No pack selection or payment is needed.</p>
     </div>
     <div>
