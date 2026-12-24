@@ -11,6 +11,8 @@ reconciles the **label against the accepted storefront docs** in two parts:
 - **Part 3 — Integrity pass.** Shelf-life, pH, and the line between the
   manufacturer's label words and our own claim discipline.
 
+The partner’s name, address and domain are withheld from this document.
+
 Not legal advice, not a signed claim sheet. This doc **proposes** edits to accepted
 documents; it does not make them. Naming the legal entity and the responsible
 person stay out of scope ([pre-publish-checklist.md](pre-publish-checklist.md),
@@ -28,8 +30,8 @@ What the prototype settles is **brand-level**, not SKU-level:
 
 | Label fact | What it can resolve | What it must not do |
 | --- | --- | --- |
-| "Distributed by Cuivelle LLC, 6501 Congress Ave, Boca Raton, FL 33487" | Nothing on our surfaces. Principal answer: this is the supply partner | Be published as `{entity}`, `{address}`, or a display name |
-| "CopperPeptides.com" | Nothing on our surfaces. It rides with the partner's label | Be used as our brand or `{support_email}` domain |
+| "Distributed by" line: company name and address (withheld) | Nothing on our surfaces. Principal answer: this is the supply partner | Be published as `{entity}`, `{address}`, or a display name |
+| Consumer domain (withheld) | Nothing on our surfaces. It rides with the partner's label | Be used as our brand or `{support_email}` domain |
 | "AFTER OPENING: 6M" | A shelf-life model the storefront has no field for | Be confused with a release date or an expiry date |
 
 ## Part 2 — Identity & entity
@@ -38,30 +40,29 @@ What the prototype settles is **brand-level**, not SKU-level:
 
 A cosmetic label's "Distributed by" line names the party that markets and sells the
 finished good — typically the brand owner / merchant of record. Paired with a
-consumer domain (CopperPeptides.com), the natural reading is:
+consumer domain, the natural reading is:
 
-> **Reading A (recommended):** Cuivelle LLC is *our own* selling entity, and
-> "Copper Peptides" / CopperPeptides.com is the public brand. This resolves Q9
-> (display name), `{entity}` = Cuivelle LLC, `{address}` = 6501 Congress Ave,
-> Boca Raton, FL 33487, and gives a `{support_email}` domain.
+> **Reading A (recommended):** the distributor on the label is *our own* selling entity,
+> and its domain is the public brand. This resolves Q9 (display name), fills
+> `{entity}` and `{address}` from the label, and gives a `{support_email}` domain.
 
 But the storefront's whole posture is *reseller of a finished cosmetic from a
 **supply partner** who is never named* ([fulfillment-model.md](fulfillment-model.md):13,
 Gate C). So the other reading is live and dangerous:
 
-> **Reading B (the trap):** Cuivelle LLC is the **supply partner / manufacturer-
-> distributor**, and the prototype is *their* product. Then naming Cuivelle or
-> CopperPeptides.com on our storefront would **violate the unnamed-partner rule**,
+> **Reading B (the trap):** the distributor is the **supply partner / manufacturer-
+> distributor**, and the prototype is *their* product. Then naming the company or
+> its domain on our storefront would **violate the unnamed-partner rule**,
 > and our own brand/entity is something else not on this label.
 
 These cannot both be acted on. Which is true is a fact the principals hold (who
-owns Cuivelle, who owns the domain, whose product the prototype is), not something
+owns the company, who owns the domain, whose product the prototype is), not something
 this doc can infer from the label alone.
 
 ### 2.2 Resolution (Reading B)
 
-**Decided 2026-11-19.** Cuivelle LLC is the unnamed supply partner. Reading A is
-closed. The distributor line, the Boca Raton address, and CopperPeptides.com stay
+**Decided 2026-11-19.** The distributor on the label is the unnamed supply
+partner. Reading A is closed. The distributor line, address and domain stay
 off every ghklabs surface: pages, metadata, alt text, structured data, and
 image files. Our `{entity}`, `{address}`, and `{support_email}` stay blank.
 Q9 stays open: the public name is **TBD**. "ghklabs" remains the working name and
@@ -73,7 +74,7 @@ the provisional spelling as the trade name.
 The story still needs a picture. Use **generic product images**: a plain bottle,
 dropper, or powder jar on a light editorial ground, in the calm skincare look
 from [storefront.md](storefront.md). No wordmark, no partner name, no
-CopperPeptides.com, no distributor address, no "precision dosing" line, and no
+partner domain, no distributor address, no "precision dosing" line, and no
 before/after. Alt text names the INCI and the format ("Copper Tripeptide-1
 serum bottle"), not a brand. These images are stand-ins. They are replaced when
 Q9 locks and a real pack shot exists that does not show the partner.

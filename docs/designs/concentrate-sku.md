@@ -32,10 +32,10 @@ Tripeptide-1) concentrate for precision dosing and controlled copper intensity."
 | Caution | "For external use only. Must be diluted before use. Avoid contact with eyes. Discontinue use if irritation occurs. Keep out of reach of children. Patch test before first use." |
 | Period-after-opening | 6M |
 | Lot (this unit) | GHK2601A |
-| Distributor on label | Cuivelle LLC, 6501 Congress Ave, Boca Raton, FL 33487 · CopperPeptides.com |
+| Distributor on label | Supply partner’s name, address and domain (withheld) |
 
 Two label facts the storefront does not yet carry, and which this SKU forces into
-the open: the **public entity is printed** (Cuivelle LLC / CopperPeptides.com),
+the open: the **distributor is printed** on the label (withheld here),
 which touches the unresolved display-name question ([storefront.md](storefront.md)
 Q9 — "GHK Labs" is provisional); and shelf life is a **period-after-opening (6M)**,
 not the `{date}`/expiry model the other pages assume. Both are deferred to the
