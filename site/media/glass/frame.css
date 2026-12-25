@@ -1,4 +1,4 @@
-/* Shared shell: fonts, tokens, header, menus and footer for every storefront page.
+/* Shared shell: fonts, tokens, header and footer for every storefront page.
    Ivory outside, cobalt inside, one hairline between. See docs/designs/packaging-alignment.md. */
 @font-face {
   font-family: "Instrument Serif";
@@ -74,18 +74,13 @@
   letter-spacing: 0;
 }
 #top [hidden] { display: none; }
-#top :is(a, button) {
+#top a {
   display: inline-flex;
   align-items: center;
   color: inherit;
   text-decoration: none;
   font: inherit;
   letter-spacing: inherit;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  cursor: pointer;
 }
 #top svg {
   flex: none;
@@ -95,7 +90,6 @@
   stroke: currentColor;
   stroke-width: 1.5;
 }
-#top svg.diag { transform: rotate(-45deg); }
 .bar {
   position: relative;
   display: flex;
@@ -130,12 +124,11 @@
   height: 100%;
   margin-left: auto;
 }
-#top :is(.direct a, .openShop) {
+#top .direct a {
   position: relative;
-  gap: 6px;
   height: 100%;
 }
-#top :is(.direct a, .openShop)::after {
+#top .direct a::after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
@@ -144,14 +137,8 @@
   transform: scaleX(0);
   transform-origin: left;
 }
-#top :is(.direct a:is(:hover, [aria-current]), .openShop:is(:hover, .in-shop, [aria-expanded="true"]))::after {
-  transform: none;
-}
-#top :is(.direct a, .openShop, .large-links a):is(:hover, :focus-visible, [aria-current], .in-shop) {
-  color: var(--cobalt);
-}
-#top .openShop svg { width: 14px; height: 14px; }
-#top .openShop[aria-expanded="true"] svg { transform: rotate(180deg); }
+#top .direct a:is(:hover, [aria-current])::after { transform: none; }
+#top .direct a:is(:hover, :focus-visible, [aria-current]) { color: var(--cobalt); }
 #top .basket {
   justify-content: center;
   gap: 8px;
@@ -163,86 +150,6 @@
 }
 #top .basket:hover { border-color: var(--cobalt); color: var(--cobalt); }
 .bag-count { font: 13px/1 var(--mono); }
-#top #menu {
-  display: none;
-  justify-content: flex-end;
-  width: 44px;
-  height: 44px;
-}
-#menu .hamb { display: grid; gap: 6px; width: 24px; background: none; height: auto; }
-.hamb b { display: block; height: 1.5px; background: currentColor; }
-#menu[aria-expanded="true"] b:first-child { transform: translateY(3.75px) rotate(45deg); }
-#menu[aria-expanded="true"] b:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-
-/* Menus open like the carton: a flat ivory panel under the header rule. */
-.panelnav, .lineup {
-  position: absolute;
-  top: 100%;
-  z-index: 1;
-  padding: 20px;
-  overflow: auto;
-  overscroll-behavior: contain;
-  max-height: calc(100dvh - var(--nav) - 12px);
-  color: var(--midnight);
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-top: 2px solid var(--cobalt);
-}
-.panelnav { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-.lineup { right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: min(560px, 75vw); }
-.menucards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-#top .preview-product {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px 8px;
-  align-items: center;
-  font: 24px/1 var(--serif);
-}
-.preview-product img {
-  grid-column: 1/-1;
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 5/4;
-  object-fit: cover;
-  border: 1px solid var(--rule);
-  background: var(--stone);
-}
-#top .preview-product:hover { color: var(--cobalt); }
-#top .preview-product[aria-current] img { border-color: var(--cobalt); }
-#top .lineup > a:last-child {
-  grid-column: 1/-1;
-  justify-content: space-between;
-  min-height: 44px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-}
-.large-links { margin-top: 20px; border-top: 1px solid var(--midnight); }
-#top .large-links a {
-  display: flex;
-  justify-content: space-between;
-  min-height: 48px;
-  border-bottom: 1px solid var(--rule);
-  font: 24px/1.1 var(--serif);
-}
-.large-links a::after { content: "→"; font: 15px var(--mono); color: var(--cobalt); }
-
-/* Above page links and sticky chapters, below the header. */
-body[data-liquid]::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 7;
-  background: #07133252;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-body[data-liquid]:has(#top [aria-expanded="true"])::before {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
 
 /* ───────── Footer ───────── */
 #footer {
@@ -308,21 +215,21 @@ body[data-liquid]:has(#top [aria-expanded="true"])::before {
 
 @media (max-width: 900px) {
   :root { --nav: 64px; }
-  #top .direct { display: none; }
-  #top #menu { display: flex; }
-  #top .basket { margin-left: auto; }
   .footer-grid { grid-template-columns: 1fr; }
 }
-@media (min-width: 901px) {
-  .panelnav { display: none; }
+/* On phones the four links sit in their own row under the wordmark. */
+@media (max-width: 600px) {
+  :root { --nav: 92px; }
+  .bar { flex-wrap: wrap; align-content: stretch; gap: 0 12px; }
+  .direct { order: 1; flex: 0 0 100%; justify-content: space-between; gap: 8px; height: 44px; }
+  #top .direct a { min-width: 44px; justify-content: center; }
+  #top .direct a:first-child { justify-content: flex-start; }
+  #top .direct a:last-child { justify-content: flex-end; }
 }
 @media (max-width: 480px) {
-  .bar { gap: 12px; }
   .identity { --logo-height: 30px; }
   .footer-links { gap: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #top :is(.direct a, .openShop)::after { transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .hamb b { transition: transform 0.2s; }
-  body[data-liquid]::before { transition: opacity 160ms ease; }
+  #top .direct a::after { transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 }

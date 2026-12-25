@@ -128,6 +128,8 @@ def check_serum_set(page):
         image.scroll_into_view_if_needed()
         expect(image).to_have_js_property("complete", True)
         assert image.evaluate("image => image.naturalWidth") > 0
+    expect(page.locator("h1")).to_have_text("The blue on your vanity.")
+    expect(page.locator(".lede")).to_contain_text("Copper peptide serum")
     expect(page.locator(".buy .facts")).to_contain_text("3 × 7 mL, pending label confirmation")
     expect(page.locator(".notice")).to_contain_text("For external use only")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -188,8 +190,7 @@ def check_galleries(page):
 
 
 def check_page_links(page):
-    for source, destination in (("shop", "launch"), ("launch", "shop/powder"),
-                                ("science", "quality"), ("quality", "science")):
+    for source, destination in (("launch", "shop/powder"), ("science", "quality"), ("quality", "science")):
         page.goto(ORIGIN + "/" + source)
         link = page.locator(".page-preview")
         expect(link).to_have_attribute("href", "/" + destination)
@@ -198,13 +199,12 @@ def check_page_links(page):
 
 
 def check_collection(page):
-    page.goto(ORIGIN + "/")
+    page.goto(ORIGIN + "/shop")
     serum, powder = page.locator(".format-photos a").all()
     expect(serum).to_have_attribute("href", "/shop/serum")
     expect(powder).to_have_attribute("href", "/shop/powder")
-    page.click(".comparison-links button")
-    expect(page.locator("dialog .format-cards")).to_be_visible()
-    page.keyboard.press("Escape")
+    # The bottle and jar appear once. The comparison is text only.
+    expect(page.locator("main img[src*='lab-']")).to_have_count(2)
 
     page.goto(ORIGIN + "/launch")
     page.click(".blue-spectrum a")
@@ -226,20 +226,18 @@ def check_collection(page):
 
 def check_home_overlays(page):
     page.goto(ORIGIN + "/")
-    toggle = page.locator("#menu:visible, .openShop:visible")
-    panel = page.locator("#" + toggle.get_attribute("aria-controls"))
-    toggle.press("Enter")
-    expect(panel.locator("a").first).to_be_focused()
-    page.keyboard.press("Escape")
-    expect(toggle).to_be_focused()
-    expect(panel).to_be_hidden()
-
-    # A backdrop click over the hero link should dismiss the menu only.
-    toggle.click()
-    rect = page.locator("#explore").bounding_box()
-    page.mouse.click(rect["x"] + 10, rect["y"] + 10)
-    expect(panel).to_be_hidden()
-    expect(page).to_have_url(ORIGIN + "/")
+    links = page.locator("#top .direct a")
+    expect(links).to_have_text(["Serum", "Powder", "Science", "Quality"])
+    for i, route in enumerate(("/shop/serum", "/shop/powder", "/science", "/quality")):
+        page.goto(ORIGIN + "/")
+        expect(links.nth(i)).to_be_in_viewport(ratio=1)
+        links.nth(i).press("Enter")
+        expect(page).to_have_url(ORIGIN + route)
+        expect(page.locator("#top [aria-current]")).to_have_count(1)
+        expect(links.nth(i)).to_have_attribute("aria-current", "page")
+    page.goto(ORIGIN + "/")
+    for route in ("/shop", "/materials", "/about", "/launch", "/support"):
+        expect(page.locator(f'#footer a[href="{route}"]')).to_be_visible()
 
     # Product photos, captions and keyboard focus follow the selected format.
     serum, powder = page.locator(".formats button").all()
@@ -278,7 +276,6 @@ def check_home_overlays(page):
         expect(hotspot).to_be_focused()
 
     faq = page.locator("#faq")
-    expect(page.locator("#faq + .teaser:last-child")).to_be_attached()
     expect(faq.locator('a[href="/support"]')).to_be_visible()
     faq.locator("button").click()
     expect(page.locator("dialog .format-cards")).to_be_visible()
@@ -414,6 +411,8 @@ if __name__ == "__main__":
             expect(page.locator(".reading-keys")).to_be_hidden()
             expect(page.locator(".explainer dd:visible")).to_have_count(4)
         page.goto(ORIGIN + "/shop/powder")
+        expect(page.locator("#top .direct a")).to_have_count(4)
+        expect(page.locator("#top .direct a").last).to_be_visible()
         expect(page.locator(".expand-photo")).to_be_hidden()
         expect(page.locator(".editorial-photo")).to_be_visible()
         expect(page.locator(".samples")).to_be_hidden()

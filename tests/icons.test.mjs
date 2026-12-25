@@ -119,25 +119,17 @@ test("favicon is the optical size, not the page mark", () => {
   assert.equal(readFileSync(join(site, "favicon.svg"), "utf8"), source);
   assert.notEqual(source, readFileSync(join(site, "brand/mark.svg"), "utf8"));
   assert.match(source, /viewBox="0 0 32 32"/);
-  assert.match(source, /<linearGradient/);
-  assert.match(source, /<radialGradient/);
+  assert.doesNotMatch(source, /gradient/i);
+  assert.match(source, /stroke-width="4"/);
   for (const size of [16, 32]) {
     const png = readFileSync(join(site, `favicon-${size}.png`));
     assert.deepEqual(pngSize(png), [size, size]);
     const pixel = decodePng(png);
-    const scale = size / 16;
-    for (const x of [0, size - 1]) {
-      for (const y of [0, size - 1]) assert.equal(pixel(x, y)[3], 0);
-    }
-    // Keep the bright wave legible between two opaque blue lobes at tab size.
-    assert.deepEqual(pixel(7 * scale, 9 * scale), [246, 253, 255, 255]);
-    const top = pixel(7 * scale, 5 * scale);
-    const bottom = pixel(11 * scale, 11 * scale);
-    for (const [red, green, blue, alpha] of [top, bottom]) {
-      assert.equal(alpha, 255);
-      assert.ok(blue > 210 && blue > green && green > red);
-    }
-    assert.ok(top[1] > bottom[1] + 40, "upper lobe stays lighter");
+    const last = size - 1;
+    // Cobalt and silver facets stay distinct on either side of the copper crease.
+    assert.deepEqual(pixel(0, 0), [16, 47, 196, 255]);
+    assert.deepEqual(pixel(last, last), [125, 139, 156, 255]);
+    assert.deepEqual(pixel(size / 2, size / 2 - 1), [232, 168, 124, 255]);
   }
 });
 
@@ -159,6 +151,14 @@ test("each storefront page uses compact and reverse wordmarks with a separate ta
       const size = tag === "header" ? 'width="120" height="28"' : 'width="171" height="40"';
       assert.ok(section?.includes(`src="/brand/${logo}.svg" ${size}`), file);
     }
+  }
+});
+
+test("wordmarks carry the square mark with one copper crease", () => {
+  for (const [name, text] of [["logo-small", "#071332"], ["logo", "#071332"], ["logo-light", "#FAFCFF"]]) {
+    const svg = readFileSync(join(site, "brand", name + ".svg"), "utf8");
+    const fills = [...svg.matchAll(/fill="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(fills, ["#102FC4", "#C9784A", "#C5CFDA", text], name);
   }
 });
 

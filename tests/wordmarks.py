@@ -14,7 +14,7 @@ def check_layout(page, scenario, width, with_bag):
         basket.hidden = !visible;
         basket.querySelector(".bag-count").textContent = "99+";
         const rect = sel => document.querySelector(sel).getBoundingClientRect();
-        const controls = [".direct", ".basket", "#menu"].map(rect).filter(r => r.width);
+        const controls = [".direct", ".basket"].map(rect).filter(r => r.width);
         return [rect(".bar"), rect("#top .identity img"), rect(".colophon"),
                 rect("#footer .identity img"), controls, document.documentElement.scrollWidth];
     }""", with_bag)
@@ -23,9 +23,13 @@ def check_layout(page, scenario, width, with_bag):
     assert 0 < logo["height"] <= 44 and logo["width"] <= 190, case
     assert bar["top"] <= logo["top"] and logo["bottom"] <= bar["bottom"], case
     assert controls and scroll_width <= width, case
-    for left, right in zip([logo, *controls], controls):
-        assert left["right"] <= right["left"], case
-    assert controls[-1]["right"] <= bar["right"], case
+    # On phones the links wrap to a second row, so check overlap in both directions.
+    items = [logo, *controls]
+    for i, a in enumerate(items):
+        assert bar["left"] <= a["left"] and a["right"] <= bar["right"], case
+        for b in items[i + 1:]:
+            assert (a["right"] <= b["left"] or b["right"] <= a["left"]
+                    or a["bottom"] <= b["top"] or b["bottom"] <= a["top"]), case
     assert 0 < footer["width"] <= colophon["width"] + 1, case
 
 

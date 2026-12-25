@@ -53,7 +53,7 @@ Shared navigation lives in `site/layout.js`. After editing the layout, `frame.cs
 - Run `node --test tests/*.test.mjs` and `node scripts/layout.mjs` to check the site and generated navigation.
 - With Python Playwright and Chromium installed, run `python3 tests/drawers.py`. It serves local files in the browser, simulates inventory and notification responses, and never contacts the signup service. It checks repeat signups, keyboard focus, quantity changes, product notices and the empty bag.
 - Run `python3 -B tests/wordmarks.py` with the same browser tools to check wordmark sizing with cached or missing navigation styles, blocked images and a visible or hidden bag.
-- To regenerate the committed Liquid Lens icons, install Python 3 and CairoSVG, then run `node scripts/icons.mjs`. The optical favicon and full glass mark are separate SVGs in `site/brand/`. The site serves the committed files directly.
+- To regenerate the committed icons, run `node scripts/icons.mjs`. The favicon and full mark are separate SVGs in `site/brand/`. The site serves the committed files directly.
 
 Greenfield project set up for [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (EGM) design-driven development.
 

@@ -8,7 +8,8 @@ The serum is moving to a pale carton with a cobalt lining. This change brings ba
 
 - **Format.** The serum target is **3 × 7 mL with an applicator**, pending label confirmation. It replaces the 30 mL target in page copy, renderings and the price book. Any older "30 mL" in an accepted design now reads "3 × 7 mL target, pending partner fill".
 - **Name.** The public name stays GHK Labs. The supply-partner rule in [label-truth-up.md](label-truth-up.md) §2.2 covers images and alt text as well as copy.
-- **Scope.** Every storefront page, including launch, alerts, the bag, policies and error pages. Copy, prices and signup behavior are unchanged.
+- **Scope.** Every storefront page, including launch, alerts, the bag, policies and error pages. Prices and signup behavior are unchanged.
+- **Closer to the original.** The manufacturer preferred the first white notebook. The square mark, four-link header (Serum, Powder, Science, Quality) and the serum headline “The blue on your vanity.” are back. Home, shop and powder show each product once and end without a promotional image. Shop, Materials, About, Launch and Support are in the footer.
 
 ## The idea
 
@@ -16,7 +17,7 @@ The site is the white notebook the carton opens into. Product images share one c
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--paper` | `#FBFCFF`, or `#F7F7EF` on the serum page | Page, header, menus, dialogs |
+| `--paper` | `#FBFCFF`, or `#F7F7EF` on the serum page | Page, header, dialogs |
 | `--stone` | `#EAF0F8` | Plate ground |
 | `--cobalt` | `#102FC4` | Links, actions, figure numbers. Same value as Signature Blue |
 | `--midnight` | `#071332` | Text, the color section, footer |
@@ -26,13 +27,13 @@ Type is Instrument Serif, Schibsted Grotesk and IBM Plex Mono, as in [brand-syst
 
 ## Files
 
-- `site/media/glass/frame.css` holds the tokens, fonts, header, menus and footer for every storefront page.
+- `site/media/glass/frame.css` holds the tokens, fonts, header and footer for every storefront page.
 - `site/media/glass/notebook.css` holds the shared notebook components, plus home and serum. Those two pages load only these two sheets.
 - `site/media/glass/pages.css` holds everything the other pages add: full-width openings, galleries, reading guides, policies, alerts and the bag. The earlier glass stylesheets are gone.
 - `site/media/set-diagram.svg` is the open-carton diagram. Its fill line is its one copper element.
 - `site/media/glass/lab-*.webp` are generated renderings, except `lab-waterline`, which is cropped from the earlier serum band. They are captioned as illustrative and are not photographs of the finished product.
 - Measurements over a rendering are inline SVG (`.overlay` in `notebook.css`), so they stay sharp and follow the one-copper-element rule.
-- The wordmark is flat: the drop in one blue, GHK upright and Labs italic in Instrument Serif. The favicon and app icons are unchanged.
+- The wordmark is the cobalt square with a copper crease, then GHK upright and Labs italic in Instrument Serif. The favicon and app icons use the same mark.
 
 ## Open before release
 

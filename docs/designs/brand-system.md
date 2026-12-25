@@ -6,7 +6,7 @@ The editorial voice is unchanged: lab-notebook grid, figure captions, index numb
 
 ## Primitive
 
-Technical illustrations use a 45° crease with a copper node. The Liquid Lens logo follows its own rules below.
+Technical illustrations use a 45° crease with a copper node. The square mark uses the same crease.
 
 | Token | Value | Role |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Copper appears once when it is the subject of an illustration, such as the fill 
 
 A diagram with no copper subject uses no copper. The exploded bottle has no fill line, so it has no copper element.
 
-The visible-spectrum scale (`--spec-1` … `--spec-8`) is data, the same eight hardcoded chart colors, not a brand accent. The Liquid Lens gradients are reserved for the favicon, app icons and standalone mark.
+The visible-spectrum scale (`--spec-1` … `--spec-8`) is data, the same eight hardcoded chart colors, not a brand accent.
 
 ## One copper per graphic
 
@@ -26,17 +26,17 @@ Count copper on elements, not on CSS rules that recolor the same element for dar
 
 The mobile legend tick (below) is a list marker in CSS, not an element inside the diagram SVG. The diagram still has one copper element: the fill line.
 
-## Wordmark and Liquid Lens (03C)
+## Wordmark and square mark
 
-The outlined wordmarks in `site/brand/` pair a flat one-color drop with upright GHK and italic Labs, both in Instrument Serif. Use `logo-small.svg` in the header, `logo.svg` for larger light surfaces and `logo-light.svg` in the Midnight footer. The Liquid Lens gradients belong to the favicon, app icons and standalone mark. The font license is in `site/media/fonts/`. See [packaging-alignment.md](packaging-alignment.md).
+The outlined wordmarks in `site/brand/` pair a cobalt square with upright GHK and italic Labs, both in Instrument Serif on Midnight or white. A copper crease folds the lower right corner to silver. Use `logo-small.svg` in the header, `logo.svg` for larger light surfaces and `logo-light.svg` in the Midnight footer. The font license is in `site/media/fonts/`. The Liquid Lens drop is retired. See [packaging-alignment.md](packaging-alignment.md).
 
-Use `mark.svg` for the standalone glass drop and `mask-icon.svg` for a pinned tab. Keep a quarter of the standalone mark’s height clear on each side.
+Use `mark.svg` for the standalone square, creased corner to corner, and `mask-icon.svg` for a pinned tab. Keep a quarter of the mark’s height clear on each side.
 
 The header and footer wordmarks use display dimensions in both the SVG and HTML. Keep the full artwork coordinates in the SVG viewBox. The header falls back to 120 × 28 px and the footer to 171 × 40 px when responsive sizing is unavailable. Run `node scripts/layout.mjs --write` after changes to the shared layout or its stylesheets.
 
 ### Favicon
 
-Use `site/brand/favicon.svg` for the Liquid Lens tab icon. Two blue gradients flank a pale wave so the split stays visible on dark tabs. The SVG and both PNG sizes have transparent corners. Keep `mark-16.svg` for the flat small mark.
+Use `site/brand/favicon.svg` for the tab icon. Its darker silver facet and wider copper crease keep the split visible on light and dark tabs. Keep `mark-16.svg` for the flat small mark.
 
 ## Plate
 
@@ -82,7 +82,7 @@ The four material index SVGs are 400×300 line-art variations in the 04 register
 
 ## Icons and share cards
 
-Run `node scripts/icons.mjs` with Python 3 and CairoSVG installed to refresh the committed assets. The command renders the 16px and 32px favicons, the 180px Apple touch icon and the manifest icons. The larger icons use the full drop on porcelain with extra padding for maskable shortcuts. Root and `media/glass/` PNGs share the same artwork.
+Run `node scripts/icons.mjs` to refresh the committed assets. It needs only Node. The command renders the 16px and 32px favicons, the 180px Apple touch icon and the manifest icons. The touch and maskable icons place the mark on Midnight. Root and `media/glass/` files share the same artwork.
 
 `site/manifest.webmanifest`: name, short_name, `start_url` `/`, `display` `browser`, background `#FAFCFF`, theme `#102FC4`, and the three PNGs, the last with `purpose: "maskable"`.
 

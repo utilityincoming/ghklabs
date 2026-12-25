@@ -8,17 +8,8 @@
     --small: 13px; --gutter: 20px;
   }
   .bar, .direct { display: flex; align-items: center; gap: 1.5vw; }
-  .bar { width: 100%; justify-content: space-between; }
+  .bar { width: 100%; justify-content: space-between; flex-wrap: wrap; }
   #top .identity img { width: 120px; height: 28px; object-fit: contain; }
-  .panelnav, .lineup { position: absolute; right: 0; padding: 16px; background: white; }
-  .bar :is(.panelnav, .lineup) img { width: 64px; height: auto; }
-  #top #menu { display: none; }
-  .hamb { display: grid; gap: 6px; width: 24px; }
-  .hamb b { height: 2px; background: currentColor; }
-  @media (max-width: 900px) {
-    .direct { display: none; }
-    #top #menu { display: grid; place-items: center; width: 44px; height: 44px; }
-  }
 }
 * { box-sizing: border-box; }
 :root {
@@ -59,8 +50,7 @@ html:not([data-mode="live"]) .live-only,
   transform: translateY(-200%);
 }
 .skip:focus { transform: none; }
-.fallback { padding: 15px var(--gutter); }
-html:not([data-mode]) :is(.direct, #menu, #point, .lens-actions, [data-show]) { display: none !important; }
+html:not([data-mode]) :is(#point, .lens-actions, [data-show]) { display: none !important; }
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
 
 /* ───────── Type and controls ───────── */
@@ -227,9 +217,6 @@ main .format-photos a { display: block; color: inherit; text-decoration: none; }
 .format-label small { display: block; font: var(--small)/1.5 var(--mono); color: var(--muted); }
 .format-label strong { font: 400 clamp(1.9rem, 2.6vw, 2.8rem)/1.1 var(--serif); letter-spacing: -0.02em; }
 .format-photos a:hover :is(strong, svg) { color: var(--cobalt); }
-.format-intro, .comparison-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
-.format-intro { margin-bottom: 28px; }
-.comparison-links { margin-top: 16px; }
 
 /* One dark field for the color study. */
 .band {
@@ -285,11 +272,6 @@ details p { margin-bottom: 8px; }
 #faq details > :last-child { margin-bottom: 16px; }
 #faq h2 { margin-bottom: 16px; }
 
-.teaser { position: relative; margin: clamp(64px, 8vw, 136px) calc(-1 * var(--gutter)) 0; background: var(--stone); }
-.teaser img { display: block; width: 100%; height: auto; }
-.teaser > div { position: absolute; left: var(--gutter); top: 50%; transform: translateY(-50%); }
-.teaser h2 { margin-bottom: 16px; font-size: clamp(3rem, 6.4vw, 7rem); }
-
 /* ───────── Serum ───────── */
 .pdp { display: grid; grid-template-columns: 7fr 5fr; gap: 0 clamp(32px, 6vw, 112px); align-items: start; padding-top: clamp(20px, 2.4vw, 40px); }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -298,6 +280,7 @@ details p { margin-bottom: 8px; }
 .gallery .plate { aspect-ratio: 3/2; }
 .buy { position: sticky; top: calc(var(--nav) + 20px); padding-top: 12px; }
 .buy h1 { font-size: clamp(2.9rem, 4.6vw, 5rem); }
+.buy h1 em { display: block; }
 .lede { margin: 20px 0 28px; font-size: clamp(1.13rem, 1rem + 0.45vw, 1.37rem); line-height: 1.45; }
 .buy .facts { grid-template-columns: 1fr 1fr; }
 .order-panel { margin-top: 28px; padding: 24px; background: var(--lift); border: 1px solid var(--rule); border-top: 2px solid var(--cobalt); }
@@ -371,9 +354,7 @@ dialog:has(.enlargement) { width: min(92vw, 640px); }
 .choose { padding: 32px clamp(20px, 4vw, 40px) 24px; }
 .choose > h2 { margin-bottom: 24px; }
 .format-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.format-visual { border: 1px solid var(--rule); background: var(--stone); }
-.format-visual img { display: block; width: 100%; aspect-ratio: 5/4; object-fit: cover; }
-.format-cards h3 { margin: 14px 0; font-size: 1.9rem; }
+.format-cards h3 { margin: 0 0 14px; font-size: 1.9rem; }
 .format-cards h3 a { display: flex; align-items: center; justify-content: space-between; color: inherit; text-decoration: none; }
 .format-cards h3 a:hover { color: var(--cobalt); }
 .format-cards dl { margin: 0; }
@@ -402,9 +383,6 @@ dialog:has(.enlargement) { width: min(92vw, 640px); }
   .quick-image { height: clamp(130px, 26dvh, 260px); }
   .quick-view .body { padding: 20px 20px 16px; }
   .quick-view h2 { font-size: 2rem; }
-  .format-cards .format-visual img { aspect-ratio: 5/2; }
-  .teaser img { aspect-ratio: 1; object-fit: cover; object-position: 100% 50%; }
-  .teaser > div { position: static; transform: none; padding: 28px var(--gutter) 40px; background: var(--paper); }
   .set > .legend { grid-template-columns: 1fr; }
   .mark { width: 18px; font-size: 10px; line-height: 18px; }
   .measure { left: 75%; top: 87%; transform: translate(-50%, -50%); font-size: 10px; }

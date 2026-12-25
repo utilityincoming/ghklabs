@@ -23,61 +23,10 @@
   const dialog = document.querySelector("dialog"),
     arrow = '<svg><use href="#arrow"/></svg>';
 
-  const menu = get("menu"),
-    links = get("links");
-  const shopButton = document.querySelector(".openShop"),
-    lineup = get("lineup");
-  function closeShop() {
-    if (!lineup) return;
-    lineup.hidden = true;
-    shopButton.setAttribute("aria-expanded", "false");
-  }
-  function menus(open = false) {
-    closeShop();
-    links.hidden = !open;
-    menu.setAttribute("aria-expanded", String(open));
-  }
-  menu.onclick = () => {
-    menus(links.hidden);
-    if (!links.hidden) links.querySelector("a").focus({ preventScroll: true });
-  };
-  if (shopButton)
-    shopButton.onclick = () => {
-      const opening = lineup.hidden;
-      menus();
-      lineup.hidden = !opening;
-      shopButton.setAttribute("aria-expanded", String(opening));
-      if (opening) lineup.querySelector("a").focus({ preventScroll: true });
-    };
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (!links.hidden) {
-      e.preventDefault();
-      menus();
-      menu.focus();
-    } else if (lineup && !lineup.hidden) {
-      e.preventDefault();
-      closeShop();
-      shopButton.focus();
-    }
-  });
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#menu,.openShop")) menus();
-  });
-  document.addEventListener("focusin", (e) => {
-    if (!links.hidden && !e.target.closest("#links,#menu")) menus();
-    if (lineup && !lineup.hidden && !e.target.closest(".openShop,#lineup"))
-      closeShop();
-  });
-  window
-    .matchMedia("(max-width: 900px)")
-    .addEventListener("change", () => menus());
-  window.addEventListener("pageshow", () => menus());
   if (get("hero")) {
     const formats = all("#hero .formats button");
     function select(i) {
       index = i;
-      menus();
       const o = options[i];
       for (const element of all("#hero [data-format]")) {
         const inactive = element.dataset.format !== o.label;
@@ -159,13 +108,7 @@
     dialog.showModal();
     dialog.scrollTop = 0;
   }
-  all("[data-show]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        menus();
-        show(b);
-      }),
-  );
+  all("[data-show]").forEach((b) => (b.onclick = () => show(b)));
   const expand = document.querySelector(".expand-photo");
   if (expand && dialog?.classList.contains("photo-view") && dialog.showModal) {
     expand.hidden = false;
