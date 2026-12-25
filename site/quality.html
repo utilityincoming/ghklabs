@@ -15,10 +15,10 @@
   <meta name="theme-color" content="#071332" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/media/fonts/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/media/glass/frame.css?rev=36fc3eaa7e5c">
-  <link rel="stylesheet" href="/media/glass/notebook.css?rev=d97681341c1b">
+  <link rel="stylesheet" href="/media/glass/notebook.css?rev=1d21d935a53a">
   <link rel="stylesheet" href="/media/glass/pages.css?rev=43c4b0710a7c">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=4729f0117b11"></script>
+  <script defer src="/media/glass/ui.js?rev=40f3af0942f5"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/quality">
   <meta property="og:type" content="website">
@@ -57,13 +57,13 @@
 <div class="readerCopy">
 <p class="kicker">Quality control</p>
 <h1>Lot <em>records.</em></h1>
-<p>Each lot code connects a package to its release status and the manufacturer’s certificate.</p>
+<p>Find the release status and manufacturer’s certificate for each released lot.</p>
 <a class="cta" href="#lot-index">Open lot index <svg><use href="#arrow"/></svg></a>
 <div class="topics" id="guide">
 <details name="topic" open><summary><span>01</span>Lot code</summary>
 <div>
-<h2>Match the package.</h2>
-<p>Find the complete lot code on the package. Match it to the record and check the release or recall status before opening the certificate.</p>
+<h2>Find the record.</h2>
+<p>Find the lot in the index. If your package shows a code, match it to the record. Check the release or recall status before opening the certificate.</p>
 </div></details>
 <details name="topic" ><summary><span>02</span>Identity</summary>
 <div>
@@ -101,7 +101,7 @@
   <div role="status" aria-atomic="true"></div>
 </form>
 <!-- register:ledger -->
-<section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The lot code and manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>
+<section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>
 <!-- end-register -->
 </section>
 <section id="certificate-guide" class="section explainer" aria-labelledby="check-title">
@@ -133,7 +133,7 @@
   <div class="guide-key">
     <div class="reading-keys" role="group" aria-label="Certificate checks" hidden></div>
     <dl aria-live="polite" aria-atomic="true">
-      <div><dt>Lot code</dt><dd>Match the code to the unit. A certificate marked representative describes the current released batch.</dd></div>
+      <div><dt>Lot code</dt><dd>If the unit shows a code, match it to the certificate. A certificate marked representative describes the current released batch.</dd></div>
       <div><dt>Identity</dt><dd>Look for the method the manufacturer used to identify the material.</dd></div>
       <div><dt>Purity</dt><dd>Read the result alongside its test method. We reproduce the figure as it appears on the certificate.</dd></div>
       <div><dt>File history</dt><dd>GHK Labs records a hash for each file. A replacement file has a different hash. A recalled lot remains listed with its recall notice.</dd></div>

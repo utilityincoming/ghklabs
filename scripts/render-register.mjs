@@ -36,7 +36,7 @@ export function slots({ history, current }) {
   const latest = history.find(r => r.product === "serum");
   const pending = '<span class="pending">Awaiting release</span>';
   const status = serum ? "Released" : latest ? "Recalled" : pending;
-  const fill = label?.size ? field("Net contents", label.size) : field("Target fill", "3 × 7 mL, pending label confirmation");
+  const fill = label?.size ? field("Net contents", label.size) : field("Target fill", "30 mL, pending label confirmation");
   const representative = "Representative lot. Check the code on your unit to find its certificate.";
   const weights = { R1: "1 g", R2: "5 g" };
   const packLinks = [];
@@ -52,7 +52,7 @@ ${record ? `<p>${representative}</p>${specs(record, sku)}` :
   return {
     "quality": {
       ledger: history.length ? `<p>Match the lot code on your unit. To check the file, compare its SHA-256 hash with the full value below.</p>\n${[...history].sort((a,b) => Number(!!b.recalledOn) - Number(!!a.recalledOn)).map(entry).join("\n")}` :
-        '<section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The lot code and manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>'
+        '<section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>'
     },
     "index": {
       fill: label?.percent ? fill + field("Copper Tripeptide-1", label.percent) : fill,
@@ -61,21 +61,21 @@ ${record ? `<p>${representative}</p>${specs(record, sku)}` :
 <p>${serum ? representative : "No current serum lot is available."}</p>
 <a href="/quality">All lots and certificate guide</a>` :
         `<span class="kicker">First serum lot</span><h2 id="lot-title">Awaiting release</h2>
-<p>We’ll post the lot code and manufacturer’s certificate when the first batch is released.</p>`,
+<p>We’ll post the manufacturer’s certificate when the first batch is released.</p>`,
       rows: latest ? `<table class="ledger">
 <caption class="kicker">Lot register</caption>
 <thead><tr><th scope="col">Lot</th><th scope="col">Status</th><th scope="col">Certificate</th><th scope="col">File hash</th></tr></thead>
 <tbody><tr><td data-label="Lot">${latest.lot}</td><td data-label="Status">${status}</td><td data-label="Certificate">${certificate(latest)}</td><td data-label="File hash"><a href="/quality#${latest.id}">View SHA-256</a></td></tr></tbody>
 </table>` : '<a class="release-guide" href="/quality#certificate-guide">How to read a certificate →</a>'
     },
-    "shop": { contents: `<p>${label?.size ? "Net contents · " + escape(label.size) : "Target net contents · 3 × 7 mL"}</p>` },
+    "shop": { contents: `<p>${label?.size ? "Net contents · " + escape(label.size) : "Target net contents · 30 mL"}</p>` },
     "shop/serum": {
       fill,
       formula: (label ? field("Copper Tripeptide-1", label.percent ?? "Pending label confirmation") + field("Full INCI", label.inci ?? "Pending label confirmation") + (label.pH ? field("pH", label.pH) : "") :
         field("Concentration and full INCI", "Pending label confirmation.")) + fill,
       certificate: serum ? `<div class="lot-record"><p>${representative}</p>${specs(serum)}</div>` :
         latest ? `<p><a href="/quality#${latest.id}">Lot ${latest.lot} recalled</a>. No current lot is available.</p>` :
-          "<p>Each set carries a lot code. The manufacturer’s certificate will be posted when the first lot is released.</p>"
+          "<p>The manufacturer’s certificate will be posted when the first lot is released.</p>"
     },
     "shop/powder": { packs, packLinks: packLinks.join("\n") }
   };

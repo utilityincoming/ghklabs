@@ -130,11 +130,6 @@ figure { margin: 0; min-width: 0; }
 .overlay { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1; pointer-events: none; }
 .overlay path { vector-effect: non-scaling-stroke; }
 .overlay text { fill: currentColor; stroke: none; font: 22px var(--mono); text-anchor: middle; }
-.specimen-sheet { aspect-ratio: 1070/510; }
-.mark, .measure { position: absolute; transform: translate(-50%, -50%); font: 12px/22px var(--mono); }
-.mark { top: 12.9%; width: 22px; border-radius: 50%; text-align: center; background: var(--midnight); color: #fafcff; }
-.m1 { left: 20.9%; } .m2 { left: 61.8%; } .m3 { left: 90.7%; }
-.measure { left: 78.4%; top: 50.2%; transform: translateY(-50%); white-space: nowrap; }
 .plate-cap b { font-weight: 400; color: var(--cobalt); }
 .facts { display: grid; margin: 0; border-top: 1px solid var(--midnight); }
 .facts > div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); }
@@ -202,7 +197,6 @@ dd { margin: 4px 0 0; }
 .legend li::before { content: counter(n); font: var(--small)/1.9 var(--mono); color: var(--cobalt); }
 
 .set > h2 { margin-bottom: 28px; }
-.set > .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; }
 .set > .opened { grid-column: 1/-1; margin-top: 16px; }
 .opened .plate { aspect-ratio: 16/10; }
 .molecule { grid-template-columns: 7fr 5fr; align-items: center; }
@@ -383,9 +377,6 @@ dialog:has(.enlargement) { width: min(92vw, 640px); }
   .quick-image { height: clamp(130px, 26dvh, 260px); }
   .quick-view .body { padding: 20px 20px 16px; }
   .quick-view h2 { font-size: 2rem; }
-  .set > .legend { grid-template-columns: 1fr; }
-  .mark { width: 18px; font-size: 10px; line-height: 18px; }
-  .measure { left: 75%; top: 87%; transform: translate(-50%, -50%); font-size: 10px; }
   .overlay text { font-size: 28px; }
   .ledger thead { display: none; }
   .ledger td { display: grid; grid-template-columns: 12ch 1fr; }

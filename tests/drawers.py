@@ -130,7 +130,7 @@ def check_serum_set(page):
         assert image.evaluate("image => image.naturalWidth") > 0
     expect(page.locator("h1")).to_have_text("The blue on your vanity.")
     expect(page.locator(".lede")).to_contain_text("Copper peptide serum")
-    expect(page.locator(".buy .facts")).to_contain_text("3 × 7 mL, pending label confirmation")
+    expect(page.locator(".buy .facts")).to_contain_text("30 mL, pending label confirmation")
     expect(page.locator(".notice")).to_contain_text("For external use only")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
@@ -204,7 +204,7 @@ def check_collection(page):
     expect(serum).to_have_attribute("href", "/shop/serum")
     expect(powder).to_have_attribute("href", "/shop/powder")
     # The bottle and jar appear once. The comparison is text only.
-    expect(page.locator("main img[src*='lab-']")).to_have_count(2)
+    expect(page.locator("main img[src*='lab-'], main img[src*='pump-']")).to_have_count(2)
 
     page.goto(ORIGIN + "/launch")
     page.click(".blue-spectrum a")
@@ -347,7 +347,7 @@ def check_bag(page):
     lots = {}
     for product in book["products"]:
         product.update(status="confirmed", checkedOn="2025-05-01")
-        lots[product["sku"]] = {"hash": "fixture", "size": product.get("size") or "3 × 7 mL"}
+        lots[product["sku"]] = {"hash": "fixture", "size": product.get("size") or "30 mL"}
     config = (SITE / "config.js").read_text().replace('"preview"', '"live"')
     page.route("**/config.js", lambda r: r.fulfill(body=config, content_type="text/javascript"))
     page.route("**/pricebook.json", lambda r: r.fulfill(json=book))
