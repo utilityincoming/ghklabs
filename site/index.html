@@ -15,9 +15,9 @@
   <meta name="theme-color" content="#071332" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="/media/fonts/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/media/glass/frame.css?rev=36fc3eaa7e5c">
-  <link rel="stylesheet" href="/media/glass/notebook.css?rev=d97681341c1b">
+  <link rel="stylesheet" href="/media/glass/notebook.css?rev=1d21d935a53a">
   <script defer src="/config.js"></script>
-  <script defer src="/media/glass/ui.js?rev=4729f0117b11"></script>
+  <script defer src="/media/glass/ui.js?rev=40f3af0942f5"></script>
   <script type="module" src="/store.js"></script>
   <link rel="canonical" href="https://ghklabs.com/">
   <meta property="og:type" content="website">
@@ -72,8 +72,8 @@
   <div class="specimen-grid" aria-label="Product renderings" role="group">
     <figure>
       <div class="plate">
-        <img data-format="serum" fetchpriority="high" src="/media/glass/lab-trio-768.webp" srcset="/media/glass/lab-trio-480.webp 480w, /media/glass/lab-trio-768.webp 768w" sizes="(max-width: 860px) 92vw, 36vw" width="768" height="768" alt="Three clear 7 mL bottles of blue serum with white caps, copper collars and Copper Tripeptide-1 labels">
-        <span data-format="serum"><svg class="overlay" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M96 448H676" stroke="var(--copper)"/><path d="M688 448H708M698 448V546M698 588V685M688 685H708"/><text x="698" y="575">7 mL</text></svg></span>
+        <img data-format="serum" fetchpriority="high" src="/media/glass/pump-hero-768.webp" srcset="/media/glass/pump-hero-480.webp 480w, /media/glass/pump-hero-768.webp 768w" sizes="(max-width: 860px) 92vw, 36vw" width="768" height="768" alt="A clear airless pump bottle of blue serum with its clear cap standing beside it">
+        <span data-format="serum"><svg class="overlay" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M250 315H230M240 315V452M240 494V633M230 633H250"/><text x="240" y="481">30 mL</text></svg></span>
         <img data-format="powder" aria-hidden="true" fetchpriority="low" src="/media/glass/lab-powder-1000.webp" srcset="/media/glass/lab-powder-640.webp 640w, /media/glass/lab-powder-1000.webp 1000w" sizes="(max-width: 860px) 92vw, 36vw" width="1000" height="667" alt="A clear jar of blue GHK-Cu powder with a white cap beside a small mound of powder">
         <button id="point" data-show="details" aria-label="View featured product details" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#plus"/></svg></button>
       </div>
@@ -81,7 +81,7 @@
     </figure>
     <figure>
       <div class="plate">
-        <img data-format="serum" src="/media/03-application-detail-b02.webp" srcset="/media/03-application-detail-b02-768.webp 768w, /media/03-application-detail-b02.webp 1536w" sizes="(max-width: 860px) 46vw, 19vw" width="1536" height="1024" alt="A drop of blue serum at the tip of a glass applicator">
+        <img data-format="serum" src="/media/glass/pump-drop-1200.webp" srcset="/media/glass/pump-drop-640.webp 640w, /media/glass/pump-drop-1200.webp 1200w" sizes="(max-width: 860px) 46vw, 19vw" width="1200" height="800" alt="A bead of blue serum at the nozzle of a white pump">
         <img data-format="powder" aria-hidden="true" src="/media/glass/study-dish-627.webp" width="627" height="627" fetchpriority="low" alt="Blue powder on a watch glass">
         <button data-show="detail-photo" aria-label="Enlarge figure 02" aria-haspopup="dialog"></button>
       </div>
@@ -89,7 +89,7 @@
     </figure>
     <figure>
       <div class="plate">
-        <img data-format="serum" src="/media/glass/lab-macro-1200.webp" srcset="/media/glass/lab-macro-640.webp 640w, /media/glass/lab-macro-1200.webp 1200w" sizes="(max-width: 860px) 46vw, 19vw" width="1200" height="896" alt="Blue serum meeting the wall of a clear glass bottle">
+        <img data-format="serum" src="/media/glass/pump-macro-1200.webp" srcset="/media/glass/pump-macro-640.webp 640w, /media/glass/pump-macro-1200.webp 1200w" sizes="(max-width: 860px) 46vw, 19vw" width="1200" height="896" alt="Close view of blue serum inside the clear wall of a pump bottle">
         <img data-format="powder" aria-hidden="true" src="/media/glass/powder-texture-480.webp" width="480" height="480" fetchpriority="low" alt="A close view of the fine blue powder">
         <button data-show="detail-photo" aria-label="Enlarge figure 03" aria-haspopup="dialog"></button>
       </div>
@@ -99,7 +99,7 @@
   <dl class="facts product-notes" data-format="serum">
     <div><dt>Label name</dt><dd>Copper Tripeptide-1</dd></div>
     <div><dt>Format</dt><dd>Topical serum</dd></div>
-    <div><dt>Contents</dt><dd>3 × 7 mL, pending label confirmation</dd></div>
+    <div><dt>Contents</dt><dd>30 mL, pending label confirmation</dd></div>
     <div><dt>Use</dt><dd>Morning and evening</dd></div>
   </dl>
   <dl class="facts product-notes" data-format="powder" hidden>
@@ -109,21 +109,24 @@
     <div><dt>Use</dt><dd>Cosmetic formulation only</dd></div>
   </dl>
 </section>
-<section class="section set" aria-labelledby="set-title">
-  <p class="index"><span>01 — The set</span><span>Serum</span></p>
-  <h2 id="set-title">What’s in the box</h2>
+<section class="section" aria-labelledby="set-title">
+  <p class="index"><span>01 — The bottle</span><span>Serum</span></p>
+  <div class="columns">
+  <div>
+    <h2 id="set-title">The airless pump</h2>
+    <ol class="legend">
+      <li>Clear cap</li>
+      <li>Press-down pump</li>
+      <li>Clear outer wall</li>
+      <li>Serum chamber, 30 mL target fill</li>
+      <li>Base that rises as you pump</li>
+    </ol>
+  </div>
   <figure>
-    <div class="plate specimen-sheet"><img loading="lazy" src="/media/glass/lab-flat-1070.webp" srcset="/media/glass/lab-flat-640.webp 640w, /media/glass/lab-flat-1070.webp 1070w" sizes="92vw" width="1070" height="510" alt="The serum set seen from above: a closed white carton, three 7 mL bottles and a clear applicator">
-      <svg class="overlay" viewBox="0 0 1070 510" aria-hidden="true"><path d="M75 78V66H373V78M532 78V66H790V78M930 78V66H1012V78"/><path d="M814 116H834M824 116V396M814 396H834" stroke="var(--copper)"/></svg>
-      <span class="mark m1" aria-hidden="true">1</span><span class="mark m2" aria-hidden="true">2</span><span class="mark m3" aria-hidden="true">3</span><span class="measure" aria-hidden="true">3 × 7 mL</span>
-    </div>
-    <figcaption class="plate-cap"><span><b>Fig. 04</b> Specimen layout</span><span>Illustrative · not to scale</span></figcaption>
+    <div class="plate plate-diagram"><img src="/media/pump-diagram.svg" width="400" height="300" loading="lazy" alt="Section diagram of an airless pump bottle: clear cap, pump, outer wall, serum chamber and rising base"></div>
+    <figcaption class="plate-cap"><span><b>Fig. 04</b> Diagram</span><span>Not to scale</span></figcaption>
   </figure>
-  <ol class="legend">
-    <li>Folding carton with cobalt doors</li>
-    <li>Three 7 mL bottles, target fill</li>
-    <li>Topical applicator</li>
-  </ol>
+  </div>
 </section>
 <section id="science" class="band" aria-labelledby="color-title">
   <p class="index"><span>02 — Color</span><span>Cu(II)·GHK</span></p>
@@ -143,7 +146,7 @@
     </figure>
   </div>
   <figure class="strip">
-    <div class="plate"><img loading="lazy" src="/media/glass/lab-waterline-980.webp" srcset="/media/glass/lab-waterline-640.webp 640w, /media/glass/lab-waterline-980.webp 980w" sizes="92vw" width="980" height="480" alt="Close view of the waterline of blue serum inside clear glass"></div>
+    <div class="plate"><img loading="lazy" src="/media/glass/pump-strip-980.webp" srcset="/media/glass/pump-strip-640.webp 640w, /media/glass/pump-strip-980.webp 980w" sizes="92vw" width="980" height="480" alt="Close view of blue serum inside the clear wall of a pump bottle"></div>
     <figcaption class="plate-cap"><span><b>Fig. 06</b> Product rendering</span><span>Illustrative</span></figcaption>
   </figure>
 </section>
@@ -153,16 +156,16 @@
     <div>
 <!-- register:intro -->
 <span class="kicker">First serum lot</span><h2 id="lot-title">Awaiting release</h2>
-<p>We’ll post the lot code and manufacturer’s certificate when the first batch is released.</p>
+<p>We’ll post the manufacturer’s certificate when the first batch is released.</p>
 <!-- end-register -->
 <!-- register:rows -->
 <a class="release-guide" href="/quality#certificate-guide">How to read a certificate →</a>
 <!-- end-register -->
     </div>
     <div>
-      <p>Color alone can’t tell you the concentration. Each lot code connects a batch to its manufacturer’s certificate.</p>
+      <p>Color alone can’t tell you the concentration. The manufacturer’s certificate reports what was tested.</p>
       <dl class="spec-list"><!-- register:fill -->
-<div><dt>Target fill</dt><dd>3 × 7 mL, pending label confirmation</dd></div>
+<div><dt>Target fill</dt><dd>30 mL, pending label confirmation</dd></div>
 <!-- end-register --><!-- register:status -->
 
 <!-- end-register --></dl>
@@ -199,7 +202,7 @@
     </details>
     <details name="product-guide">
       <summary><span aria-hidden="true">02</span>How do I use the serum?</summary>
-      <p>Patch-test on your inner forearm first. After cleansing, apply a few drops to unbroken skin and follow with moisturizer if desired. Stop use if irritation occurs.</p>
+      <p>Patch-test on your inner forearm first. After cleansing, smooth a small amount over unbroken skin and follow with moisturizer if desired. Stop use if irritation occurs.</p>
       <a class="textlink" href="/shop/serum">Full directions <svg class="diag"><use href="#arrow"/></svg></a>
     </details>
     <details name="product-guide">
@@ -222,7 +225,7 @@
     <dl>
       <div><dt>For</dt><dd>Daily skincare</dd></div>
       <div><dt>Use</dt><dd>Apply to unbroken skin after patch testing.</dd></div>
-      <div><dt>Size</dt><dd>3 × 7 mL target, pending confirmation</dd></div>
+      <div><dt>Size</dt><dd>30 mL target, pending confirmation</dd></div>
     </dl>
   </article>
   <article>

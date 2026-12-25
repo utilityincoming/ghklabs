@@ -16,7 +16,7 @@
   "products": [
     {
       "sku": "P1", "status": "suggested", "name": "Copper Tripeptide-1 serum",
-      "size": "Target 3 × 7 mL", "costBasis": "finished_wholesale", "landedCost": 19,
+      "size": "Target 30 mL", "costBasis": "finished_wholesale", "landedCost": 19,
       "floorPrice": 42, "targetPrice": 48, "ceilingPrice": 58,
       "floorGM": 0.50, "targetGM": 0.52,
       "competitorRefs": [], "checkedOn": null
