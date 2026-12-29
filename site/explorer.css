@@ -11,6 +11,7 @@
 .model-note summary { font:500 16px/1.5 var(--sans); }
 .wavelength { display:grid; grid-template-columns:5fr 7fr; gap:28px clamp(24px,5vw,96px); }
 .wavelength h2 { margin-bottom:18px; }
+.wavelength .band-plot { aspect-ratio:auto; background:var(--lift); }
 .wavelength svg { display:block; width:100%; height:auto; padding:0; font-family:var(--mono); }
 .band-controls { justify-content:space-between; padding:0 4.1667%; }
 .band-controls label { display:flex; flex-wrap:wrap; justify-content:space-between; width:100%; gap:4px; }

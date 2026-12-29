@@ -84,11 +84,6 @@
       <button type="button" data-flat>2D drawing</button>
     </div>
     <figcaption class="plate-cap"><span><b>Fig. 02</b> GHK-Cu</span><span>Illustrative · Not to scale</span></figcaption>
-    <details class="model-note"><summary>How to read the model</summary>
-      <p>Blue N marks nitrogen, red O marks oxygen and the dark spheres are carbon. Dashed lines mark copper coordination. Select Cu to highlight all three donors.</p>
-      <p>The positions are drawn for teaching. This view omits hydrogen atoms, bond orders, charges and additional ligands. It shows one arrangement of the peptide, without experimental coordinates.</p>
-      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7503498/">Read the coordination study ↗</a>
-    </details>
   </figure>
   <div class="guide-key">
     <div class="reading-keys" role="group" aria-label="Explore the molecule" hidden></div>
@@ -99,16 +94,23 @@
       <div data-symbol="Cu"><dt>Copper</dt><dd>Cu(II) binds the terminal amino nitrogen, the deprotonated peptide nitrogen and one nitrogen from the histidine ring.</dd></div>
     </dl>
     <a class="reading-link" href="#color">Why the solution looks blue <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <details class="model-note"><summary>How to read the model</summary>
+      <p>Blue N marks nitrogen, red O marks oxygen and the dark spheres are carbon. Dashed lines mark copper coordination. Select Cu to highlight all three donors.</p>
+      <p>The positions are drawn for teaching. This view omits hydrogen atoms, bond orders, charges and additional ligands. It shows one arrangement of the peptide, without experimental coordinates.</p>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7503498/">Read the coordination study ↗</a>
+    </details>
   </div>
 </section>
 <section id="spectrum" class="section wavelength" aria-labelledby="band-title">
   <div>
-    <p class="kicker">Visible light · Fig. 03</p>
+    <p class="kicker">Visible light</p>
     <h2 id="band-title">Why <em>blue?</em></h2>
     <p>In a laboratory solution of GHK-Cu, an absorption band peaked near 606 nm. Absorbing orange-red light helps the solution appear blue.</p>
+    <p>Only the peak position comes from the study. The curve does not represent a serum measurement.</p>
     <a class="textlink" href="#color">Read the study notes ↘</a>
   </div>
   <figure>
+    <div class="plate band-plot">
     <svg class="spectrum" viewBox="0 0 360 146" role="img" aria-label="Illustrative absorption band from 400 to 700 nanometers with a peak near 606 nanometers">
       <defs><linearGradient id="visible-band"><stop stop-color="#603ac2"/><stop offset=".2" stop-color="#1848cd"/><stop offset=".36" stop-color="#00a2b4"/><stop offset=".48" stop-color="#56a947"/><stop offset=".6" stop-color="#edcc31"/><stop offset=".69" stop-color="#eb7326"/><stop offset="1" stop-color="#97132c"/></linearGradient></defs>
       <path d="M15 96H345M15 65H345M15 34H345" stroke="#c3cad6" stroke-dasharray="2 4"/>
@@ -120,12 +122,13 @@
       <g text-anchor="middle" font-size="11" fill="#071332"><text x="241.6" y="15">≈ 606 nm</text><text x="15" y="127">400</text><text x="125" y="127">500</text><text x="235" y="127">600</text><text x="345" y="127">700</text></g>
       <path id="cursor-nm" d="M0 38V115" stroke="#071332" stroke-width="1.5" visibility="hidden"/>
     </svg>
+    </div>
     <div class="band-controls" hidden>
       <label for="wavelength">Wavelength <output for="wavelength"></output></label>
       <input id="wavelength" type="range" min="400" max="700" value="606">
       <button type="button">Return to 606 nm</button>
     </div>
-    <figcaption>Illustrative band shape. Only the peak position comes from the study. The curve does not represent a serum measurement.</figcaption>
+    <figcaption class="plate-cap"><span><b>Fig. 03</b> Absorption in solution</span><span>Illustrative band shape</span></figcaption>
   </figure>
 </section>
 <div class="section article">
