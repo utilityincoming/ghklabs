@@ -1,0 +1,26 @@
+.trade .cover .plate { aspect-ratio: 3/2; }
+.trade .cover .textlink, .trade #draft .textlink { margin-left: 1rem; }
+.trade h2 { margin-bottom: 20px; }
+.trade .columns > *, .trade label { min-width: 0; }
+.trade-list { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--midnight); }
+.trade-list li { display: grid; grid-template-columns: minmax(280px, 2fr) 3fr auto; align-items: center; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.trade-list a { display: flex; align-items: center; gap: 14px; font: 1.45rem/1.15 var(--serif); text-decoration: none; }
+.trade-list img { background: var(--stone); object-fit: contain; }
+.trade-list button { color: var(--cobalt); min-height: 44px; justify-self: start; }
+.trade-list a:hover, .trade-list button:hover { text-decoration: underline; }
+.trade #request { border-top: 2px solid var(--cobalt); background: var(--stone); padding: clamp(16px, 3vw, 36px); scroll-margin-top: calc(var(--nav) + 16px); }
+.trade label, .trade legend { display: block; font: var(--small)/1.5 var(--mono); }
+.trade :is(input:not([type="checkbox"]), select, textarea) { width: 100%; min-height: 48px; padding: 10px; background: white; color: var(--midnight); border: 1px solid var(--muted); font: 16px/1.5 var(--sans); margin: 6px 0 18px; border-radius: 2px; }
+.trade textarea { resize: vertical; }
+.trade-pair { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; gap: 12px; }
+.trade fieldset { min-width: 0; border: 0; padding: 0; margin: 6px 0 20px; }
+.trade fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 16px/1.4 var(--sans); }
+.trade input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--cobalt); }
+.trade #draft { margin-top: 22px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.trade [role=status]:empty { display:none; }
+@media(max-width:900px) {
+  .trade-list li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .trade-list img { width: 60px; height: 45px; }
+  .trade .cover .textlink, .trade #draft .textlink { display:flex; margin: 8px 0 0; }
+}
+@media(max-width:500px) { .trade h1 { font-size:clamp(2.25rem,10vw,3rem); } }

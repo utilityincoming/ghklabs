@@ -8,7 +8,7 @@ function layout(path) {
     `<a href="/" class="identity" aria-label="GHK Labs home"><img src="/brand/${name}.svg" width="${width}" height="${height}" alt="GHK Labs"></a>`;
   const links = [["/shop/serum", "Serum"], ["/shop/powder", "Powder"], ["/science", "Science"], ["/quality", "Quality"]]
     .map(([href, label]) => link(href, label)).join("\n  ");
-  const audience = path.startsWith("/materials") || path === "/shop/powder"
+  const audience = path === "/formulators" || path.startsWith("/materials") || path === "/shop/powder"
     ? "Copper peptides for cosmetic formulators" : "Copper Tripeptide-1 for the look and feel of skin";
   const header = `<div class="bar" role="navigation" aria-label="Main">
   ${brand("logo-small", 120, 28)}
