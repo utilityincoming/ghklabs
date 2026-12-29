@@ -64,7 +64,7 @@
         <h1>Launch <em>alerts.</em></h1>
       </div>
       <div id="cart" tabindex="-1">
-        <p>Choose a product and we’ll email you once when it’s available to order.</p>
+        <p>Choose an item. We’ll email you once when ordering opens.</p>
         <form class="order" action="/api/notify" method="post">
           <input type="hidden" name="source" value="cart">
           <label>Item
@@ -77,7 +77,7 @@
           </label>
           <label for="email">Email address</label>
           <div class="drawer-email">
-            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" maxlength="254">
+            <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" enterkeyhint="send" placeholder="you@example.com" maxlength="254">
           </div>
           <button type="submit">Notify me <svg aria-hidden="true"><use href="#arrow"/></svg></button>
           <p role="status" aria-live="polite"></p>

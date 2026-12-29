@@ -117,3 +117,22 @@ test("material alerts are opt-in per identity and never write pack properties", 
     }
   }
 });
+
+test("a returning contact keeps separate serum and powder requests without resubscribing", async () => {
+  provider(...Array(4).fill([200, receipt]));
+  for (const sku of ["P1", "R1", "R2", "R1"]) {
+    const response = await submit({ ...fields, sku, source: "home" }, true);
+    assert.equal(response.status, 200);
+    const [method, , payload] = calls.at(-1);
+    assert.equal(method, "PATCH");
+    assert.deepEqual(payload, { properties: { [`ghk_notify_${sku.toLowerCase()}_source`]: "home" } });
+  }
+  assert.equal(calls.length, 4);
+});
+
+test("a duplicate reported as a validation conflict retries only the requested property", async () => {
+  provider([404], [422, { message: "Contact already exists" }], [200, receipt]);
+  assert.equal((await submit(fields, true)).status, 200);
+  assert.deepEqual(calls.map(([method]) => method), ["PATCH", "POST", "PATCH"]);
+  assert.deepEqual(calls[2], calls[0]);
+});

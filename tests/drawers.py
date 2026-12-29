@@ -24,7 +24,10 @@ def storefront(route):
             assert fields["sku"] == ["R2"]
             return route.fulfill(status=303, headers={"Location": ORIGIN + "/thank-you"})
         fields = route.request.post_data_json
-        assert fields["sku"] == "R2"
+        if fields["source"] == "home":
+            assert fields["sku"] in ("P1", "R1", "R2")
+        else:
+            assert fields["sku"] == "R2"
         return route.fulfill(json={"ok": fields["email"] == "success@example.invalid"})
     path = {"": "index", "alerts": "cart"}.get(path, path)
     if not Path(path).suffix:
@@ -315,6 +318,36 @@ def check_formats(page):
     expect(page.locator("footer [data-alert]")).to_have_attribute("href", "/alerts?item=R1")
 
 
+def check_launch_funnel(page):
+    for sku in ("P1", "R1", "R2"):
+        page.goto(ORIGIN + "/")
+        if sku != "P1":
+            page.locator(".formats button").last.click()
+        link = page.get_by_role("link", name="Get launch alert")
+        expect(link).to_have_count(1)
+        link.click()
+        initial = "P1" if sku == "P1" else "R1"
+        expect(page.locator(".picks :checked")).to_have_value(initial)
+        if sku == "R2":
+            page.check(".picks [value=R2]")
+        page.fill("#email", "success@example.invalid")
+        with page.expect_request(ORIGIN + "/api/notify") as request:
+            page.click("button[type=submit]")
+        assert request.value.post_data_json == {
+            "email": "success@example.invalid", "sku": sku, "source": "home"
+        }
+        expect(page.locator("#confirmed-title")).to_be_focused()
+        events = page.evaluate("window.vaq.map(args => args[1])")
+        assert [e["name"] for e in events] == ["notify_start", "notify_submit", "notify_success"]
+        assert all(e["data"] == {"source": "home", "sku": sku} for e in events)
+    page.goto(ORIGIN + "/alerts")
+    page.fill("#email", "unfinished@example.invalid")
+    page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+    events = page.evaluate("window.vaq.map(args => args[1])")
+    assert [e["name"] for e in events] == ["notify_start", "notify_abandon"]
+    assert "unfinished" not in json.dumps(events)
+
+
 def check_alerts(page):
     page.goto(ORIGIN + "/shop")
     page.click("footer [data-alert]")
@@ -330,6 +363,9 @@ def check_alerts(page):
     page.click("button[type=submit]")
     expect(page.locator('[role=status]')).to_contain_text("did not save")
     expect(page.locator("#email")).to_have_value("retry@example.invalid")
+    events = page.evaluate("window.vaq.map(args => args[1])")
+    assert [e["name"] for e in events] == ["notify_start", "notify_submit", "notify_failure"]
+    assert events[-1]["data"] == {"source": "cart", "sku": "R2", "reason": "receipt"}
     expect(page.locator(".alert-confirmation")).to_be_hidden()
     page.fill("#email", "success@example.invalid")
     page.click("button[type=submit]")
@@ -399,6 +435,7 @@ if __name__ == "__main__":
             check_collection(page)
             check_home_overlays(page)
             check_formats(page)
+            check_launch_funnel(page)
             check_alerts(page)
             check_bag(page)
             assert not errors, errors
