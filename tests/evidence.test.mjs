@@ -53,3 +53,22 @@ test("product references expose only approved labels and valid internal targets"
   }
   assert.equal(labels.size, 0);
 });
+
+import { matches } from "../site/library.js";
+
+test("each indexed question has one permanent note and a visible identifier", () => {
+  const links = [...page.matchAll(/<li data-group="([^"]+)"><a href="#([^"]+)">/g)];
+  assert.deepEqual(links.map(link => link[2]), records.map(r => r.anchor));
+  assert.equal(links.find(link => link[2] === "skin-layers")[1], "Isolated skin");
+  assert.equal(links.find(link => link[2] === "people")[1], "Participants");
+  for (const r of records) assert.ok(page.includes(r.doi ? "DOI " + r.doi : "PMID " + r.pmid));
+});
+
+test("study search combines setting and words without treating queries as patterns", () => {
+  const entry = { group: "Participants", text: "Miller · CO₂ laser · DOI 10.1001/archfaci.8.4.252" };
+  assert.ok(matches(entry, "", "co2 MILLER"));
+  assert.ok(matches(entry, "Participants", "10.1001/archfaci.8.4.252"));
+  assert.ok(!matches(entry, "Isolated skin", "Miller"));
+  assert.ok(!matches(entry, "", ".*"));
+  assert.ok(matches(entry, "", "  "));
+});
