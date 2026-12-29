@@ -22,6 +22,8 @@
   <script type="module" src="/store.js"></script>
   <link rel="stylesheet" href="/site/explorer.css">
   <script type="module" src="/site/explorer.js"></script>
+  <link rel="stylesheet" href="/site/library.css">
+  <script type="module" src="/site/library.js"></script>
   <link rel="canonical" href="https://ghklabs.com/science">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ghklabs.com/science">
@@ -57,6 +59,7 @@
     <h1>Inside <em>GHK-Cu.</em></h1>
     <p class="lede">GHK is a chain of three amino acids. When it binds copper, it forms the blue complex known as Copper Tripeptide-1.</p>
     <a class="cta" href="#molecule">Explore the molecule <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="textlink library-jump" href="#library">Browse the evidence ↓</a>
   </div>
   <figure>
     <div class="plate"><img fetchpriority="high" src="/media/glass/lab-macro-1200.webp" srcset="/media/glass/lab-macro-640.webp 640w, /media/glass/lab-macro-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 54vw" width="1200" height="896" alt="Blue serum meeting the wall of a clear glass bottle"></div>
@@ -137,54 +140,127 @@
     <ol>
       <li><a href="#molecule">The molecule</a></li>
       <li><a href="#spectrum">Explore the spectrum</a></li>
-      <li><a href="#color">01 · Color in solution</a></li>
+      <li><a href="#library">Evidence library</a></li>
+      <li><a href="#color">01 · Chemistry</a></li>
       <li><a href="#origin">02 · Cultured cells</a></li>
-      <li><a href="#people">03 · Human study</a></li>
+      <li><a href="#skin-layers">03 · Isolated skin</a></li>
+      <li><a href="#people">04 · Participants</a></li>
       <li><a href="#evidence">Reading the evidence</a></li>
       <li><a href="#serum">The finished serum</a></li>
     </ol>
   </aside>
   <div class="body">
     <!-- studies -->
+    <section id="library" aria-labelledby="library-title">
+      <p class="kicker">Primary research · 9 studies</p>
+      <h2 id="library-title">Evidence library</h2>
+      <p>Start with what the researchers measured. Only studies with participants can tell us what people experienced. None tested the GHK Labs serum.</p>
+      <div class="library-tools" hidden>
+        <label for="study-search">Search the studies</label>
+        <input id="study-search" type="search" placeholder="Topic, author, year or identifier" autocomplete="off" maxlength="150">
+        <div role="group" aria-label="Study setting"><button type="button" data-filter="" aria-pressed="true">All (9)</button><button type="button" data-filter="Chemistry" aria-pressed="false">Chemistry (4)</button><button type="button" data-filter="Cultured cells" aria-pressed="false">Cultured cells (3)</button><button type="button" data-filter="Isolated skin" aria-pressed="false">Isolated skin (1)</button><button type="button" data-filter="Participants" aria-pressed="false">Participants (1)</button></div>
+        <div class="library-count"><output for="study-search" aria-live="polite"></output><button type="button" data-clear>Clear filters</button></div>
+      </div>
+      <ul class="study-index">        <li data-group="Chemistry"><a href="#color"><small>Solution spectroscopy</small><span>Where does the blue come from?</span><small>2021 ↘</small></a></li>
+        <li data-group="Chemistry"><a href="#coordination"><small>Copper coordination</small><span>Can another molecule share the copper ion?</span><small>2020 ↘</small></a></li>
+        <li data-group="Chemistry"><a href="#albumin"><small>Copper coordination</small><span>Where does albumin fit in?</span><small>2021 ↘</small></a></li>
+        <li data-group="Chemistry"><a href="#stability"><small>Formulation stability</small><span>Does the surrounding liquid matter?</span><small>2016 ↘</small></a></li>
+        <li data-group="Cultured cells"><a href="#origin"><small>Cultured cells</small><span>Where did the peptide turn up?</span><small>1973 ↘</small></a></li>
+        <li data-group="Cultured cells"><a href="#uptake"><small>Cultured cells</small><span>Where does copper enter the story?</span><small>1980 ↘</small></a></li>
+        <li data-group="Cultured cells"><a href="#laboratory"><small>Cultured cells</small><span>What did the cells make?</span><small>1988 ↘</small></a></li>
+        <li data-group="Isolated skin"><a href="#skin-layers"><small>Human skin samples</small><span>What crossed the skin samples?</span><small>2011 ↘</small></a></li>
+        <li data-group="Participants"><a href="#people"><small>After laser resurfacing</small><span>Did participants and evaluators agree?</span><small>2006 ↘</small></a></li></ul>
+      <p class="index-note">The filters narrow this index. All study notes follow below.</p>
+    </section>
     <section class="study" id="color" data-class="lab" data-setting="solution" aria-labelledby="color-title">
       <p class="evidence-tag" data-class="lab">Laboratory · Solution spectroscopy</p>
       <h2 id="color-title">Where does the blue come from?</h2>
-      <p>The researchers tracked how a solution of copper bound to GHK absorbed light during a reaction with glutathione.</p>
-      <p>The initial absorption band peaked near 606 nm, in the orange-red part of the spectrum. Taking away some of that light helps explain why the solution looks blue.</p>
-      <p class="study-limit">The spectrum describes a laboratory solution. Color alone can’t tell you how much of an ingredient a bottle contains.</p>
+      <p><strong>Study design</strong> The researchers tracked how a solution of copper bound to GHK absorbed light during a reaction with glutathione.</p>
+      <p><strong>Finding</strong> The initial absorption band peaked near 606 nm, in the orange-red part of the spectrum. Taking away some of that light helps explain why the solution looks blue.</p>
+      <p class="study-limit"><strong>Limit</strong> The spectrum describes a laboratory solution. Color alone can’t tell you how much of an ingredient a bottle contains.</p>
       <a class="source" href="https://doi.org/10.1021/acs.inorgchem.1c02669">Ufnalska et al. · Inorganic Chemistry · 2021 ↗</a>
+      <p class="study-id">DOI 10.1021/acs.inorgchem.1c02669</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
+    </section>
+    <section class="study" id="coordination" data-class="lab" data-setting="binding" aria-labelledby="coordination-title">
+      <p class="evidence-tag" data-class="lab">Laboratory · Copper coordination</p>
+      <h2 id="coordination-title">Can another molecule share the copper ion?</h2>
+      <p><strong>Study design</strong> Researchers studied how GHK and cis-urocanic acid, a molecule found in skin, bind copper in solution.</p>
+      <p><strong>Finding</strong> Both molecules could bind the same copper ion at once. This helps explain why the three nitrogen contacts in the model tell only part of the story.</p>
+      <p class="study-limit"><strong>Limit</strong> The experiments establish that this complex can form. They do not tell us how common it is in living skin.</p>
+      <a class="source" href="https://doi.org/10.3390/ijms21176190">Bossak-Ahmad et al. · International Journal of Molecular Sciences · 2020 ↗</a>
+      <p class="study-id">DOI 10.3390/ijms21176190</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
+    </section>
+    <section class="study" id="albumin" data-class="lab" data-setting="binding" aria-labelledby="albumin-title">
+      <p class="evidence-tag" data-class="lab">Laboratory · Copper coordination</p>
+      <h2 id="albumin-title">Where does albumin fit in?</h2>
+      <p><strong>Study design</strong> The team examined whether GHK and human serum albumin, a protein in blood, could share a copper ion.</p>
+      <p><strong>Finding</strong> They detected two complexes. They identified one binding site on albumin as histidine 3 and proposed two possible locations for the second site.</p>
+      <p class="study-limit"><strong>Limit</strong> The authors proposed a role in copper transport. These experiments did not track copper movement in people.</p>
+      <a class="source" href="https://doi.org/10.1021/acs.inorgchem.1c03084">Bossak-Ahmad et al. · Inorganic Chemistry · 2021 ↗</a>
+      <p class="study-id">DOI 10.1021/acs.inorgchem.1c03084</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
+    </section>
+    <section class="study" id="stability" data-class="lab" data-setting="formulation" aria-labelledby="stability-title">
+      <p class="evidence-tag" data-class="lab">Laboratory · Formulation stability</p>
+      <h2 id="stability-title">Does the surrounding liquid matter?</h2>
+      <p><strong>Study design</strong> The researchers compared GHK-Cu in water and buffered solutions and examined the peptide under several forms of chemical stress.</p>
+      <p><strong>Finding</strong> The peptide remained stable under the water and buffer conditions tested. Alkaline and oxidative stress caused more breakdown than acidic stress.</p>
+      <p class="study-limit"><strong>Limit</strong> These preformulation tests cannot establish the shelf life of a finished serum or its stability after opening.</p>
+      <a class="source" href="https://doi.org/10.3109/10837450.2014.979944">Badenhorst et al. · Pharmaceutical Development and Technology · 2016 ↗</a>
+      <p class="study-id">DOI 10.3109/10837450.2014.979944</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
     </section>
     <section class="study" id="origin" data-class="lab" data-setting="cells" aria-labelledby="origin-title">
       <p class="evidence-tag" data-class="lab">Laboratory · Cultured cells</p>
       <h2 id="origin-title">Where did the peptide turn up?</h2>
-      <p>The researchers isolated a tripeptide from human serum and studied liver cells in culture.</p>
-      <p>They reported that normal liver cells survived longer in culture with the peptide.</p>
-      <p class="study-limit">Here, serum means the liquid part of blood. The study did not test a skin care product.</p>
+      <p><strong>Study design</strong> The researchers isolated a tripeptide from human serum and studied liver cells in culture.</p>
+      <p><strong>Finding</strong> They reported that normal liver cells survived longer in culture with the peptide.</p>
+      <p class="study-limit"><strong>Limit</strong> Here, serum means the liquid part of blood. The study did not test a skin care product.</p>
       <a class="source" href="https://pubmed.ncbi.nlm.nih.gov/4349963/">Pickart and Thaler · Nature New Biology · 1973 ↗</a>
+      <p class="study-id">PMID 4349963</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
     </section>
     <section class="study" id="uptake" data-class="lab" data-setting="cells" aria-labelledby="uptake-title">
       <p class="evidence-tag" data-class="lab">Laboratory · Cultured cells</p>
       <h2 id="uptake-title">Where does copper enter the story?</h2>
-      <p>The researchers studied the tripeptide and copper in cultured hepatoma cells.</p>
-      <p>They reported that the peptide formed a complex with copper(II) and increased copper uptake in these cells.</p>
-      <p class="study-limit">The study measured uptake by cultured cells. It did not measure delivery through skin.</p>
+      <p><strong>Study design</strong> The researchers studied the tripeptide and copper in cultured hepatoma cells.</p>
+      <p><strong>Finding</strong> They reported that the peptide formed a complex with copper(II) and increased copper uptake in these cells.</p>
+      <p class="study-limit"><strong>Limit</strong> The study measured uptake by cultured cells. It did not measure delivery through skin.</p>
       <a class="source" href="https://doi.org/10.1038/288715a0">Pickart et al. · Nature · 1980 ↗</a>
+      <p class="study-id">DOI 10.1038/288715a0</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
     </section>
     <section class="study" id="laboratory" data-class="lab" data-setting="cells" aria-labelledby="laboratory-title">
       <p class="evidence-tag" data-class="lab">Laboratory · Cultured cells</p>
       <h2 id="laboratory-title">What did the cells make?</h2>
-      <p>The team studied fibroblasts, a type of connective tissue cell, grown in culture and exposed to GHK-Cu.</p>
-      <p>The researchers reported increased collagen synthesis in those cultures. They found that a change in the number of cells did not explain the result.</p>
-      <p class="study-limit">The experiment measured what cells made in a dish. It did not measure how skin looked or felt.</p>
+      <p><strong>Study design</strong> The team studied fibroblasts, a type of connective tissue cell, grown in culture and exposed to GHK-Cu.</p>
+      <p><strong>Finding</strong> The researchers reported increased collagen synthesis in those cultures. They found that a change in the number of cells did not explain the result.</p>
+      <p class="study-limit"><strong>Limit</strong> The experiment measured what cells made in a dish. It did not measure how skin looked or felt.</p>
       <a class="source" href="https://doi.org/10.1016/0014-5793(88)80509-X">Maquart et al. · FEBS Letters · 1988 ↗</a>
+      <p class="study-id">DOI 10.1016/0014-5793(88)80509-X</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
+    </section>
+    <section class="study" id="skin-layers" data-class="tissue" data-setting="tissue" aria-labelledby="skin-layers-title">
+      <p class="evidence-tag" data-class="tissue">Isolated tissue · Human skin samples</p>
+      <h2 id="skin-layers-title">What crossed the skin samples?</h2>
+      <p><strong>Study design</strong> The researchers applied a copper tripeptide solution to isolated human skin samples. They measured copper in the tissue and in fluid collected on the other side over 48 hours.</p>
+      <p><strong>Finding</strong> Some copper stayed in the tissue and some passed through it. The amounts varied with the skin layers tested.</p>
+      <p class="study-limit"><strong>Limit</strong> The assay measured copper. It could not establish how much intact GHK-Cu crossed the samples. The study did not assess a cosmetic result in people.</p>
+      <a class="source" href="https://doi.org/10.1007/s00011-010-0238-9">Hostynek et al. · Inflammation Research · 2011 ↗</a>
+      <p class="study-id">DOI 10.1007/s00011-010-0238-9</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
     </section>
     <section class="study" id="people" data-class="human" data-setting="resurfacing" aria-labelledby="people-title">
       <p class="evidence-tag" data-class="human">Human · After laser resurfacing</p>
       <h2 id="people-title">Did participants and evaluators agree?</h2>
-      <p>After CO₂ laser resurfacing around the mouth, researchers randomly assigned participants to skin care routines with or without GHK-Cu. Thirteen people completed the study.</p>
-      <p>At 12 weeks, participants using GHK-Cu reported greater improvement in skin quality on a questionnaire. Objective assessments found no significant difference between groups in wrinkles or overall skin quality. Blinded evaluators and computer analysis also found no significant difference in how quickly redness faded.</p>
-      <p class="study-limit">The questionnaire and the external assessments measured different things. This small study leaves everyday use on intact skin an open question.</p>
+      <p><strong>Study design</strong> After CO₂ laser resurfacing around the mouth, researchers randomly assigned participants to skin care routines with or without GHK-Cu. Thirteen people completed the study.</p>
+      <p><strong>Finding</strong> At 12 weeks, participants using GHK-Cu reported greater improvement in skin quality on a questionnaire. Objective assessments found no significant difference between groups in wrinkles or overall skin quality. Blinded evaluators and computer analysis also found no significant difference in how quickly redness faded.</p>
+      <p class="study-limit"><strong>Limit</strong> The questionnaire and the external assessments measured different things. This small study leaves everyday use on intact skin an open question.</p>
       <a class="source" href="https://doi.org/10.1001/archfaci.8.4.252">Miller et al. · Archives of Facial Plastic Surgery · 2006 ↗</a>
+      <p class="study-id">DOI 10.1001/archfaci.8.4.252</p>
+      <a class="study-back" href="#library">Back to the study index ↑</a>
     </section>
     <!-- end studies -->
     <section id="evidence" aria-labelledby="evidence-title">
@@ -195,6 +271,7 @@
         </thead>
         <tbody>
           <tr><td>Laboratory</td><td>Check the sample. A solution can tell us about color. A cell culture can tell us what cells produced.</td></tr>
+          <tr><td>Isolated tissue</td><td>Human tissue can show where a substance goes in a sample. It cannot tell us what a person experienced.</td></tr>
           <tr><td>Animal</td><td>Measured in an animal model. It does not transfer to people on its own.</td></tr>
           <tr><td>Human</td><td>Measured in people. We say how many, what was compared, and whether anyone was blinded.</td></tr>
           <tr><td>Review</td><td>A summary of earlier papers. Only as strong as those papers.</td></tr>

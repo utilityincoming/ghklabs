@@ -10,6 +10,36 @@
     "limit": "The spectrum describes a laboratory solution. Color alone can’t tell you how much of an ingredient a bottle contains."
   },
   {
+    "anchor": "coordination",
+    "setting": "binding",
+    "question": "Can another molecule share the copper ion?",
+    "source": "Bossak-Ahmad et al. · International Journal of Molecular Sciences · 2020",
+    "doi": "10.3390/ijms21176190",
+    "design": "Researchers studied how GHK and cis-urocanic acid, a molecule found in skin, bind copper in solution.",
+    "result": "Both molecules could bind the same copper ion at once. This helps explain why the three nitrogen contacts in the model tell only part of the story.",
+    "limit": "The experiments establish that this complex can form. They do not tell us how common it is in living skin."
+  },
+  {
+    "anchor": "albumin",
+    "setting": "binding",
+    "question": "Where does albumin fit in?",
+    "source": "Bossak-Ahmad et al. · Inorganic Chemistry · 2021",
+    "doi": "10.1021/acs.inorgchem.1c03084",
+    "design": "The team examined whether GHK and human serum albumin, a protein in blood, could share a copper ion.",
+    "result": "They detected two complexes. They identified one binding site on albumin as histidine 3 and proposed two possible locations for the second site.",
+    "limit": "The authors proposed a role in copper transport. These experiments did not track copper movement in people."
+  },
+  {
+    "anchor": "stability",
+    "setting": "formulation",
+    "question": "Does the surrounding liquid matter?",
+    "source": "Badenhorst et al. · Pharmaceutical Development and Technology · 2016",
+    "doi": "10.3109/10837450.2014.979944",
+    "design": "The researchers compared GHK-Cu in water and buffered solutions and examined the peptide under several forms of chemical stress.",
+    "result": "The peptide remained stable under the water and buffer conditions tested. Alkaline and oxidative stress caused more breakdown than acidic stress.",
+    "limit": "These preformulation tests cannot establish the shelf life of a finished serum or its stability after opening."
+  },
+  {
     "anchor": "origin",
     "setting": "cells",
     "question": "Where did the peptide turn up?",
@@ -38,6 +68,16 @@
     "design": "The team studied fibroblasts, a type of connective tissue cell, grown in culture and exposed to GHK-Cu.",
     "result": "The researchers reported increased collagen synthesis in those cultures. They found that a change in the number of cells did not explain the result.",
     "limit": "The experiment measured what cells made in a dish. It did not measure how skin looked or felt."
+  },
+  {
+    "anchor": "skin-layers",
+    "setting": "tissue",
+    "question": "What crossed the skin samples?",
+    "source": "Hostynek et al. · Inflammation Research · 2011",
+    "doi": "10.1007/s00011-010-0238-9",
+    "design": "The researchers applied a copper tripeptide solution to isolated human skin samples. They measured copper in the tissue and in fluid collected on the other side over 48 hours.",
+    "result": "Some copper stayed in the tissue and some passed through it. The amounts varied with the skin layers tested.",
+    "limit": "The assay measured copper. It could not establish how much intact GHK-Cu crossed the samples. The study did not assess a cosmetic result in people."
   },
   {
     "anchor": "people",
