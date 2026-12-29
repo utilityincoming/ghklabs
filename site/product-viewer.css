@@ -1,0 +1,41 @@
+.product-expand, .product-viewer button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--paper);
+  color: var(--cobalt);
+  border: 1px solid var(--rule);
+}
+.product-expand { margin: 8px; z-index: 1; }
+.plate .product-expand { position: absolute; right: 0; bottom: 0; }
+.visual .focus, .visual .product-expand { grid-area: 1 / 1 / 2 / -1; }
+.visual .product-expand { place-self: end; position: relative; }
+.product-expand:is(:hover, :focus-visible), .product-viewer button:is(:hover, :focus-visible) {
+  background: var(--cobalt);
+  color: white;
+}
+html:has(.product-viewer[open]) { overflow: hidden; }
+dialog.product-viewer {
+  width: min(94vw, 1120px);
+  font: var(--small)/1.45 var(--mono);
+}
+.product-viewer::backdrop { background: #071332cc; }
+.product-viewer header, .product-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+}
+.product-viewer header { padding-left: 16px; color: var(--muted); }
+.product-viewer header button { padding-inline: 12px; }
+.product-frame { background: var(--stone); }
+.product-frame img {
+  display: block;
+  width: 100%;
+  height: clamp(140px, 94dvh - 190px, 760px);
+  object-fit: contain;
+}
+.product-controls { text-align: center; }
+.product-controls button { font: 22px/1 var(--sans); }
