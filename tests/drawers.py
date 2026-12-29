@@ -161,6 +161,35 @@ def check_serum_set(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
 
+def check_product_viewer(page):
+    for product in ("serum", "powder"):
+        page.goto(ORIGIN + "/shop/" + product)
+        if product == "powder":
+            sources = page.locator(".samples img")
+            page.locator(".samples button").nth(1).click()
+            expect(page.locator(".samples button").nth(1)).to_have_attribute("aria-pressed", "true")
+            trigger = page.locator(".product-expand")
+        else:
+            sources = page.locator(".gallery .plate img, .opened .plate img")
+            trigger = page.locator(".product-expand").nth(1)
+        trigger.press("Enter")
+        viewer = page.get_by_role("dialog", name="Product illustrations")
+        expect(viewer).to_be_visible()
+        image = viewer.locator("img")
+        expect(image).to_have_attribute("alt", sources.nth(1).get_attribute("alt"))
+        page.keyboard.press("ArrowLeft")
+        viewer.get_by_role("button", name="Previous image").click()
+        expect(image).to_have_attribute("src", sources.last.get_attribute("src"))
+        page.keyboard.press("ArrowRight")
+        expect(image).to_have_attribute("src", sources.first.get_attribute("src"))
+        assert viewer.evaluate("node => node.scrollWidth <= node.clientWidth")
+        page.keyboard.press("Escape")
+        expect(trigger).to_be_focused()
+        trigger.click()
+        viewer.get_by_role("button", name="Close").click()
+        expect(viewer).to_be_hidden()
+
+
 def check_galleries(page):
     for product, views in (("powder", 4),):
         page.goto(ORIGIN + "/shop/" + product)
@@ -454,6 +483,7 @@ if __name__ == "__main__":
             if width == 390:
                 check_small_hero(page)
             check_serum_set(page)
+            check_product_viewer(page)
             check_galleries(page)
             check_page_links(page)
             check_collection(page)
@@ -474,6 +504,7 @@ if __name__ == "__main__":
         page.goto(ORIGIN + "/shop/powder")
         expect(page.locator("#top .direct a")).to_have_count(4)
         expect(page.locator("#top .direct a").last).to_be_visible()
+        expect(page.locator(".product-expand")).to_have_count(0)
         expect(page.locator(".expand-photo")).to_be_hidden()
         expect(page.locator(".editorial-photo")).to_be_visible()
         expect(page.locator(".samples")).to_be_hidden()
