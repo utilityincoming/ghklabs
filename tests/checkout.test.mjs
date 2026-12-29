@@ -1,4 +1,4 @@
-import { reviewCheckout, reviewOrder } from "../scripts/order-review.mjs";
+import { reviewCheckout, reviewOrder, reviewDispatch } from "../scripts/order-review.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -169,4 +169,92 @@ test("support topics resolve and notification receipts stay separate from paymen
   }
   assert.match(read("thank-you"), /No order was placed/);
   assert.doesNotMatch(support, /<form|data-price|data-sku/);
+});
+
+function shipmentFixture() {
+  const { review, order } = paidFixture();
+  const current = {};
+  const lines = review.items.map(({ sku, quantity, merchandiseId, size, hash }) => {
+    const lotCode = "fixture-" + sku;
+    current[sku] = {
+      lot: lotCode, documentSha256: hash, identityMethod: "fixture",
+      ...(sku === "P1" ? { label: { size, percent: "fixture", inci: "fixture" } }
+        : { suppliedForm: "fixture", purity: "fixture", purityMethod: "fixture", packs: { [sku]: size } })
+    };
+    return { sku, quantity, merchandiseId, size, lotCode, reserved: true };
+  }).reverse();
+  const partner = { orderId: order.orderId, handoffKey: "fulfillment/" + order.orderId,
+    acknowledgmentId: "ack1", stage: "reserved", asOfMs: 12, expiresMs: 16, lines };
+  const completed = new Set([partner.handoffKey, "ack/" + order.orderId + "/ack1"]);
+  function shipped() {
+    order.fulfillment = "fulfilled";
+    order.inventoryReserved = false;
+    Object.assign(partner, { stage: "shipped", carrierAcceptedMs: 11, carrierCode: "TEST",
+      trackingNumber: "tracking-fixture", address: "PRIVATE" });
+  }
+  return { order, partner, current, completed, shipped,
+    check: () => reviewDispatch(review, order, partner, current, completed, 13) };
+}
+
+test("partner acknowledgment and reservation never imply shipment", () => {
+  const f = shipmentFixture();
+  assert.deepEqual(f.check(), { status: "awaiting shipment", tracking: null });
+  f.partner.trackingNumber = "label-created";
+  assert.equal(f.check().tracking, null);
+  f.partner.lines[0].reserved = false;
+  assert.equal(f.check().status, "hold");
+  f.partner.lines[0].reserved = true;
+  f.partner.carrierAcceptedMs = 11;
+  assert.equal(f.check().status, "hold");
+});
+
+test("hold a whole mixed order on stale acknowledgments, missing packs or withdrawn lots", () => {
+  for (const change of [
+    f => f.completed.clear(), f => f.completed.delete(f.partner.handoffKey),
+    f => f.partner.acknowledgmentId = "other", f => f.partner.orderId = "other",
+    f => f.partner.handoffKey = "other", f => f.partner.expiresMs = 13,
+    f => f.partner.asOfMs = 14, f => f.partner.lines.pop(),
+    f => f.partner.lines[1] = f.partner.lines[0],
+    f => f.partner.lines[0].lotCode = "different", f => f.partner.lines[0].quantity++,
+    f => f.partner.lines[0].size = "wrong", f => f.partner.lines[0].merchandiseId = "other",
+    f => delete f.current.R2, f => f.current.R1.recalledOn = "2026-01-01",
+    f => f.current.R1.documentSha256 = "changed", f => delete f.current.P1.label.inci,
+    f => delete f.current.R1.packs.R1, f => f.order.cancelled = true,
+    f => f.order.refundedCents = 1, f => f.order.onHold = true, f => f.order.capturedCents--
+  ]) {
+    for (const stage of ["reserved", "shipped"]) {
+      const f = shipmentFixture();
+      if (stage === "shipped") f.shipped();
+      change(f);
+      const result = f.check();
+      assert.equal(result.status, "hold", String(change));
+      assert.equal(result.tracking, null);
+    }
+  }
+});
+
+test("full shipment and carrier acceptance produce one minimal tracking proposal", () => {
+  const f = shipmentFixture();
+  f.shipped();
+  const { tracking } = f.check();
+  assert.deepEqual(tracking, { key: "tracking/test-order", orderId: "test-order",
+    carrierCode: "TEST", trackingNumber: "tracking-fixture" });
+  f.completed.add(tracking.key);
+  assert.deepEqual(f.check(), { status: "shipped", tracking: null });
+  delete f.current.R1;
+  assert.equal(f.check().status, "hold");
+});
+
+test("label creation, partial shipments and invalid tracking details cannot trigger notices", () => {
+  for (const change of [
+    f => f.order.fulfillment = "partial", f => f.partner.stage = "label_created",
+    f => delete f.partner.carrierAcceptedMs, f => f.partner.carrierAcceptedMs = 13,
+    f => f.partner.trackingNumber = "", f => f.partner.carrierCode = "https://invalid.example"
+  ]) {
+    const f = shipmentFixture();
+    f.shipped();
+    change(f);
+    assert.equal(f.check().status, "hold");
+    assert.equal(f.check().tracking, null);
+  }
 });

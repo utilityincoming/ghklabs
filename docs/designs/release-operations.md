@@ -65,6 +65,15 @@ Run `node --test tests/checkout.test.mjs` for the offline order scenarios. The f
 5. Hold the whole shipment for a changed certificate, missing reservation or partial fulfillment. Check the actual pack and lot with the partner. The reviewed document hash does not identify the shipped unit. Provide tracking only after shipment confirmation.
 6. Test real cancellations, refunds, notification delivery and partner acknowledgment in a sandbox before enabling checkout. Verify the inbox, seller details, return terms and responsible person’s reporting route. The support page directs customers to the label for reaction reporting. The general inbox helps locate that contact.
 
+#### Partner acknowledgment and tracking
+
+Use `reviewDispatch(review, order, partner, current, completed, now)` after handoff. These inputs are normalized test records. Validate the mapping against the Shopify and fulfillment partner sandboxes before connecting either system.
+
+- Supply a fresh paid order and `project(register.lots).current` from the verified register. Record the completed handoff as `fulfillment/<orderId>` and the verified partner response as `ack/<orderId>/<acknowledgmentId>`.
+- Match the partner’s `orderId`, `handoffKey` and `acknowledgmentId`. Use epoch milliseconds for `asOfMs`, `expiresMs` and the review clock. Require one line per SKU with the reviewed merchandise ID, quantity, size and physical lot code.
+- At `reserved`, confirm every line is reserved. A printed label still means awaiting shipment. At `shipped`, require full fulfillment, a carrier acceptance scan (`carrierAcceptedMs`), carrier code and tracking number. Record `tracking/<orderId>` after confirmed delivery of the notice to suppress repeats.
+- On hold, suspend notices and stop any pending shipment with the partner. If the carrier already has the parcel, escalate to operations for reconciliation and any necessary recall response. Review split shipments manually.
+
 ### Storefront pricing and document review
 
 The price book contains planning estimates. This is a public repository.
