@@ -102,6 +102,29 @@ def check_explainers(page):
         expect(page).to_have_url(ORIGIN + route.split("#")[0] + target)
 
 
+def check_molecular_explorer(page):
+    page.goto(ORIGIN + "/science#molecule")
+    canvas = page.locator("#molecule canvas")
+    expect(canvas).to_be_visible()
+    before = canvas.evaluate("node => node.toDataURL()")
+    canvas.press("ArrowLeft")
+    assert canvas.evaluate("node => node.toDataURL()") != before
+    canvas.press("Home")
+    assert canvas.evaluate("node => node.toDataURL()") == before
+    page.locator("#molecule .reading-keys button").last.click()
+    expect(page.locator("#molecule dd:visible")).to_contain_text("Cu(II)")
+    assert canvas.evaluate("node => node.toDataURL()") != before
+    page.get_by_role("button", name="2D drawing").click()
+    expect(page.locator("#molecule img.lineart")).to_be_visible()
+    page.get_by_role("button", name="3D model").click()
+    expect(canvas).to_be_visible()
+    slider = page.locator("#wavelength")
+    slider.press("Home")
+    expect(slider).to_have_value("400")
+    page.get_by_role("button", name="Return to 606 nm").click()
+    expect(slider).to_have_value("606")
+
+
 def check_small_hero(page):
     viewport = page.viewport_size
     for w, h in [(320, 568), (375, 667)]:
@@ -427,6 +450,7 @@ if __name__ == "__main__":
             check_editorial(page)
             check_journal(page)
             check_explainers(page)
+            check_molecular_explorer(page)
             if width == 390:
                 check_small_hero(page)
             check_serum_set(page)
