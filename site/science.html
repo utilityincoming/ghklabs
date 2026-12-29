@@ -20,6 +20,8 @@
   <script defer src="/config.js"></script>
   <script defer src="/media/glass/ui.js?rev=40f3af0942f5"></script>
   <script type="module" src="/store.js"></script>
+  <link rel="stylesheet" href="/site/explorer.css">
+  <script type="module" src="/site/explorer.js"></script>
   <link rel="canonical" href="https://ghklabs.com/science">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ghklabs.com/science">
@@ -54,7 +56,7 @@
     <p class="kicker">Ingredient research</p>
     <h1>Inside <em>GHK-Cu.</em></h1>
     <p class="lede">GHK is a chain of three amino acids. When it binds copper, it forms the blue complex known as Copper Tripeptide-1.</p>
-    <a class="cta" href="#guide">Explore the molecule <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="cta" href="#molecule">Explore the molecule <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <figure>
     <div class="plate"><img fetchpriority="high" src="/media/glass/lab-macro-1200.webp" srcset="/media/glass/lab-macro-640.webp 640w, /media/glass/lab-macro-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 54vw" width="1200" height="896" alt="Blue serum meeting the wall of a clear glass bottle"></div>
@@ -64,34 +66,77 @@
 <div id="guide">
 <section id="molecule" class="section explainer" aria-labelledby="molecule-title">
   <div class="topic">
-    <p class="kicker">Structure guide</p>
-    <h2 id="molecule-title">The molecule.</h2>
-    <p>G, H and K stand for the three amino acids. Cu is copper. Use the key to find each part in the drawing.</p>
+    <p class="kicker">GHK-Cu · Molecular explorer</p>
+    <h2 id="molecule-title">The <em>molecule.</em></h2>
+    <p>Follow the chain from glycine to histidine to lysine. Select Cu to see the three nitrogen atoms that bind copper.</p>
   </div>
-  <!-- Keep the structural drawing separate from the interactive key. -->
+
   <figure>
     <div class="plate plate-diagram"><img class="lineart" src="/media/04-ghk-cu-illustration-b02.webp"
           srcset="/media/04-ghk-cu-illustration-b02-768.webp 768w, /media/04-ghk-cu-illustration-b02.webp 1536w"
           sizes="(max-width: 1100px) 90vw, 42vw" width="1536" height="1024" loading="lazy"
           alt="Structural drawing of GHK-Cu: glycine, histidine and lysine, with copper held by three nitrogen atoms"></div>
-    <figcaption class="plate-cap"><span><b>Fig. 02</b> GHK-Cu</span><span>Not to scale</span></figcaption>
+    <div class="model-tools" hidden>
+      <span>3D · Drag to rotate</span>
+      <button type="button" data-turn="-1" aria-label="Rotate left">←</button>
+      <button type="button" data-turn="1" aria-label="Rotate right">→</button>
+      <button type="button" data-reset>Reset</button>
+      <button type="button" data-flat>2D drawing</button>
+    </div>
+    <figcaption class="plate-cap"><span><b>Fig. 02</b> GHK-Cu</span><span>Illustrative · Not to scale</span></figcaption>
   </figure>
   <div class="guide-key">
     <div class="reading-keys" role="group" aria-label="Explore the molecule" hidden></div>
     <dl aria-live="polite" aria-atomic="true">
-      <div data-symbol="G"><dt>Glycine</dt><dd>Look at the left end of the chain. Glycine is the first amino acid in GHK and the smallest of the three.</dd></div>
-      <div data-symbol="H"><dt>Histidine</dt><dd>Find the five-sided ring below the chain. It belongs to histidine, the second amino acid in GHK.</dd></div>
-      <div data-symbol="K"><dt>Lysine</dt><dd>Follow the long zigzag up to the right. This side chain belongs to lysine, the third amino acid. K is its one-letter code.</dd></div>
-      <div data-symbol="Cu"><dt>Copper</dt><dd>Look for Cu near the left edge. The dotted lines show where three nitrogen atoms hold the copper ion in this drawing.</dd></div>
+      <div data-symbol="G"><dt>Glycine</dt><dd>Glycine begins the chain. Its free amino group supplies one of the nitrogen atoms that bind copper.</dd></div>
+      <div data-symbol="H"><dt>Histidine</dt><dd>Histidine supplies two binding sites. One nitrogen is in its five-membered imidazole ring. The other is in the peptide bond to glycine.</dd></div>
+      <div data-symbol="K"><dt>Lysine</dt><dd>Lysine ends the chain. Its long side chain ends in a nitrogen that sits outside the three binding sites shown here.</dd></div>
+      <div data-symbol="Cu"><dt>Copper</dt><dd>Cu(II) binds the terminal amino nitrogen, the deprotonated peptide nitrogen and one nitrogen from the histidine ring.</dd></div>
     </dl>
     <a class="reading-link" href="#color">Why the solution looks blue <svg class="diag" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <details class="model-note"><summary>How to read the model</summary>
+      <p>Blue N marks nitrogen, red O marks oxygen and the dark spheres are carbon. Dashed lines mark copper coordination. Select Cu to highlight all three donors.</p>
+      <p>The positions are drawn for teaching. This view omits hydrogen atoms, bond orders, charges and additional ligands. It shows one arrangement of the peptide, without experimental coordinates.</p>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7503498/">Read the coordination study ↗</a>
+    </details>
   </div>
+</section>
+<section id="spectrum" class="section wavelength" aria-labelledby="band-title">
+  <div>
+    <p class="kicker">Visible light</p>
+    <h2 id="band-title">Why <em>blue?</em></h2>
+    <p>In a laboratory solution of GHK-Cu, an absorption band peaked near 606 nm. Absorbing orange-red light helps the solution appear blue.</p>
+    <p>Only the peak position comes from the study. The curve does not represent a serum measurement.</p>
+    <a class="textlink" href="#color">Read the study notes ↘</a>
+  </div>
+  <figure>
+    <div class="plate band-plot">
+    <svg class="spectrum" viewBox="0 0 360 146" role="img" aria-label="Illustrative absorption band from 400 to 700 nanometers with a peak near 606 nanometers">
+      <defs><linearGradient id="visible-band"><stop stop-color="#603ac2"/><stop offset=".2" stop-color="#1848cd"/><stop offset=".36" stop-color="#00a2b4"/><stop offset=".48" stop-color="#56a947"/><stop offset=".6" stop-color="#edcc31"/><stop offset=".69" stop-color="#eb7326"/><stop offset="1" stop-color="#97132c"/></linearGradient></defs>
+      <path d="M15 96H345M15 65H345M15 34H345" stroke="#c3cad6" stroke-dasharray="2 4"/>
+      <path d="M15 96C142 96 176 29 241.6 29S321 65 345 72V96Z" fill="#102fc412"/>
+      <path d="M15 96C142 96 176 29 241.6 29S321 65 345 72" fill="none" stroke="#102fc4" stroke-width="2"/>
+      <rect x="15" y="99" width="330" height="10" fill="url(#visible-band)"/>
+      <path d="M241.6 23V109" stroke="#873506" stroke-dasharray="3 3"/>
+      <circle cx="241.6" cy="29" r="4" fill="#ad4f1d"/>
+      <g text-anchor="middle" font-size="11" fill="#071332"><text x="241.6" y="15">≈ 606 nm</text><text x="15" y="127">400</text><text x="125" y="127">500</text><text x="235" y="127">600</text><text x="345" y="127">700</text></g>
+      <path id="cursor-nm" d="M0 38V115" stroke="#071332" stroke-width="1.5" visibility="hidden"/>
+    </svg>
+    </div>
+    <div class="band-controls" hidden>
+      <label for="wavelength">Wavelength <output for="wavelength"></output></label>
+      <input id="wavelength" type="range" min="400" max="700" value="606">
+      <button type="button">Return to 606 nm</button>
+    </div>
+    <figcaption class="plate-cap"><span><b>Fig. 03</b> Absorption in solution</span><span>Illustrative band shape</span></figcaption>
+  </figure>
 </section>
 <div class="section article">
   <aside class="chapters" aria-label="Science chapters">
     <p class="kicker">On this page</p>
     <ol>
       <li><a href="#molecule">The molecule</a></li>
+      <li><a href="#spectrum">Explore the spectrum</a></li>
       <li><a href="#color">01 · Color in solution</a></li>
       <li><a href="#origin">02 · Cultured cells</a></li>
       <li><a href="#people">03 · Human study</a></li>

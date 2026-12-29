@@ -1,0 +1,24 @@
+#molecule > *, .wavelength > * { min-width: 0; }
+#molecule canvas { display:block; width:100%; height:100%; position:absolute; inset:0; touch-action:none; cursor:grab; background:radial-gradient(ellipse,#fff,#eaf0f8); }
+#molecule canvas:active { cursor:grabbing; }
+#molecule canvas:focus-visible { outline-offset:-4px; }
+.model-tools, .band-controls { display:flex; align-items:center; flex-wrap:wrap; border-bottom:1px solid var(--rule); gap:4px; }
+.model-tools span, .wavelength figcaption, .band-controls label { font:var(--small)/1.5 var(--mono); color:var(--muted); }
+.model-tools span { margin-right:auto; }
+.model-tools button, .band-controls button { color:var(--cobalt); min-width:44px; min-height:44px; padding:0 9px; font-size:15px; }
+.model-tools button:hover, .band-controls button:hover { background:var(--stone); }
+.model-note { font-size:15px; }
+.model-note summary { font:500 16px/1.5 var(--sans); }
+.wavelength { display:grid; grid-template-columns:5fr 7fr; gap:28px clamp(24px,5vw,96px); }
+.wavelength h2 { margin-bottom:18px; }
+.wavelength .band-plot { aspect-ratio:auto; background:var(--lift); }
+.wavelength svg { display:block; width:100%; height:auto; padding:0; font-family:var(--mono); }
+.band-controls { justify-content:space-between; padding:0 4.1667%; }
+.band-controls label { display:flex; flex-wrap:wrap; justify-content:space-between; width:100%; gap:4px; }
+.band-controls output { color:var(--cobalt); }
+.band-controls input { width:100%; min-width:0; height:32px; margin:0; accent-color:var(--cobalt); cursor:ew-resize; }
+.band-controls button { margin-left:auto; }
+.wavelength figcaption { padding-top:12px; }
+@media (max-width: 900px) { .wavelength { grid-template-columns:minmax(0,1fr); } }
+@media (max-width: 650px) { .model-tools span { display:none; } .model-tools { justify-content:space-between; } }
+@media print { #molecule canvas, .model-tools, .band-controls { display:none; } #molecule img.lineart[hidden] { display:block!important; } }
