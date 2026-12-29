@@ -11,7 +11,7 @@ This implements the manual MVP in [fulfillment-model.md](fulfillment-model.md) a
 
 ## Verify before opening orders
 
-The generator owns only marked HTML blocks and `site/current-lots.js`. Check mode fails on drift, an unregistered file or a hash mismatch. CI compares lot and file history against the base register. To check locally after adoption, run `LOT_BASE=origin/main node scripts/lots.mjs`. Protect the branch and require the check in repository settings. Git history plus independent review is the trust anchor. The site does not sign documents.
+The generator owns marked HTML blocks, material pages, `site/current-lots.js` and `site/retail.json`. Check mode fails on drift, an unregistered file or a hash mismatch. CI compares lot and file history against the base register. To check locally after adoption, run `LOT_BASE=origin/main node scripts/lots.mjs`. Protect the branch and require the check in repository settings. Git history plus independent review is the trust anchor. The site does not sign documents.
 
 - Check the deployed PDF download and recompute SHA-256. Check the representative wording, pack coverage, and quality link from each page. Review home and serum as `cosmetic_appearance` and powder as `identity_only`. The language scan cannot evaluate meaning or validate a claim.
 - Keep preview on until the brand name, seller and address, responsible person and adverse-event route, support inbox, shipping and RMA terms, retail approvals, inventory and payment underwriting are confirmed. Keep commercial terms private.
@@ -64,6 +64,30 @@ Run `node --test tests/checkout.test.mjs` for the offline order scenarios. The f
 4. A receipt records payment only. Use a single confirmation sender and retain separate receipt and fulfillment keys. Production needs durable unique keys, atomic claims and reconciliation with provider receipts after uncertain delivery. The in-memory test set only simulates completed work.
 5. Hold the whole shipment for a changed certificate, missing reservation or partial fulfillment. Check the actual pack and lot with the partner. The reviewed document hash does not identify the shipped unit. Provide tracking only after shipment confirmation.
 6. Test real cancellations, refunds, notification delivery and partner acknowledgment in a sandbox before enabling checkout. Verify the inbox, seller details, return terms and responsible person’s reporting route. The support page directs customers to the label for reaction reporting. The general inbox helps locate that contact.
+
+### Storefront pricing and document review
+
+The price book contains planning estimates. This is a public repository.
+Keep actual wholesale quotes and cost reviews outside Git. The Vercel upload
+excludes `site/pricebook.json`. Both `/retail.json` and the legacy
+`/pricebook.json` resolve to the generated retail catalog. Run the lot
+generator after any change to mode, price review or lot coverage.
+
+- Preview carries names, SKUs and powder weights only. In live bag mode,
+  a SKU also needs a current lot binding and dated, confirmed retail to
+  include a price. The product page checks eligibility again. The catalog
+  does not establish sale availability or enable payment.
+- Inspect both catalog URLs on the preview. Confirm the direct source path
+  `/site/pricebook.json` cannot return planning data. Test both powder weights
+  and the serum page. Recheck after production deployment.
+- In **Documents to collect**, use the row for the intended SKU to request
+  only missing facts. Check the physical pump, target fill, product imagery
+  and directions against the final serum label and package. Verify powder
+  pack coverage separately. Record only approved public facts in the lot
+  register. If the SKU is recalled, prioritize the fulfillment stop.
+- The report lists evidence to collect. A cleared list cannot substitute
+  for seller and policy approval, the full pre-publish checklist or the
+  payment and fulfillment rehearsal.
 
 ### Private launch dashboard
 

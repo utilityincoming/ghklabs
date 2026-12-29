@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import { blockers, checkoutState, skus } from "../checkout.mjs";
 import { materials } from "../../site/material-catalog.js";
 import { report as activation } from "../activation.mjs";
+import { missingFacts } from "../register.mjs";
+import { storefrontMode } from "../retail.mjs";
 import { render } from "./view.mjs";
 
 const read = path => readFileSync(path, "utf8");
@@ -47,6 +49,40 @@ export function pendingPolicies(readPage) {
   });
 }
 
+// Request only missing evidence. A 1 g powder certificate cannot establish
+// coverage for the 5 g pack. Never include document contents or private terms.
+const facts = {
+  identityMethod: "identity test method",
+  netContents: "net contents",
+  percent: "Copper Tripeptide-1 concentration",
+  inci: "full INCI list",
+  suppliedForm: "supplied form",
+  purity: "purity result",
+  purityMethod: "purity test method"
+};
+
+export function evidenceRequests(row) {
+  if (row.status === "recalled") return [];
+  const first = row.status === "awaiting release";
+  const missing = first ? missingFacts(row.sku, {}) : row.missing ?? [];
+  const certificate = first ? ["lot code", "release date", "original PDF and publication permission"] : [];
+  if (first && row.sku !== "P1") certificate.push(row.sku === "R1" ? "1 g pack coverage" : "5 g pack coverage");
+  const label = [];
+  for (const field of missing) {
+    if (!Object.hasOwn(facts, field)) throw Error("Unknown document field");
+    const target = ["netContents", "percent", "inci"].includes(field) ? label : certificate;
+    target.push(facts[field]);
+  }
+  const requests = [];
+  if (certificate.length) requests.push({ source: "Manufacturer certificate", fields: certificate });
+  if (label.length) requests.push({ source: "Approved serum label or formula sheet", fields: label });
+  if (row.issues.includes("price unconfirmed"))
+    requests.push({ source: "Private pricing review", fields: ["verified cost", "approved retail price", "review date"] });
+  if (row.issues.includes("no Shopify snapshot"))
+    requests.push({ source: "Shopify and payment provider", fields: ["variant and lot match", "current stock", "processor approval"] });
+  return requests;
+}
+
 export function actions(row, failed, pending) {
   const tasks = [];
   if (row.status === "recalled") tasks.push("Keep this lot off sale. Review the recall and fulfillment stop immediately.");
@@ -60,6 +96,7 @@ export function actions(row, failed, pending) {
   if (pending) tasks.push("Resolve flagged policies before launch.");
   return {
     ...row,
+    evidence: evidenceRequests(row),
     notification: row.status !== "recalled" && (failed || pending) ? "hold" : row.notification,
     tasks: tasks.length ? tasks : ["Verify publication, subscriber consent and commercial approval privately."]
   };
@@ -86,8 +123,7 @@ export function report(snapshot) {
     passed: spawnSync(process.execPath, args, { stdio: "ignore", timeout: 30000 }).status === 0
   }));
   const state = checkoutState(snapshot === undefined ? {} : snapshotVariants(snapshot));
-  const mode = read("site/config.js").match(/window\.storefront\s*=\s*Object\.freeze\(\{\s*mode:\s*"(preview|live)"/)?.[1];
-  if (!mode) throw Error("Unrecognized storefront mode");
+  const mode = storefrontMode(read("site/config.js"));
   const now = Date.now();
   const rows = productRows(state, now);
   const register = JSON.parse(read("site/lots.json"));

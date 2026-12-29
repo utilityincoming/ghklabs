@@ -124,7 +124,11 @@
       "destination": "/site/legal/:policy"
     },
     {
-      "source": "/:asset(config.js|layout.js|store.js|pricing.js|pricebook.json|lots.js|lots.json|sitemap.xml|robots.txt)",
+      "source": "/pricebook.json",
+      "destination": "/site/retail.json"
+    },
+    {
+      "source": "/:asset(config.js|layout.js|store.js|pricing.js|retail.json|lots.js|lots.json|sitemap.xml|robots.txt)",
       "destination": "/site/:asset"
     }
   ],

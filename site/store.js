@@ -1,6 +1,5 @@
 import { bindLotLookup, verifyButton } from "./lots.js";
 import { bindNotify, track } from "/site/notify.js";
-import { evaluatePrice, validateBook } from "./pricing.js";
 import { eligible, quantities, reviewedCents, savedLine } from "/site/bag.js";
 import { currentLots } from "/site/current-lots.js";
 
@@ -19,10 +18,6 @@ const money = (value, digits = Number.isInteger(value) ? 0 : 2) => value.toLocal
 
 const path = document.body.dataset.route;
 const params = new URLSearchParams(location.search);
-const debug = params.has("debug") && (
-  ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ||
-  location.hostname.endsWith(".vercel.app")
-);
 
 document.querySelector("[data-hero-cta]")?.addEventListener("click", () => {
   track("hero_cta_click", { source: "home" });
@@ -118,9 +113,9 @@ for (const form of document.querySelectorAll(".order")) {
 }
 
 async function start() {
-  const response = await fetch("/pricebook.json");
-  if (!response.ok) throw Error("Price book unavailable");
-  const book = validateBook(await response.json());
+  const response = await fetch("/retail.json");
+  if (!response.ok) throw Error("Retail catalog unavailable");
+  const book = await response.json();
   const products = new Map(book.products.map(item => [item.sku, item]));
 
   function readBag() {
@@ -148,8 +143,8 @@ async function start() {
   function price(node) {
     const item = products.get(node.dataset.price);
     const amount = node.querySelector('[aria-live="polite"]');
-    const reviewed = reviewedCents(item) !== null;
-    amount.textContent = reviewed || debug ? money(item.targetPrice) : "Price pending";
+    const reviewed = eligible(live, currentLots, products, item.sku);
+    amount.textContent = reviewed ? money(item.targetPrice) : "Price pending";
     for (const sibling of [...node.children]) {
       if (sibling !== amount) sibling.remove();
     }
@@ -159,10 +154,8 @@ async function start() {
       span.textContent = text;
       node.append(span);
     }
-    if (!reviewed && !debug) return;
+    if (!reviewed) return;
     if (item.grams > 1) detail(money(item.targetPrice / item.grams, 2) + "/g", "unit-price");
-    if (!reviewed) detail("Planning only", "price-chip");
-    if (debug) detail("Planning GM " + (evaluatePrice(book, item).margin * 100).toFixed(2) + "%", "debug-margin");
   }
   // The visitor can change packs while the price book is loading.
   if (pack) {
@@ -330,7 +323,7 @@ async function start() {
   if (path.startsWith("/shop/")) {
     const serum = path.endsWith("/serum");
     const variants = book.products.filter(item => serum === !item.grams);
-    const confirmed = variants.filter(item => reviewedCents(item) !== null);
+    const confirmed = variants.filter(item => eligible(live, currentLots, products, item.sku));
 
     const data = document.createElement("script");
     data.type = "application/ld+json";
@@ -340,7 +333,7 @@ async function start() {
       description: document.querySelector('meta[name="description"]').content,
       brand: { "@type": "Brand", name: "GHK Labs" },
       offers: !confirmed.length ? undefined : confirmed.map(item => ({
-        "@type": "Offer", sku: item.sku, name: currentLots[item.sku]?.size ?? item.size, price: item.targetPrice,
+        "@type": "Offer", sku: item.sku, name: currentLots[item.sku].size, price: item.targetPrice,
         url: "https://ghklabs.com" + path, priceCurrency: "USD",
         availability: "https://schema.org/OutOfStock"
       }))
