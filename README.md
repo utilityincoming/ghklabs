@@ -32,7 +32,7 @@ _ = d.DeliverOnce(ctx, ids[0])
 
 The accepted API design is `docs/designs/webhook-api.md`.
 
-The storefront is checked-in HTML, CSS and JavaScript under `site/`. Vercel serves extensionless shop and policy routes. The product pages share a price book and the same preview/live markup. The Go handler still owns `/v1/*` and `/healthz`. The daily cron calls `GET /api`.
+The storefront is checked-in HTML, CSS and JavaScript under `site/`. Vercel serves extensionless shop and policy routes. The product pages share a generated retail catalog and the same preview/live markup. The Go handler still owns `/v1/*` and `/healthz`. The daily cron calls `GET /api`.
 
 ## Operating the storefront
 
@@ -44,7 +44,7 @@ Both fetch and native HTML submissions wait for Resend's contact receipt. A fail
 
 Lot facts live only in `site/lots.json`, with each manufacturer certificate unedited under `site/coa/`. The home, quality, serum and powder pages fill their lot slots from that register and stay pending while it is empty or invalid. In live mode a product without a released lot cannot be added to the bag. Run `node scripts/lot-check.mjs` before any release; the steps are in `docs/lot-release-runbook.md`. Run the storefront tests with `node --test tests/*.test.mjs`.
 
-Update suggested or confirmed retail only in `site/pricebook.json`. The accepted pack ladder takes precedence over rounding a fresh model recommendation. `evaluatePrice` in `site/pricing.js` computes floor, target, rounding and the serum ceiling. Run it privately with verified costs, previous cost, previous check date and original retail when reviewing changes. Keep confidential wholesale out of public files. Record the new review date on sign-off. A null cost or review date means evidence is pending. Larger tiers and the conditional bundle are planning inputs only.
+Edit planning prices and approved retail in `site/pricebook.json` and regenerate `site/retail.json` with `node scripts/lots.mjs --write`. The storefront uses only the generated file. Vercel excludes the planning file from uploads. The repository is public, so never enter confidential terms, actual partner costs or customer data in either file. The accepted pack ladder takes precedence over rounding a fresh model recommendation. `evaluatePrice` in `site/pricing.js` computes floor, target, rounding and the serum ceiling. Run it privately with verified costs, previous cost, previous check date and original retail when reviewing changes. Keep confidential wholesale out of public files. Record the new review date on sign-off. Unconfirmed prices stay off the storefront. Larger tiers and the conditional bundle are planning inputs only.
 
 Shared navigation lives in `site/layout.js`. After editing the layout, `frame.css`, `notebook.css` or `pages.css`, run `node scripts/layout.mjs --write` to refresh the static navigation, stylesheet revisions and root error page. Run `node scripts/layout.mjs` to check for drift. The storefront uses the responsive images, fonts and shared styles under `site/media/glass/`. `/alerts` collects one-time launch alerts. The shared drawer at `/cart` also accepts legacy alert links in preview mode. The header bag stays hidden until live mode has at least one valid item. A direct visit requires the visitor to select an item. The internal component reference is at `/styleguide`.
 

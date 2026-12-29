@@ -1,0 +1,18 @@
+{
+  "products": [
+    {
+      "sku": "P1",
+      "name": "Copper Tripeptide-1 serum"
+    },
+    {
+      "sku": "R1",
+      "name": "GHK-Cu powder",
+      "grams": 1
+    },
+    {
+      "sku": "R2",
+      "name": "GHK-Cu powder",
+      "grams": 5
+    }
+  ]
+}

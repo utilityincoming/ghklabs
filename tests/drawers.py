@@ -386,7 +386,7 @@ def check_bag(page):
         lots[product["sku"]] = {"hash": "fixture", "size": product.get("size") or "30 mL"}
     config = (SITE / "config.js").read_text().replace('"preview"', '"live"')
     page.route("**/config.js", lambda r: r.fulfill(body=config, content_type="text/javascript"))
-    page.route("**/pricebook.json", lambda r: r.fulfill(json=book))
+    page.route("**/retail.json", lambda r: r.fulfill(json=book))
     page.route("**/current-lots.js", lambda r: r.fulfill(
         body="export const currentLots = " + json.dumps(lots), content_type="text/javascript"
     ))

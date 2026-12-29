@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { actions, launchControls, productRows, pendingPolicies, snapshotVariants } from "../scripts/readiness/report.mjs";
+import { actions, evidenceRequests, launchControls, productRows, pendingPolicies, snapshotVariants } from "../scripts/readiness/report.mjs";
 
 function fixture() {
   const hash = "a".repeat(64);
@@ -68,6 +68,7 @@ test("dashboard omits private inputs and malformed snapshot errors do not echo t
   assert.equal(html.status, 0, html.stderr);
   assert.match(html.stdout, /default-src 'none'/);
   assert.doesNotMatch(html.stdout, /PRIVATE-MARKER|<script|<form|https?:/);
+  assert.match(html.stdout, /Documents to collect/);
   const json = run("--json");
   assert.equal(json.status, 0, json.stderr);
   assert.equal(JSON.parse(json.stdout).eligible, 0);
@@ -116,4 +117,24 @@ test("launch controls distinguish missing SKU evidence from independent approval
   const live = statuses({ ...input, sellerSet: true, rows: [good], pending: [], mode: "live" });
   assert.equal(live["Checkout authorization"], "Manual approval required");
   assert.equal(live.Fulfillment, "Test dispatch and recall");
+});
+
+test("document requests distinguish label facts, individual pack coverage and recall", () => {
+  const row = { status: "awaiting release", issues: ["price unconfirmed", "no Shopify snapshot"] };
+  const requests = sku => evidenceRequests({ ...row, sku });
+  const serum = requests("P1");
+  assert.deepEqual(serum[1].fields, ["net contents", "Copper Tripeptide-1 concentration", "full INCI list"]);
+  assert.match(serum[0].fields.join(), /identity test method/);
+  assert.equal(serum[2].source, "Private pricing review");
+  assert.ok(serum[3].fields.includes("processor approval"));
+  for (const [sku, pack, other] of [["R1", "1 g", "5 g"], ["R2", "5 g", "1 g"]]) {
+    const [coa] = requests(sku);
+    assert.ok(coa.fields.includes(pack + " pack coverage"));
+    assert.ok(!coa.fields.includes(other + " pack coverage"));
+    assert.ok(coa.fields.includes("purity test method"));
+    assert.ok(!JSON.stringify(requests(sku)).includes("INCI"));
+  }
+  assert.deepEqual(evidenceRequests({ ...row, sku: "P1", status: "recalled" }), []);
+  assert.deepEqual(evidenceRequests({ sku: "R1", status: "released", missing: ["purity"], issues: [] }),
+    [{ source: "Manufacturer certificate", fields: ["purity result"] }]);
 });

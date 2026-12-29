@@ -17,9 +17,11 @@ const badge = value => `<span class="${["Bound", "Reviewed", "Passed"].includes(
 
 export function render(data) {
   const { rows, results, interests, pending } = data;
+  const labelsFor = sku => rows.find(r => r.sku === sku).name;
   const failed = results.some(r => !r.passed);
-  const first = failed ? "Resolve failed checks below and rebuild this report."
-    : rows.some(r => r.lot === "Missing") ? "Match the first intended SKU to a released lot and its manufacturer certificate."
+  const first = data.checklist.some(r => r.status === "recalled") ? "Check the fulfillment stop for each recalled pack before reviewing any new release."
+    : failed ? "Resolve failed checks below and rebuild this report."
+    : data.checklist.some(r => r.status === "awaiting release" || r.missing?.length) ? "Collect the missing label and certificate details for the first product you intend to sell."
     : rows.some(r => r.retail === "Pending") ? "Complete the private cost review and record approved retail prices."
     : rows.some(r => r.issues.length) ? "Review the Shopify variant, processor and inventory snapshot for each intended SKU."
     : "Complete the independent approvals and sandbox review below.";
@@ -69,6 +71,17 @@ ${data.recalled ? '<p class="hold">Review every recall in the lot index, includi
 <p>One unit per SKU at the time shown. Unknown means no variant snapshot was supplied. Refresh before every review.</p>
 <table aria-label="SKU checks"><thead><tr>${headings.map(h => `<th>${h}</th>`).join("")}</tr></thead>
 <tbody>${rows.map(r => `<tr><td><small>${r.sku}</small>${esc(r.name)}</td>${[r.lot,r.retail,r.mapping,r.stock,r.processor].map((v,i) => `<td data-label="${headings[i+1]}">${badge(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>
+<section>
+<h2>Documents to collect</h2>
+<p>Use the list for the product you plan to release. Verify each pack separately. Keep cost figures and partner terms outside the repository.</p>
+<div class="lower">
+${data.checklist.map(r => `<section>
+<h3>${esc(labelsFor(r.sku))}</h3>
+${r.status === "recalled" ? '<p class="hold">Recalled. Confirm the fulfillment stop first.</p>'
+  : r.evidence.length ? r.evidence.map(request => `<p><small>${esc(request.source)}</small><br>${esc(request.fields.join(" · "))}</p>`).join("")
+  : "<p>Review remaining checkout issues and manual approvals below.</p>"}
+</section>`).join("")}
+</div></section>
 <h2>Activation checklist</h2>
 <p>Release alerts require separate verification of the published record, consent and commercial approval.</p>
 <div class="lower">
