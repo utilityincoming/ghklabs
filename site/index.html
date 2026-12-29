@@ -59,14 +59,16 @@
       <span data-format="powder" aria-hidden="true">A raw ingredient for cosmetic formulators, in two pack sizes.</span>
     </p>
     <div class="hero-links">
-      <a class="cta" data-hero-cta id="explore" href="/shop/serum?source=home"><span id="action">Explore serum</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <button class="compare" data-show="compare">Compare formats</button>
+      <a class="cta preview-only" data-hero-alert data-format="serum" href="/alerts?item=P1&amp;source=home">Get launch alert</a>
+      <a class="cta preview-only" data-hero-alert data-format="powder" href="/alerts?item=R1&amp;source=home" hidden>Get launch alert</a>
+      <a class="textlink" data-hero-cta id="explore" href="/shop/serum?source=home"><span id="action">Explore serum</span></a>
     </div>
-    <div class="lens-actions">
+    <div class="lens-actions hero-links">
       <div class="formats" role="group" aria-label="Featured format">
         <button type="button" aria-pressed="true">Serum</button>
         <button type="button" aria-pressed="false">Powder</button>
       </div>
+      <button class="compare" data-show="compare" aria-label="Compare formats">Compare</button>
     </div>
   </div>
   <div class="specimen-grid" aria-label="Product renderings" role="group">

@@ -27,6 +27,11 @@ const debug = params.has("debug") && (
 document.querySelector("[data-hero-cta]")?.addEventListener("click", () => {
   track("hero_cta_click", { source: "home" });
 });
+for (const link of document.querySelectorAll("[data-hero-alert]")) {
+  link.addEventListener("click", () => {
+    track("hero_alert_click", { source: "home", format: link.dataset.format });
+  });
+}
 for (const form of document.querySelectorAll("[data-material-alert]")) bindNotify(form);
 const packForm = document.querySelector(".pack-choice")?.form;
 const pack = packForm?.elements.sku;
@@ -67,6 +72,7 @@ if (cartSelect) {
     group.append(label);
   }
   const form = cartSelect.form;
+  if (params.get("source") === "home") form.elements.source.value = "home";
   cartSelect.closest("label").replaceWith(group);
   const confirmation = drawer.querySelector(".alert-confirmation");
   const intro = drawer.querySelector("p");

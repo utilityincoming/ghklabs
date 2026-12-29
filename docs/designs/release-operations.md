@@ -92,3 +92,45 @@ the four policy diffs. Run `node scripts/seller.mjs` to check consistency.
 The register workflow and private dashboard run this check. A passing check
 can include the pending state. Confirm the identity separately and retain
 each policy hold until its remaining commercial terms are approved.
+
+## Prelaunch alerts
+
+During preview, the home hero links directly to the one-time alert form for the
+featured format. Serum opens with P1 selected. Powder suggests 1 g (R1) with
+5 g (R2) alongside it. The choice stays editable. Direct visits have no default.
+The product link and comparison remain available. The alert never reserves
+stock, takes payment or grants priority.
+
+Measure the enhanced form with Vercel events. Use the request path, source
+and selected SKU to separate hero, product and generic signups. Count
+`notify_start` on first interaction, `notify_submit` per attempt,
+`notify_failure` by category and `notify_success` after a save receipt.
+`notify_abandon` is a best-effort page exit before submission. A failed or
+in-flight submission is not an abandonment. Changing the selection can
+change the SKU between start and submit. Native submissions, blocked
+analytics and exits without pagehide are outside this funnel. A repeat save
+is not another subscriber. Reconcile with distinct Resend contacts per SKU
+before reporting demand. Never send email addresses or response text to analytics.
+
+### One-time availability email
+
+After the purchase rehearsal and the approval checks above, preview the
+matching message internally. Use the exact orderable variant.
+
+| Interest | Product | Order link |
+| --- | --- | --- |
+| P1 | Copper Peptide Serum | https://ghklabs.com/shop/serum |
+| R1 | GHK-Cu Powder · 1 g | https://ghklabs.com/shop/powder?pack=R1 |
+| R2 | GHK-Cu Powder · 5 g | https://ghklabs.com/shop/powder?pack=R2 |
+
+**Subject** — [Product] is available at GHK Labs
+
+> You asked for a one-time alert when [Product] became available.
+> You can now [view the product and order](order-link).
+>
+> This completes your request for this item. For help, contact support@ghklabs.com.
+
+For either powder pack, include “For cosmetic formulation only.” before the
+link. Replace the placeholders, include the approved sender footer and
+unsubscribe link, and verify the destination and selected weight before
+sending. No campaign is triggered by a signup, deploy or lot event.
