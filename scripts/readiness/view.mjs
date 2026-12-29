@@ -11,7 +11,7 @@ const reviews = [
   ["Seller and support", "Confirm the brand, registered entity, address, monitored inbox, responsible person and reporting route. Approve the public terms and privacy notice."],
   ["Price and payment", "Review private costs, margins and channel limits. Confirm processor approval for each product and verify the hosted checkout acknowledgments."],
   ["Fulfillment and returns", "Confirm stock freshness, carrier terms, dispatch timing, returns address, refund rules and a tested recall stop with the fulfillment partner."],
-  ["Sandbox and release", "Test payment, decline, duplicate delivery, cancellation, refund, receipt and tracking. Check actual availability and consent before sending any alerts."]
+  ["Sandbox and release", "Test payment, decline, duplicate delivery, cancellation, refund and receipt. Verify partner acknowledgment, pack lots and carrier acceptance before tracking. Check actual availability and consent before sending any alerts."]
 ];
 const badge = value => `<span class="${["Bound", "Reviewed", "Passed"].includes(value) ? "pass" : "hold"}">${esc(value)}</span>`;
 

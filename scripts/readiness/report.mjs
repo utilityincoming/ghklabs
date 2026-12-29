@@ -15,7 +15,7 @@ const checks = [
   ["Seller disclosures", "scripts/seller.mjs"],
   ["Register, certificates and generated pages", "scripts/lots.mjs"],
   ["Research citations and evidence labels", "scripts/evidence.mjs"],
-  ["Offline checkout and order tests", "--test", "tests/checkout.test.mjs"]
+  ["Offline checkout, payment and dispatch tests", "--test", "tests/checkout.test.mjs"]
 ];
 
 export function productRows(state, now) {
