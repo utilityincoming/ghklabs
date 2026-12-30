@@ -16,6 +16,7 @@
   <link rel="preload" href="/media/fonts/JqzK5SSPQuCQF3t8uOwiUL-taUTtarVKQ9vZ6pJJWlMNIsEATw.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/media/glass/frame.css?rev=36fc3eaa7e5c">
   <link rel="stylesheet" href="/media/glass/notebook.css?rev=1d21d935a53a">
+  <link rel="stylesheet" href="/site/home.css">
   <script defer src="/config.js"></script>
   <script defer src="/media/glass/ui.js?rev=40f3af0942f5"></script>
   <script type="module" src="/store.js"></script>
@@ -51,19 +52,6 @@
 <main tabindex="-1" id="main">
 <section id="hero" aria-label="Featured products">
   <div class="hero-copy">
-    <h1 aria-live="polite" aria-atomic="true">
-      <span data-format="serum"><small><b class="inci">Copper Tripeptide-1</b> · Finished cosmetic</small>Copper Peptide <em>Serum.</em></span>
-      <span data-format="powder" aria-hidden="true"><small>Raw ingredient · For formulators</small>GHK-Cu <em>Powder.</em></span>
-    </h1>
-    <p class="hero-lede">
-      <span data-format="serum">A daily serum for softer-looking texture and skin that feels moisturized.</span>
-      <span data-format="powder" aria-hidden="true">A raw ingredient for cosmetic formulators, in two pack sizes.</span>
-    </p>
-    <div class="hero-links">
-      <a class="cta preview-only" data-hero-alert data-format="serum" href="/alerts?item=P1&amp;source=home">Get launch alert</a>
-      <a class="cta preview-only" data-hero-alert data-format="powder" href="/alerts?item=R1&amp;source=home" hidden>Get launch alert</a>
-      <a class="textlink" data-hero-cta id="explore" href="/shop/serum?source=home"><span id="action">Explore serum</span></a>
-    </div>
     <div class="lens-actions hero-links">
       <div class="formats" role="group" aria-label="Featured format">
         <button type="button" aria-pressed="true">Serum</button>
@@ -71,32 +59,46 @@
       </div>
       <button class="compare" data-show="compare" aria-label="Compare formats">Compare</button>
     </div>
+    <h1 aria-live="polite" aria-atomic="true">
+      <span data-format="serum"><small><b class="inci">Copper Tripeptide-1</b> · Daily skincare</small>Copper Peptide <em>Serum.</em></span>
+      <span data-format="powder" aria-hidden="true"><small>Raw ingredient · For formulators</small>GHK-Cu <em>Powder.</em></span>
+    </h1>
+    <p class="hero-lede">
+      <span data-format="serum">After cleansing, smooth on the blue serum for skin that feels moisturized.</span>
+      <span data-format="powder" aria-hidden="true">For cosmetic formulation in 1 g or 5 g packs. Never apply directly to skin.</span>
+    </p>
+    <div class="hero-links hero-actions">
+      <a class="cta preview-only" data-hero-alert aria-describedby="alert-note" data-format="serum" href="/alerts?item=P1&amp;source=home">Get launch alert</a>
+      <a class="cta preview-only" data-hero-alert aria-describedby="alert-note" data-format="powder" href="/alerts?item=R1&amp;source=home" hidden>Get launch alert</a>
+      <a class="textlink" data-hero-cta id="explore" href="/shop/serum?source=home"><span id="action">Explore serum</span></a>
+    </div>
+    <p id="alert-note" class="preview-only">One email when ordering opens. No payment.</p>
   </div>
   <div class="specimen-grid" aria-label="Product renderings" role="group">
     <figure>
       <div class="plate">
-        <img data-format="serum" fetchpriority="high" src="/media/glass/pump-hero-768.webp" srcset="/media/glass/pump-hero-480.webp 480w, /media/glass/pump-hero-768.webp 768w" sizes="(max-width: 860px) 92vw, 36vw" width="768" height="768" alt="A clear airless pump bottle of blue serum with its clear cap standing beside it">
+        <img data-format="serum" fetchpriority="high" src="/media/glass/pump-hero-768.webp" srcset="/media/glass/pump-hero-480.webp 480w, /media/glass/pump-hero-768.webp 768w" sizes="(max-width: 860px) 61vw, 36vw" width="768" height="768" alt="A clear airless pump bottle of blue serum with its clear cap standing beside it">
         <span data-format="serum"><svg class="overlay" viewBox="0 0 768 768" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M250 315H230M240 315V452M240 494V633M230 633H250"/><text x="240" y="481">30 mL</text></svg></span>
-        <img data-format="powder" aria-hidden="true" fetchpriority="low" src="/media/glass/lab-powder-1000.webp" srcset="/media/glass/lab-powder-640.webp 640w, /media/glass/lab-powder-1000.webp 1000w" sizes="(max-width: 860px) 92vw, 36vw" width="1000" height="667" alt="A clear jar of blue GHK-Cu powder with a white cap beside a small mound of powder">
+        <img data-format="powder" aria-hidden="true" fetchpriority="low" src="/media/glass/lab-powder-1000.webp" srcset="/media/glass/lab-powder-640.webp 640w, /media/glass/lab-powder-1000.webp 1000w" sizes="(max-width: 860px) 61vw, 36vw" width="1000" height="667" alt="A clear jar of blue GHK-Cu powder with a white cap beside a small mound of powder">
         <button id="point" data-show="details" aria-label="View featured product details" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#plus"/></svg></button>
       </div>
-      <figcaption class="plate-cap"><span><b>Fig. 01</b> Product rendering</span><span>Illustrative</span></figcaption>
+      <figcaption class="plate-cap"><span><b>Fig. 01</b> <span data-format="serum">Airless pump</span><span data-format="powder" hidden>Powder jar</span></span><span>Illustrative</span></figcaption>
     </figure>
     <figure>
       <div class="plate">
-        <img data-format="serum" src="/media/glass/pump-drop-1200.webp" srcset="/media/glass/pump-drop-640.webp 640w, /media/glass/pump-drop-1200.webp 1200w" sizes="(max-width: 860px) 46vw, 19vw" width="1200" height="800" alt="A bead of blue serum at the nozzle of a white pump">
+        <img data-format="serum" src="/media/glass/pump-drop-1200.webp" srcset="/media/glass/pump-drop-640.webp 640w, /media/glass/pump-drop-1200.webp 1200w" sizes="(max-width: 860px) 31vw, 19vw" width="1200" height="800" alt="A bead of blue serum at the nozzle of a white pump">
         <img data-format="powder" aria-hidden="true" src="/media/glass/study-dish-627.webp" width="627" height="627" fetchpriority="low" alt="Blue powder on a watch glass">
         <button data-show="detail-photo" aria-label="Enlarge figure 02" aria-haspopup="dialog"></button>
       </div>
-      <figcaption class="plate-cap"><span><b>Fig. 02</b> Rendering</span><span>Illustrative</span></figcaption>
+      <figcaption class="plate-cap"><span><b>Fig. 02</b> <span data-format="serum">Nozzle</span><span data-format="powder" hidden>Watch glass</span></span><span>Illustrative</span></figcaption>
     </figure>
     <figure>
       <div class="plate">
-        <img data-format="serum" src="/media/glass/pump-macro-1200.webp" srcset="/media/glass/pump-macro-640.webp 640w, /media/glass/pump-macro-1200.webp 1200w" sizes="(max-width: 860px) 46vw, 19vw" width="1200" height="896" alt="Close view of blue serum inside the clear wall of a pump bottle">
+        <img data-format="serum" src="/media/glass/pump-macro-1200.webp" srcset="/media/glass/pump-macro-640.webp 640w, /media/glass/pump-macro-1200.webp 1200w" sizes="(max-width: 860px) 31vw, 19vw" width="1200" height="896" alt="Close view of blue serum inside the clear wall of a pump bottle">
         <img data-format="powder" aria-hidden="true" src="/media/glass/powder-texture-480.webp" width="480" height="480" fetchpriority="low" alt="A close view of the fine blue powder">
         <button data-show="detail-photo" aria-label="Enlarge figure 03" aria-haspopup="dialog"></button>
       </div>
-      <figcaption class="plate-cap"><span><b>Fig. 03</b> Rendering</span><span>Illustrative</span></figcaption>
+      <figcaption class="plate-cap"><span><b>Fig. 03</b> <span data-format="serum">Chamber</span><span data-format="powder" hidden>Texture</span></span><span>Illustrative</span></figcaption>
     </figure>
   </div>
   <dl class="facts product-notes" data-format="serum">
@@ -116,7 +118,8 @@
   <p class="index"><span>01 — The bottle</span><span>Serum</span></p>
   <div class="columns">
   <div>
-    <h2 id="set-title">The airless pump</h2>
+    <h2 id="set-title">Inside the airless pump.</h2>
+      <p>Press the pump and the base rises, moving the blue serum toward the nozzle. The clear wall lets you see how much is left.</p>
     <ol class="legend">
       <li>Clear cap</li>
       <li>Press-down pump</li>
@@ -135,7 +138,7 @@
   <p class="index"><span>02 — Color</span><span>Cu(II)·GHK</span></p>
   <div class="columns">
     <div>
-      <h2 id="color-title">The science of blue.</h2>
+      <h2 id="color-title">Why is the serum blue?</h2>
       <p>Three amino acids form GHK. When GHK binds copper, the complex absorbs some orange-red light. That helps explain the blue you see.</p>
       <div class="key"><span><b>G</b>Glycine</span> <span><b>H</b>Histidine</span> <span><b>K</b>Lysine</span></div>
       <a class="textlink" href="/science#color">Read the color study</a>
@@ -185,7 +188,7 @@
     </figure>
     <div>
       <h2 id="formulators-title">For formulators</h2>
-      <p>Compare 1 g and 5 g packs, check the lot record or ask about a larger quantity.</p>
+      <p>Working with raw GHK-Cu? Compare the 1 g and 5 g packs, then check the supplied form and purity on the lot certificate when available.</p>
       <div class="record-links"><a href="/shop/powder">See the powder specifications</a> <a href="/materials">Browse the materials index</a> <a href="/formulators">Formulator guide</a></div>
     </div>
   </div>

@@ -127,18 +127,30 @@ def check_molecular_explorer(page):
 
 def check_small_hero(page):
     viewport = page.viewport_size
-    for w, h in [(320, 568), (375, 667)]:
+    for w, h in [(320, 568), (375, 667), (390, 844), (768, 1024)]:
         page.set_viewport_size({"width": w, "height": h})
         page.goto(ORIGIN + "/")
         page.evaluate("document.fonts.ready")
         controls = page.locator(".lens-actions")
         before = controls.bounding_box()
-        assert before["y"] + before["height"] <= h
+        assert before["y"] + before["height"] <= page.locator("h1").bounding_box()["y"]
+        alert = page.locator("[data-hero-alert]:visible")
+        expect(alert).to_be_in_viewport(ratio=1)
+        expect(alert).to_have_attribute("href", "/alerts?item=P1&source=home")
+        expect(page.locator("#alert-note")).to_be_in_viewport(ratio=1)
+        initial = alert.bounding_box()
+        assert initial["height"] >= 44
+        plates = page.locator(".specimen-grid .plate")
+        assert plates.first.bounding_box()["width"] > plates.last.bounding_box()["width"]
+        expect(page.locator(".plate-cap").first).to_contain_text("Airless pump")
         expect(page.locator("#explore")).to_be_in_viewport(ratio=1)
         assert page.locator("#point").bounding_box()["width"] >= 44
         page.locator(".formats button").last.click()
         expect(page.locator("h1 > span:visible")).to_contain_text("Powder")
         assert controls.bounding_box() == before
+        assert alert.bounding_box() == initial
+        expect(alert).to_have_attribute("href", "/alerts?item=R1&source=home")
+        expect(page.locator(".plate-cap").first.locator("[data-format]:visible")).to_have_text("Powder jar")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.set_viewport_size(viewport)
 
