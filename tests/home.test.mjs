@@ -24,8 +24,8 @@ test("all three hero illustrations have paired captions and a default serum view
   const captions = hero.match(/<figcaption[^>]*>.*?<\/figcaption>/g);
   assert.equal(captions.length, 3);
   for (const caption of captions) {
-    assert.match(caption, /<span data-format="serum">[^<]+<\/span>/);
-    assert.match(caption, /<span data-format="powder" hidden>[^<]+<\/span>/);
+    assert.match(caption, /<strong data-format="serum">[^<]+<\/strong>/);
+    assert.match(caption, /<strong data-format="powder" hidden>[^<]+<\/strong>/);
     assert.match(caption, /Illustrative/);
   }
   assert.match(html, /href="\/site\/home.css"/);
