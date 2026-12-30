@@ -20,6 +20,7 @@
   <script defer src="/config.js"></script>
   <script defer src="/media/glass/ui.js?rev=40f3af0942f5"></script>
   <script type="module" src="/store.js"></script>
+  <link rel="stylesheet" href="/site/records.css">
   <link rel="canonical" href="https://ghklabs.com/quality">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ghklabs.com/quality">
@@ -58,8 +59,11 @@
 <div class="readerCopy">
 <p class="kicker">Quality control</p>
 <h1>Lot <em>records.</em></h1>
-<p>Find the release status and manufacturer’s certificate for each released lot.</p>
-<a class="cta" href="#lot-index">Open lot index <svg><use href="#arrow"/></svg></a>
+<p class="lede">Check a batch by lot code, or start with the product to see which details to look for.</p>
+<div class="reader-actions">
+  <a class="cta" href="#lot-index">Open lot index <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  <a class="textlink" href="#specifications">Check a product ↓</a>
+</div>
 <div class="topics" id="guide">
 <details name="topic" open><summary><span>01</span>Lot code</summary>
 <div>
@@ -88,6 +92,7 @@
 <aside class="chapters" aria-label="Quality chapters">
   <ol>
     <li><a href="#lot-index">Lot index</a></li>
+    <li><a href="#specifications">Specifications</a></li>
     <li><a href="#certificate-guide">Certificate guide</a></li>
     <li><a href="#pricing">Pricing</a></li>
   </ol>
@@ -105,11 +110,37 @@
 <section class="lot-line" aria-label="Certificate availability"><span class="kicker">Certificate availability</span><h3>No lot released<em>.</em></h3><p>The manufacturer’s certificate will appear here at release.</p><a href="#certificate-guide">How to read a certificate ↓</a></section>
 <!-- end-register -->
 </section>
+<section id="specifications" class="section columns" aria-labelledby="spec-title">
+  <div>
+    <p class="kicker">Product specifications</p>
+    <h2 id="spec-title">Start with the <em>label.</em></h2>
+    <p>You can’t read concentration from the shade of blue. Start with the product details, then check the record for the batch.</p>
+    <a class="textlink" href="/science#spectrum">Why GHK-Cu looks blue →</a>
+  </div>
+  <div class="format-records">
+    <div>
+      <h3>Serum</h3>
+      <p>Look for Copper Tripeptide-1 in the ingredient list. The fill volume tells you how much serum the bottle holds. Check concentration separately.</p>
+      <div class="source-links">
+        <a href="/shop/serum#formula">Formula details</a>
+        <a href="/science#serum">What’s been studied?</a>
+      </div>
+    </div>
+    <div>
+      <h3>Powder</h3>
+      <p>Choose the matching pack weight. When a certificate is available, check the supplied form and read the purity result alongside its test method.</p>
+      <div class="source-links">
+        <a href="/shop/powder?pack=R1#spec-R1">1 g pack record</a>
+        <a href="/shop/powder?pack=R2#spec-R2">5 g pack record</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="certificate-guide" class="section explainer" aria-labelledby="check-title">
   <div class="topic">
     <p class="kicker">Reading a certificate</p>
     <h2 id="check-title">Four checks.</h2>
-    <p>Use this sample layout to find the four fields to check on a manufacturer’s certificate.</p>
+    <p>Follow the numbered fields on the sample. For batch results, open the manufacturer’s certificate in the lot index.</p>
   </div>
   <figure class="layout-figure">
     <div class="plate certificate-sheet"><svg class="cert" viewBox="0 0 320 420" role="img" aria-labelledby="cert-t cert-d"><title id="cert-t">Where to look on a lot certificate</title><desc id="cert-d">A blank certificate layout with four marked areas: 1, the lot code near the top; 2, the identity test and its method; 3, the purity result beside its method; 4, the file reference at the foot. Placeholder bars only, no data.</desc>
