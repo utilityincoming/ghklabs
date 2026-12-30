@@ -1,0 +1,61 @@
+/* Put the format decision before the signup action, in reading order. */
+#hero .lens-actions {
+  margin: 0 0 clamp(20px, 2.6vw, 40px);
+  gap: 10px 22px;
+}
+#hero .formats button { min-width: 6em; padding-inline: 14px; }
+#hero .formats [aria-pressed="true"] {
+  background: var(--midnight);
+  color: var(--paper);
+  box-shadow: none;
+}
+#hero .formats button:focus-visible { outline-offset: 3px; }
+#hero h1 em { color: var(--cobalt); }
+#hero .hero-lede { max-width: 36ch; margin-block: 20px 24px; }
+#alert-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font: var(--small)/1.5 var(--sans);
+}
+#hero .hero-links { flex-wrap: wrap; white-space: normal; }
+#hero .hero-actions > a { min-height: 48px; }
+#hero .product-notes dd { text-wrap: pretty; }
+#hero .specimen-grid .plate-cap { gap: 0 8px; }
+#hero .plate-cap strong { font-weight: 400; }
+#set-title + p { margin: 20px 0 0; max-width: 39ch; }
+.routine-link { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  #hero { padding-top: 18px; }
+  #hero .lens-actions { margin-bottom: 18px; }
+  #hero .hero-lede { max-width: 48ch; margin-block: 14px 18px; }
+  #hero h1 small { margin-bottom: 10px; }
+  #hero .hero-actions { gap: 6px 16px; }
+  #hero .hero-actions .cta { padding-inline: 16px; }
+  #alert-note { margin-top: 8px; }
+
+  /* Keep the two detail views beside the package, with captions below each view. */
+  #hero .specimen-grid {
+    margin-top: 20px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 10px;
+  }
+  #hero .specimen-grid figure:first-child { grid-area: 1 / 1 / 3 / 2; }
+  #hero .specimen-grid figure:first-child .plate { aspect-ratio: auto; }
+  #hero .specimen-grid figure:first-child img[data-format="powder"] { object-fit: contain; }
+  #hero .specimen-grid figure:first-child .overlay { display: none; }
+  #hero .specimen-grid figure + figure .plate-cap b { display: none; }
+  #hero .specimen-grid .plate-cap { padding-top: 5px; }
+  #hero .specimen-grid figure + figure .plate { aspect-ratio: 1; }
+  #hero #point { right: 6px; top: 6px; }
+  #hero .product-notes { margin-top: 20px; }
+}
+@media (max-width: 420px) {
+  #hero .formats button { min-width: 5.5em; padding-inline: 10px; }
+  #hero .lens-actions { gap: 8px 16px; }
+  #hero .hero-actions { font-size: 14px; gap: 6px 12px; }
+  #hero .hero-actions .cta { padding-inline: 12px; font-size: 15px; }
+  #hero h1 small { font-size: 12px; }
+  #hero .hero-lede { font-size: 1rem; }
+}
